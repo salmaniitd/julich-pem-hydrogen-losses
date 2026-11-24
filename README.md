@@ -1,80 +1,77 @@
 # 100 kW PEM electrolyser: reproducibility data and code
 
-This repository supports the publication *Hold, vent or forecast? A physics-informed
-hybrid digital twin quantifies start-stop hydrogen losses of a 100 kW proton
-exchange membrane electrolyser under simulated wind-driven operation*.
+Companion research repository for *Hold, vent or forecast? A physics-informed hybrid digital twin quantifies start-stop hydrogen losses of a 100 kW proton exchange membrane electrolyser under simulated wind-driven operation*.
 
-**One final digital-twin model:** `JULICH3_S15_UNIFIED_DIGITAL_TWIN.py`.
-Earlier model development scripts are deliberately excluded from this repository.
-The manuscript and journal Supplementary Material Word documents are not uploaded.
+**Repository status:** private research release. The final digital twin and the separate forecast evaluation were successfully rerun from a fresh GitHub clone on 24 November 2026. The corresponding console records report `PASS` for both workflows. See [the reproduction record](checks/REPRODUCTION_VERIFICATION_2026-11-24.md) for precise scope and numerical results. Independent comparison of every figure and numerical artifact, and approval of Figure 2 artwork, are separate editorial checks.
 
-## Reproduce the numerical results
+## Repository organisation
 
-The following paths are deliberately preserved because the standalone scripts use
-`--root` relative to the repository root:
+| Path | Purpose |
+|---|---|
+| `JULICH3_S15_UNIFIED_DIGITAL_TWIN.py` | **Final digital-twin modelling and hold-policy simulation** |
+| `FEKKSS_RAW/` | Original FEKKSS archive, 264 source files |
+| `FEKKSS_CLEAN_V2/` | Frozen cleaned release `RELEASE_31ca56cffbf4` and data-quality reports |
+| `WIND_INPUT_JULICH_S12/` | Frozen wind inputs used by the final twin |
+| `WIND_INPUT_JULICH_S11/` | Frozen inputs for the separate forecast evaluation |
+| `tools/data_preparation/` | Raw-to-clean processing and verification script |
+| `tools/forecast_evaluation/` | Distinct forecast evaluation, not an alternative final twin |
+| `tools/publication_figures/` | Figure-reconstruction workflow |
+| `figures/main/` | 11 main figures in PDF, PNG and TIFF |
+| `figures/supplementary/` | 13 supplementary figures in PDF, PNG and TIFF |
+| `data/figure_source/` | Source workbook and captions |
+| `data/figure_evidence/` | Historical experiment evidence needed for individual panels |
+| `results/unified_twin/` | Curated numerical output |
+| `checks/` | SHA-256 manifest, provenance, reproducibility and release checks |
 
-- `FEKKSS_RAW/`: all 264 original Juelich source measurement files.
-- `FEKKSS_CLEAN_V2/`: verified frozen cleaned release (three Parquet tables and metadata).
-- `WIND_INPUT_JULICH_S12/`: complete offline input cache for the final model.
-- `WIND_INPUT_JULICH_S11/`: separate frozen weather/forecast cache for published forecast comparisons.
-- `JULICH3_S15_UNIFIED_DIGITAL_TWIN.py`: the **single final** research model.
-- `tools/data_preparation/`: script to rebuild the cleaned data from raw measurements.
-- `tools/forecast_evaluation/`: forecast comparison, a distinct experiment and not an older version of the final twin.
-- `tools/publication_figures/`: figure regeneration code.
-- `figures/main/` and `figures/supplementary/`: 11+13 published figures.
-- `data/figure_source/`: editable figure data source workbook.
-- `data/figure_evidence/`: compact frozen evaluation evidence needed to reproduce the historical component and forecast panels. The ZIPs are *datasets*, not alternative model versions.
-- `results/unified_twin/`: structured final coupled-twin and wind-simulation results.
-- `checks/`: checksum manifest, input integrity notes, and release audit.
+Development-stage model scripts are not part of the reviewer workflow. The manuscript and Supplementary Material Word files are deliberately excluded.
 
-### Windows / Anaconda Prompt
+## Reproduction on Windows / Anaconda Prompt
+
+Install Git, Git LFS and Conda. Use `git lfs pull` after cloning to fetch actual dataset bytes (not pointer text). Clone into a short path to avoid Windows legacy path-length problems.
 
 ```bat
-conda activate helsinki_hres
-cd /d "D:\JULICH_PEM_GITHUB_OFFLINE"
-python JULICH3_S15_UNIFIED_DIGITAL_TWIN.py --root . --offline
+git clone https://github.com/salmaniitd/julich-pem-hydrogen-losses.git D:\JULICH_PEM_REPRO
+cd /d D:\JULICH_PEM_REPRO
+git lfs pull
+conda env create -f environment.yml
+conda activate julich_pem_repro
 ```
 
-This is the declared final-model entry point. **A complete clean-clone reproduction
-has not yet been executed or certified**. Model runs may be compute-intensive;
-use `python JULICH3_S15_UNIFIED_DIGITAL_TWIN.py --help` for available options.
+The `environment.yml` pins the six primary runtime components to versions recorded by the frozen S15/S11 receipts; auxiliary plotting and Excel-reader packages have compatible version ranges because their exact installed versions were not recorded. **This environment recipe is not an independently tested full Conda lockfile.** See [environment provenance](checks/ENVIRONMENT_PROVENANCE.md). The authors' successful run used the existing Windows `helsinki_hres` environment.
 
-To verify (without rebuilding) the frozen cleaned release using the original
-preparation script:
+Verify the original frozen data without rewriting it:
 
 ```bat
 python tools\data_preparation\JULICH3_S1_RAW_TO_CLEAN.py --root . --verify-only
 ```
 
-To reproduce the separate forecasting analysis:
+Run the **final** digital-twin model from the cloned repository:
+
+```bat
+python JULICH3_S15_UNIFIED_DIGITAL_TWIN.py --root . --offline
+```
+
+Run the **separate** forecast experiment:
 
 ```bat
 python tools\forecast_evaluation\JULICH3_S11_WIND_TWIN_FORECAST_STUDY.py --root . --offline
 ```
 
-The source data are independently validated via checksums; running from a clean
-clone and comparing generated numeric outputs against frozen tables remains a
-mandatory reviewer-readiness gate.
+The two full runs completed successfully from `D:\JULICH_REPRO_TEST` on 24 November 2026 (final twin: 1,320 s; forecast experiment: 282 s). These commands retrain and rerun the respective workflows. The scripts write new results to their own output directories; do not commit the newly generated work products automatically.
 
-## Important scientific boundaries
+## Scientific scope and interpretation
 
-- Historical digital-twin validation is **conditional replay** using reconstructed
-  power and pressure set points, not prospective independent commanded-power testing.
-- Forecast experiments use a separately parameterised operating/retention model;
-  their absolute losses must not be combined with the final hold-time evaluation.
-- Low-current model validation is limited; pressure holding safety **during the
-  hold** has not been experimentally established.
-- The 15-minute hold is a simulated candidate policy, not a certified plant control setting.
+- Historical twin validation uses **conditional replay** with reconstructed power and pressure set points; it is not prospective validation under independent plant commands.
+- Forecast experiments use a distinct operating/retention formulation. Their absolute hydrogen-loss estimates must not be merged with the final hold-time study.
+- Low-current validation is limited, and the safety of pressure retention during a hold was not directly established.
+- The 15-minute hold is an investigated **simulation policy**, not an approved operating procedure.
+- Figure 2 remains an author-artwork checkpoint: the deposited image retains an internal `Fig. X` placeholder; see [Figure 2 artwork note](checks/FIGURE_02_ARTWORK_REVIEW.md).
 
-## Provenance and data sharing
+## Sources, licences and publication
 
-Original 100 kW PEM electrolyser measurements: Keller, Rauls, Hehemann and
-Müller (2025), Juelich DATA, https://doi.org/10.26165/JUELICH-DATA/FEKKSS.
+- Raw data origin: Keller, Rauls, Hehemann and Müller, Jülich DATA, https://doi.org/10.26165/JUELICH-DATA/FEKKSS.
+- Dataset and weather-source acknowledgements: [DATA_SOURCES.md](DATA_SOURCES.md).
+- Original project software: [MIT licence](LICENSE), subject to confirmation that the contributors have the necessary rights to grant it. Third-party data and assets are **not** covered by the MIT software licence; see [LICENSING.md](LICENSING.md).
+- Release provenance and integrity: [checks/RELEASE_AUDIT.md](checks/RELEASE_AUDIT.md).
 
-Please verify upstream source-data redistribution permissions, author consent,
-software licence, and Git LFS storage/bandwidth before uploading to GitHub.
-The verified raw data remain unchanged. Scientific processing scripts are not
-modified by the curation operation, only moved or reorganised.
-
-Original manuscript and Supplementary Material DOCX files are intentionally
-absent. This package is staged locally; GitHub publication is a separate action.
+**Private status is intentional.** Keep this repository private until authors have approved source-data redistribution, Figure 2 artwork, citation requirements and final public release.
