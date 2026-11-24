@@ -1,0 +1,18 @@
+{
+  "completed_utc": "2026-11-10T03:23:39.024709+00:00",
+  "config_sha256": "31ca56cffbf4765c6f4863405543a4d482823f77514848fc310ade7b8a6bb6ef",
+  "outputs": {
+    "CELLS_ROWS.parquet": {
+      "bytes": 201454613,
+      "sha256": "f64f837ae35496627a103c1317cbf4e7725432c61b588d721ef973e6970fbe6a"
+    },
+    "STACK_ROWS.parquet": {
+      "bytes": 245689912,
+      "sha256": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e"
+    },
+    "SYSTEM_ROWS.parquet": {
+      "bytes": 95146537,
+      "sha256": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d"
+    }
+  }
+}

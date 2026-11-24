@@ -1,0 +1,255 @@
+{
+  "manifest_version": 1,
+  "created_utc": "2026-11-11T14:08:48.171848+00:00",
+  "site": {
+    "name": "Forschungszentrum Juelich",
+    "lat": 50.905,
+    "lon": 6.412
+  },
+  "period": [
+    "2024-01-01",
+    "2025-12-31"
+  ],
+  "forecast_vars": {
+    "day_ahead": "wind_speed_10m_previous_day1",
+    "intraday": "wind_speed_10m"
+  },
+  "dwd_station": {
+    "station_id": 3321,
+    "name": "M\u00f6nchengladbach-Hilderath",
+    "dist_km": 25.416999525666476,
+    "zip_files": [
+      "10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+      "10minutenwerte_wind_03321_20200101_20251231_hist.zip"
+    ],
+    "coverage_2018_2023": 0.9837910137430904,
+    "lat": 51.1313,
+    "lon": 6.3608,
+    "height_m": 76.0
+  },
+  "dwd_candidates_tried": [
+    {
+      "station_id": 3321,
+      "name": "M\u00f6nchengladbach-Hilderath",
+      "dist_km": 25.416999525666476,
+      "zip_files": [
+        "10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+        "10minutenwerte_wind_03321_20200101_20251231_hist.zip"
+      ],
+      "coverage_2018_2023": 0.9837910137430904
+    }
+  ],
+  "files": [
+    {
+      "name": "NASA_POWER_HOURLY_2024.json",
+      "source": "NASA POWER hourly (MERRA-2)",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude=6.412&latitude=50.905&start=20240101&end=20241231&format=JSON&time-standard=UTC",
+      "sha256": "943bf69a27ba1c3d62927057436cc9bd41be6adb2c668fb799d1e3c324d39a0e",
+      "bytes": 316514
+    },
+    {
+      "name": "NASA_POWER_HOURLY_2025.json",
+      "source": "NASA POWER hourly (MERRA-2)",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude=6.412&latitude=50.905&start=20250101&end=20251231&format=JSON&time-standard=UTC",
+      "sha256": "465bd5d92eb13b0899d4a9e4b3b4d4fd4d144cda376684f9cdef5684d9444a7d",
+      "bytes": 315219
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-01.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-01-01&end_date=2024-01-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "fa476d61f462c2706b2991ef55f4bac74beb50d30429e84cb6b30dd935ebe1bb",
+      "bytes": 21950
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-02.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-02-01&end_date=2024-02-29&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "b94dd8eb21f339354805070fc2787ba05e715a2879f08057a59566ebcd0ad067",
+      "bytes": 20529
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-03.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-03-01&end_date=2024-03-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "93d3f10b4b565c0223e43c16825b9483bcd9eb4ac69414fe3d86e9333a0e0ca8",
+      "bytes": 21905
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-04.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-04-01&end_date=2024-04-30&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "018839a747ad23b955c6035f2655a59bb30bcfdea9346e1908a73544925550ce",
+      "bytes": 21221
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-05.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-05-01&end_date=2024-05-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "dad127818b86efa9f099a499972903e0ac28e0cdb48ae23a2b8c24e7fac1cd1e",
+      "bytes": 21905
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-06.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-06-01&end_date=2024-06-30&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "59bf302cca2d06a39fb705d724b59e6f950ac7b0800ef0fd2dfbadb711dca403",
+      "bytes": 21210
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-07.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-07-01&end_date=2024-07-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "1e765c749d804fd8e4c39ce8f648026b7244cd872536ade6a44cf650fe6db499",
+      "bytes": 21905
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-08.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-08-01&end_date=2024-08-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "f5242e9e7149c5149658ed64b928cd5213cdbfa15e300f2a0de219fac5570a49",
+      "bytes": 21907
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-09.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-09-01&end_date=2024-09-30&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "67303ad46bc65741a115ba0fc64fb28095ca83604377a4eb460693fd34638b40",
+      "bytes": 21209
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-10.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-10-01&end_date=2024-10-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "7aef380b67fc43d031119a9cfa3cdcb39f154c44128310aecceac2bb42694f64",
+      "bytes": 21903
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-11.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-11-01&end_date=2024-11-30&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "0351fd9554bbd5ef5f9c3c6dacf8ced979e9bf7f25eb191e34d30d559f6bce98",
+      "bytes": 21212
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2024-12.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2024-12-01&end_date=2024-12-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "4691737fb2c29d717981eebb8ce2e8641766fed62147e54194dc2a217250ce38",
+      "bytes": 21911
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-01.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-01-01&end_date=2025-01-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "e775b6c5b85d2e226d2e522754692ccdfdaf1b7adeb8f92e87afea053c62d101",
+      "bytes": 21912
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-02.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-02-01&end_date=2025-02-28&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "ebd9fc854c7f917e503670050a43ff0cf37cb496b285c5f7467b8f835aa54a09",
+      "bytes": 19818
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-03.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-03-01&end_date=2025-03-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "9ca0843306b513ba408a41270267b3d7e5fad2d83e3f9185bffd80391bc74c81",
+      "bytes": 21906
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-04.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-04-01&end_date=2025-04-30&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "77a1db60017655f5e3de99bc29fca7d07b08bb6f99eb32b732a9476777bcdfbe",
+      "bytes": 21210
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-05.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-05-01&end_date=2025-05-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "fe0c79892c87561d2a1567053a4aec3f864bbeabd5715dc02b7ff3b258daebfe",
+      "bytes": 21906
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-06.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-06-01&end_date=2025-06-30&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "f6ec4d9fd473d05fcb3cbee213b50891d04c49a622ffea0ec74c52ebf5674d7a",
+      "bytes": 21209
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-07.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-07-01&end_date=2025-07-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "e565204dc515884611567ef1dee9db7c1426096a59cb5b9d885a403b5f526b3a",
+      "bytes": 21906
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-08.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-08-01&end_date=2025-08-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "a0116b6427e4dc825cdad73136565853643c41d7a628ba76d6110c3023c26528",
+      "bytes": 21904
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-09.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-09-01&end_date=2025-09-30&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "c6b372efe4f976c6837f6e5af30562b922ed87933f7081e233395d1474b82328",
+      "bytes": 21210
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-10.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-10-01&end_date=2025-10-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "36ed2e8d8d13f71c1d66f58db89d4fa3e8ca526d37f988b01ca762a9a20be8ad",
+      "bytes": 21913
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-11.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-11-01&end_date=2025-11-30&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "df158ba3fb86573cce4798fe89a22fe88b37747118e78070eeb381939bd5fbc7",
+      "bytes": 21209
+    },
+    {
+      "name": "OPENMETEO_PREVRUNS_2025-12.json",
+      "source": "Open-Meteo previous-runs API (archived forecasts)",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=50.905&longitude=6.412&hourly=wind_speed_10m,wind_speed_10m_previous_day1&start_date=2025-12-01&end_date=2025-12-31&wind_speed_unit=ms&timezone=GMT",
+      "sha256": "5ada98a94a5efee7dee5ff6eecfd2a2fb0ca4b5d8cafc9634d4089088a6ca078",
+      "bytes": 21906
+    },
+    {
+      "name": "DWD_10MIN_WIND_HISTORICAL_INDEX.html",
+      "source": "DWD CDC index",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/wind/historical/",
+      "sha256": "0a1b8cc782903ec25a728b7d8e48916f07158988848c5f3dbe690995af95173c",
+      "bytes": 165071
+    },
+    {
+      "name": "DWD_10MIN_WIND_STATIONS.txt",
+      "source": "DWD CDC stations",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/wind/historical/zehn_min_ff_Beschreibung_Stationen.txt",
+      "sha256": "afedb6aa46bb33979d344282c6609d4fd33cd4a1ff55a4a5b428b5abb0204fc9",
+      "bytes": 351927
+    },
+    {
+      "name": "10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+      "source": "DWD Climate Data Center 10-min wind (FF_10)",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/wind/historical/10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+      "sha256": "e39e7de540313c3fc74d6fba9bf6b571ae8bbac9ea2c8e4ae574fbeba60ef88b",
+      "bytes": 2313759
+    },
+    {
+      "name": "10minutenwerte_wind_03321_20200101_20251231_hist.zip",
+      "source": "DWD Climate Data Center 10-min wind (FF_10)",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/wind/historical/10minutenwerte_wind_03321_20200101_20251231_hist.zip",
+      "sha256": "968c027770bf18ee5e42b1886f105eac17fa240114b73d719aaebfe74ca1b7d2",
+      "bytes": 1388315
+    }
+  ],
+  "note": "frozen inputs; never edit; delete the whole folder to re-download"
+}

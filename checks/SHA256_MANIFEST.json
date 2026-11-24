@@ -1,0 +1,2352 @@
+[
+  {
+    "path": ".created_by_julich_offline_builder",
+    "bytes": 42,
+    "sha256": "96ee96a697dc3067e41f1748f1efc7127008b5d800d1b855af7914e285452231"
+  },
+  {
+    "path": ".gitattributes",
+    "bytes": 1244,
+    "sha256": "6d9afc193de1ee823108d8b878747cce31a9bb1447c0106bdb9b0fa7d3fdb30a"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 353,
+    "sha256": "c05b3ecbb5b9c3b0c34e7835f82340d665fd881733230f911dde94c3feb6f66c"
+  },
+  {
+    "path": "DATA_SOURCES.md",
+    "bytes": 614,
+    "sha256": "6e854d72f87d7e0519c57ca4f43ab0939d28566e5666a522892d62b265335433"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/RELEASE_31ca56cffbf4/CELLS_ROWS.parquet",
+    "bytes": 201454613,
+    "sha256": "f64f837ae35496627a103c1317cbf4e7725432c61b588d721ef973e6970fbe6a"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/RELEASE_31ca56cffbf4/EXPOSURE_SUMMARY.json",
+    "bytes": 1263,
+    "sha256": "6dff61546c0cf9d5de1e7d0c27f0a92d292e3c2f0c673394d2eec1504c23cd81"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/RELEASE_31ca56cffbf4/RELEASE_COMPLETE.json",
+    "bytes": 612,
+    "sha256": "0ef3f75dff96364b8d527b309fa8c5281b2b9fd268136c706ccad2f17b662dc9"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/RELEASE_31ca56cffbf4/RELEASE_RECEIPT.json",
+    "bytes": 19193,
+    "sha256": "6b4a8d541c2e9f39329322aad9723019e948d5878f05f946efa7f9bfc592ea62"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/RELEASE_31ca56cffbf4/STACK_ROWS.parquet",
+    "bytes": 245689912,
+    "sha256": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/RELEASE_31ca56cffbf4/SYSTEM_ROWS.parquet",
+    "bytes": 95146537,
+    "sha256": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/BASENAME_COLLISIONS.csv",
+    "bytes": 20,
+    "sha256": "635c4342ea94fea0a5024935ac131764be281d4e2c062a0cb74050410c9424e7"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/CAMPAIGN_PART_REGISTER.csv",
+    "bytes": 103154,
+    "sha256": "f209ad599198e89c720b1a2b7a583d9d18d7549ddbddbdee67535e99872e6409"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/CELL_CHANNEL_AUDIT.csv",
+    "bytes": 826248,
+    "sha256": "06a38b2e5e8a05e61a03377bc0476b7758eda3fa9e65ae187d6f5c518029228b"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/COLUMN_DICTIONARY.csv",
+    "bytes": 5251028,
+    "sha256": "fb4fa4eb7d57d1c65ad6ed68709f8c5a85a8aa25c71047c24ceccfd349684dc4"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/DATA_DICTIONARY.md",
+    "bytes": 3461,
+    "sha256": "8721834093040bfbfa3138e1ad73b46497ffcd7977890b8f04acd36a26d4b326"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/DUPLICATE_GROUPS.csv",
+    "bytes": 3436,
+    "sha256": "60f2d3f209f17b613c151451604fe21bad156c25cbeef658cdc37ee221eb49bb"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/EXPOSURE_SUMMARY.json",
+    "bytes": 1263,
+    "sha256": "6dff61546c0cf9d5de1e7d0c27f0a92d292e3c2f0c673394d2eec1504c23cd81"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/FIG_EXPOSURE_CLOCKS.png",
+    "bytes": 70037,
+    "sha256": "4641e457515e8e361679265466abb88e6b9f9abd7c8a0e070c50470237883269"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/FIG_GAS_UNIT_CHECK.png",
+    "bytes": 36416,
+    "sha256": "7c7c2c91557284687145a6a9927c6069009be6309e9025cd519a2a824df40dd9"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/FLAG_COUNTS_BY_PART.csv",
+    "bytes": 54100,
+    "sha256": "424c84d58d94b7ef64da2715a6a2b653de0c9dd633c421498fc8b01b9997d93b"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/NONFINITE_VALUES.csv",
+    "bytes": 4259,
+    "sha256": "e1c799f93998f5e5e9b5d7f339f1be60c810ab3b7c36cd0227db90fb8037357e"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/NONMEASUREMENT_FILES.csv",
+    "bytes": 16151,
+    "sha256": "cc8c47ee2fadbf89917693c86e36f9551e7d9a78fe4cdf5884f7f62d5dc78186"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/RELEASE_RECEIPT.json",
+    "bytes": 19193,
+    "sha256": "6b4a8d541c2e9f39329322aad9723019e948d5878f05f946efa7f9bfc592ea62"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/ROLE_MAPPING.csv",
+    "bytes": 3794107,
+    "sha256": "c441606ec39c9fe3d326c368c8de283dc304b5cd7acac601a301846917a39171"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/SOURCE_INVENTORY.csv",
+    "bytes": 73566,
+    "sha256": "928c60c8f3303e3f6bfff5ff2cc5379182e00e6639f9bfa72c8344c0eda062f2"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/SOURCE_RELEASE_CHECK.json",
+    "bytes": 295,
+    "sha256": "bb693a9258717a3ce97a3120c21b4fe36e38f6133935e72b6d75e0ab85328fc3"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/STEP1_REPORT.md",
+    "bytes": 1901,
+    "sha256": "a7a84dcb5232e437876ce9617ecf0df05f54f87c66cf97384ccdf5a4bcf61ebb"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/UNIT_DECISIONS.csv",
+    "bytes": 102117,
+    "sha256": "eab5bd74134c43f28b2aa8a61dc55c353da70cf1358eb701631d9194dc17d183"
+  },
+  {
+    "path": "FEKKSS_CLEAN_V2/REPORTS/WORKBOOK_NOTES.csv",
+    "bytes": 27713,
+    "sha256": "da5a8fef23e7939a01a88d958c5b4655947bf04314616051cef12c78c5d8a82b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-06_Startup-phase/2018-02-06_Data_startup-phase_manual-mode.xlsx",
+    "bytes": 6506403,
+    "sha256": "be8b8a15b6a5547ddff57d9987e052068cfcdf3119763d0c346e6cf396fc7075"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-07_Startup-phase/2018-02-07_Data_startup-phase_manual-mode.xlsx",
+    "bytes": 2282485,
+    "sha256": "5c25592c7909bebeb4571ee0b122e6540c0d4d19b4d22a232bec05a2dfd2afd5"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-16_Startup-phase/2018-02-16_Data_startup-phase_manual-mode.xlsx",
+    "bytes": 6276586,
+    "sha256": "4cc7bdab8534f3f530c0dfc5339f2f6b4eacf5693074e61e5caf326d4497e953"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-19_Startup-phase/2018-02-19_Data_startup-phase_manual-mode.xlsx",
+    "bytes": 12313814,
+    "sha256": "551ae1f6fa13aca11b7ff5bc44d061d092d574f493883a96124299df83ac3f67"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-20_Startup-phase_upto_2A-cm2/2018-02-20_Data_startup-phase_maunal-mode_high-current.xlsx",
+    "bytes": 10793025,
+    "sha256": "d4b68d79c0d281223e0dfcfa84112ad85332552c9bcb3a56535feb4dc728e032"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-21_Startup-phase_upto_2A-cm2/2018-02-21_Data_startup-phase_manual-mode_high-current.xlsx",
+    "bytes": 6653731,
+    "sha256": "04f5dac1f21c19f6ed011b5bb0e21f016a5f198b301f8014c5e3e8446547f5e7"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-22_Startup-phase/2018-02-22_Data_startup-phase_manual-mode.xlsx",
+    "bytes": 9768226,
+    "sha256": "cb54a039cc216dc1080df8f599c75f6771d46d77b93702d30a0c82c85ea90a22"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-23_Startup-phase_pressure-control-loop/2018-02-23_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 6874980,
+    "sha256": "db583ad8bff327a82cb60e6a5a226815e5baaac8e15e79e7dea3608b96360299"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-26_Startup-phase_pressure-control-loop/2018-02-26_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 2906962,
+    "sha256": "2d4374f794a6c5fa062f4f9082b653636bca845d9a40ab996742f17b53d634fb"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-27_Startup-phase_ pressure-control-loop/2018-02-27_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 3257963,
+    "sha256": "a539e7736071db9711e60f16d93a457d96efc3afa89b5c4d27bf6c2a17e6b43a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-02-28_Startup-phase_ pressure-control-loop/2018-02-28_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 15580044,
+    "sha256": "8945870fb2f40c4693131683bacc908c70124f747451e3f0c0838c2881a71900"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-03-06_Startup-phase_ pressure-control-loop/2018-03-06_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 12775257,
+    "sha256": "7695733ac6f51b664737c88cb78bdbb07865f704e074ca1038dd500338818bcc"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-03-07_Startup-phase_ pressure-control-loop/2018-03-07_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 4807672,
+    "sha256": "8c65b970778d97c396675558e8788850022e1c3fa4dccc467f4d59b5cfd9521d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-03-07_Startup-phase_heating-up-curve/2018-03-07_Data_startup-phase_manual-mode_heating-up-curve .xlsx",
+    "bytes": 7005189,
+    "sha256": "4149f9b5b6c1cb470a5e894628f9d807735ecb04dceb0b7353650d1296089685"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-03-08_Startup-phase_ pressure-control-loop/2018-03-08_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 14144590,
+    "sha256": "e41c8c06fd7a1172728f875ced244052b8b27f5a5abf2652775cf52799c4ee12"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-03-14_Startup-phase_ pressure-control-loop/2018-03-14_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 16888037,
+    "sha256": "2c015054d89295ed9586d724d543ddcdf9542b9da2cc9bef36256ddbaaea1e23"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-03-22_Startup-phase_ pressure-control-loop/2018-03-22_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 12606729,
+    "sha256": "66c7833accaaf1adf7fe0b3b6fb9f36c01b1326d25df350a0ec566bf7761967a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-03-28_Startup-phase_ pressure-control-loop/2018-03-28_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 7406234,
+    "sha256": "aab74d3a510181d5ca004ba9a1a8784c22294ee537e5a39937c2887609261720"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-04-16_Startup-phase_ pressure-curve-emergency-stop/2018-04-16_Data_startup-phase_manual-mode_pressure-curve-emergency-stop.xlsx",
+    "bytes": 8548128,
+    "sha256": "a36e21e35d191ce932c0ad065e753f11149b4fc310f63160802cc341703035f9"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2018-04-20_Startup-phase_heating-up-curve/2018-04-20_Data_startup-phase_manual-mode_heating-up-curve.xlsx",
+    "bytes": 7779699,
+    "sha256": "7c0b0335a1e6356c61d39a2287c4fda922cd154631509e568b0a9d97f41a6d0d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2019-03-12_Startup-phase_heating-up-curve/2019-03-12_Data_startup-phase_manual-mode_heating-up-curve.xlsx",
+    "bytes": 7883464,
+    "sha256": "e2db7b8fae556baa0736cafd6cd2825a5b8f506e23e3ce2c5108ab6b66fd458f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2019-03-15_Startup-phase_heating-up-curve/2019-03-15_Data_startup-phase_manual-mode_heating-up-curve.xlsx",
+    "bytes": 13230093,
+    "sha256": "2c913479a1d0e7b34fb39a8c787ddb6555fffaa320abd4e52fd4132c8543da59"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2019-09-27_Temperature-control-loop/2019-09-27_Data_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 5535678,
+    "sha256": "c0b080bb405fdcd703bfcbbea8fcfbc837fbb77ae1b8dfaa1583e87c4fbb6be8"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2019-10-09_Heating-up/2019-10-09_Data_manual-mode_heating-up.xlsx",
+    "bytes": 1914091,
+    "sha256": "68cd12cd74e9934e9547ea51fe1c8d123baac3a7ff0e8cae9febd6c4249c0b94"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2019-10-29_Heating-up/2019-10-29_Data_manual-mode_heating-up.xlsx",
+    "bytes": 1084812,
+    "sha256": "487f6a6e3936236049c57f684508de67d68c8a373538a087baffecac71cd802e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-03-18_1st_heating-up/2020-03-18_1st_Data_manual-mode_heating-up.xlsx",
+    "bytes": 4471233,
+    "sha256": "485011a47cc640a6a130b09244040e340fa65bb3bcd15ae8733c03511ae7c014"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-03-18_2nd_heating-up/2020-03-18_2nd_Data_manual-mode_heating-up.xlsx",
+    "bytes": 1427879,
+    "sha256": "be9b7dea0ea0183a510925786e4eb2d76399eed47a566030c45acf8c78794a3e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-03-20_Heating-up/2020-03-20_Data_manual-mode_heating-up.xlsx",
+    "bytes": 5476551,
+    "sha256": "ba501057350caf159a9a842f6c9b4b2b22b37b69d93474bb04414a958cdeab6d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-04-06_Temperature-control-loop/2020-04-06_Data_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 9638769,
+    "sha256": "fa8144e559fa270aedcf93c598cbd33f8647ce8ae49fd175ee8d87fee8a6d91f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-04-07_Heating-up/2020-04-07_Data_manual-mode_heating-up.xlsx",
+    "bytes": 4489520,
+    "sha256": "8b4c489c4b74ab557514eb5891f12b457e8e88d76cf4efa659c1d00527c8b100"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-04-08_Heating-up_temperature_control/2020-04-08_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 5351950,
+    "sha256": "cf187301a8fc32dc5298a74295865bfddc7b30401644a7cf9969c03a29f7b141"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-04-09_Heating-up_temperature_control/2020-04-09_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 10524414,
+    "sha256": "7fc71304a9cfd35710f4c3d6c24088981a5a2d0019534205968267da28544df0"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-04-20_Heating-up_temperature_control/2020-04-20_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 15572797,
+    "sha256": "c8f36c2897acdac82ed41b613aad2f563233d0648528cffad3ebd565a8237a60"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-04-22_Heating-up_temperature-control/2020-04-22_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 26408256,
+    "sha256": "134f2892aacd2bfcf5504cccfc2247a95565c45de14d3d66d7e5d29144ee3c48"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-05-06_Heating-up_temperature-control/2020-05-06_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 15606242,
+    "sha256": "58b6624e7100e17d4434b076d0361d39792dd9cb6b1615835a9453b91caf8d2f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-05-11_Heating-up/2020-05-11_Data_manual-mode_heating-up.xlsx",
+    "bytes": 6543151,
+    "sha256": "e081804660198c68f664600a518a15e1015d56f118c6771a0b581c1ce3859dd0"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-05-13_Heating-up_temperature-control/2020-05-13_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 13536918,
+    "sha256": "41bde56431b36fa91113a9b334fdc2cd0f7c31a7700001ae48c513259144394c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-05-15_Heating-up_temperature-control/2020-05-15_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 13647668,
+    "sha256": "e6c87cd757f8b881332e6ede384ba9aec058f6413aef68983000b3d30f23b4fc"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-05-20_Heating-up_temperature-control/2020-05-20_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 14168060,
+    "sha256": "bb6039a3a4ebb7ab8f2a65df7b761a82685e6596599ca4b2ee9ade7a235275d2"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-05-25_Heating-up_temperature-control/2020-05-25_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 13732611,
+    "sha256": "d95021749b06501952bef5a995f2d653582bf3b7cc0d6c4ed3bba4bf70c4d2ea"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-05-28_Heating-up_temperature-control/2020-05-28_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 8249371,
+    "sha256": "2ab5e72208b8963cc135de9d8a910ac594e3a3b75f9d68aa0f0b1edfa865e913"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-06-02_Heating-up_temperature-control/2020-06-02_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 9414106,
+    "sha256": "7c77381847f0a311806b2d8c6979388e64c7608ede062600e5e4b928c2c8095e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-06-03_Heating-up_temperature-control/2020-06-03_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 11655489,
+    "sha256": "8a779f38bedff3f01a158f9bfe43b52ba7b2c909621b40bd73a9e89886a58b55"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-06-05_Heating-up_temperature-control/2020-06-05_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 3262848,
+    "sha256": "eb3169461975ff8193a036cdedce496be90c7a38358cee4ed4b3499724ba5f26"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-06-05_Temperature-control-loop/2020-06-05_Data_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 6463201,
+    "sha256": "833821efa62ab3a786b20173b9af2e56fc1f8cabfdf69a4b7689e1378ccd6da8"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-06-08_Heating-up/2020-06-08_Data_manual-mode_heating-up.xlsx",
+    "bytes": 10781685,
+    "sha256": "b528d29581afbd3a7da304d6e2f53bbafda8d4409c235e74c5fab2d49b9c4087"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-06-09_Heating-up/2020-06-09_Data_manual-mode_heating-up.xlsx",
+    "bytes": 8606026,
+    "sha256": "923dbf5f1254497f19ab0b154e99929142ed3efaa14c57005985d479205c4905"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-06-10_Heating-up/2020-06-10_Data_manual-mode_heating-up.xlsx",
+    "bytes": 12036646,
+    "sha256": "e8e4a285fb8b4e096f473245bfe527241cd8e311590953500921da23a677b0eb"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-06-19_Heating-up_temperature-control/2020-06-19_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 7889570,
+    "sha256": "1b201e4a9e201d971c267bcebf41aa44ac48fd5aceab078f7e07832fb13d9366"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-06-24_Heating-up_temperature-control/2020-06-24_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 4972634,
+    "sha256": "2f9320994a3c8ba38830ef9feec58845bfb8fd1dbed7267ab419e049425b2a4f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-07-03_Heating-up/2020-07-03_Data_manual-mode_heating-up.xlsx",
+    "bytes": 11905283,
+    "sha256": "5b232d1630f919465a8ade07560501a778ae5435f2adb225b6aff948dc4a1370"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-07-07_1st_Wind-Profile/2020-07-07_1st_Data-measured_Wind-Profile.xlsx",
+    "bytes": 1626644,
+    "sha256": "603dac419d2b8d099f8eed6e06eef9592ed6954d30da23c2c6d3d7e2020b5705"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-07-07_1st_Wind-Profile/2020-07-07_1st_Setpoint-profile_Wind-Profile.xls",
+    "bytes": 468992,
+    "sha256": "9ea16741e0d37d080c41b06214f3a68d5c1d8d33700c1a995fc8cd427429e9ba"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-07-07_2nd_Wind-Profile/2020-07-07_2nd_Data-measured_Wind-Profile.xlsx",
+    "bytes": 3001293,
+    "sha256": "40fadcd00c9c88e1dbe71f79b689756993d6cd26d876de5222f1030f27edc4c2"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-07-07_2nd_Wind-Profile/2020-07-07_2nd_Setpoint-profile_Wind-Profile.xls",
+    "bytes": 470016,
+    "sha256": "f6e96c4162b44c0f8b495e09bfe6f0ef55bf5eb251b52beb504793dd1f8645d9"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-07-09_Heating-up/2020-07-09_Data_manual-mode_heating-up.xlsx",
+    "bytes": 12416650,
+    "sha256": "3e26a21199f03aecb1f97a8026ee0cf9abfed802b1ddb8a0089be4f2b206a07e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-07-13_Heating-up/2020-07-13_Data_manual-mode_heating-up.xlsx",
+    "bytes": 13928253,
+    "sha256": "3d16a814e6264c0496897bd7bf56c20ed19bdb18fe4042a7a745482bdc488b68"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-07-14_Heating-up/2020-07-14_Data_manual-mode_heating-up.xlsx",
+    "bytes": 13458368,
+    "sha256": "8a1af80e8e7cf943054fcfe8944f062a3e3530f862f458d5a7cd4fe07ad3815e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-07-23_Heating-up_temperature-control/2020-07-23_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 15681845,
+    "sha256": "ec0a301ca1b1a5edbdb30f3bd6208e2288404884c09341700222a58306821452"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-07-27_Heating-up_temperature-control/2020-07-27_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 15633461,
+    "sha256": "e895c33f68492fa5aa96dfdb8c9c6370b1d6aac1acb8d8c3461ec61b7d4d3808"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-18_Heating-up_temperature-control/2020-08-18_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 15045302,
+    "sha256": "b0e811154cf056b0a8a7e18c16035ec5ff442ad0dba6c6272008e0ab117b3446"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-19_Heating-up/2020-08-19_Data_manual-mode_heating-up.xlsx",
+    "bytes": 797055,
+    "sha256": "8cbc7eb9c93402b985c25b29f2b9c1877a02d09801fb42fd14c2fb1e2f6f6e6b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-20_Heating-up_temperature-control/2020-08-20_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 16440009,
+    "sha256": "cc212c3339e3fadd250ef2d3191333adbc4498beaf9bb81178bb3984c206f295"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-24_Heating-up_temperature-control/2020-08-24_Data_manual-mode_heating-up_temperature_control.xlsx",
+    "bytes": 15315812,
+    "sha256": "e4fc444f0590168b3c0c017f6b2d544bc20b202db0573ce2c5eb497d6ee1d7f2"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-25_Heating-up_temperature-ramp/2020-08-25_Data-measured_heating-up_temperature-ramp.xlsx",
+    "bytes": 1934091,
+    "sha256": "3b7280f7435f4ccc16a6c18f4638a2a3d4f643d4b145e8651e3a9317791e00c8"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-25_Heating-up_temperature-ramp/2020-08-25_Setpoint-profile_heating-up_temperature-ramp.xls",
+    "bytes": 188416,
+    "sha256": "3de47d28d87e2493cb2ed24bd111f79d8ea7317ffd67e55efa7264c39b079053"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-26_Kombi-Step-Response/2020-08-26_Data-measured_Kombi-Step-Response.xlsx",
+    "bytes": 14481995,
+    "sha256": "891a33a5b63424df250cb8ef1a13b6a14d64cc1ba1b7993f80d2de7b101e4d57"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-26_Kombi-Step-Response/2020-08-26_Setpoint-profile_Kombi-Step-Response.xls",
+    "bytes": 199168,
+    "sha256": "8caf06548b8db8aa9de91b15d6900fec474883c1bc6e6bd2d3c4344eb0763ac7"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-27_Kombi-Current-Step-Response_20min/2020-08-27_Data-measured_Kombi-Current-Step-Response-20min.xlsx",
+    "bytes": 13952167,
+    "sha256": "ab8606da9ad30baab9430e85d50d5afecfc8d72853604616d96aaad9c3895dde"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-27_Kombi-Current-Step-Response_20min/2020-08-27_Setpoint-profile_Kombi-Current-Step Response_20min.xls",
+    "bytes": 192512,
+    "sha256": "56dffa158abc736df8aacdf02c7751601f122456a92660fbfd1720cceb1df22b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-28_Kombi-Voltage-Step-Response_20min/2020-08-28_Data-measured_Kombi-Voltage-Step-Response_20min.xlsx",
+    "bytes": 14435747,
+    "sha256": "7cd3daaa551aa2d2a5ee39545396a6c54d0a8172914bd9415c9f635008f508ce"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-28_Kombi-Voltage-Step-Response_20min/2020-08-28_Setpoint-profile_Kombi-Voltage-Step-Response_20min.xls",
+    "bytes": 192512,
+    "sha256": "06b33b2919be3282fa0f70476c37c8dddcad1d76de364e3c4ddeccc447e0f34a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-31_Kombi-Current-Wind Power_20min/2020-08-31_Data-measured_Kombi-Current-Wind Power_20min.xlsx",
+    "bytes": 12652040,
+    "sha256": "de8188719123208584897957d6de26dc06e547a84b433f8b4b1f5d3abf7220f4"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-08-31_Kombi-Current-Wind Power_20min/2020-08-31_Setpoint-profile_Kombi-Current-Wind Power_20min.xls",
+    "bytes": 6509056,
+    "sha256": "1f8a2e817a2b75321750fb7cbe11a9bb48c99530151d2f3e16ec05b7d92720d9"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-10-16_Kombi-Current-Step Response_10min/2020-10-16_Data_measured_Kombi-Current-Step Response_10min.xlsx",
+    "bytes": 14163219,
+    "sha256": "0c381b58642ca92e5df15673b1393435e7ffa145ab1efae586be150c75b497aa"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-10-16_Kombi-Current-Step Response_10min/2020-10-16_Setpoint-Profile_Kombi-Current-Step Response_10min.xls",
+    "bytes": 196608,
+    "sha256": "ab083c798bd7c2146b09385ad25f6d9b2766758889a72b9c6cbadac128353862"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-10-20_Thermoneutral_Operation_Point/2020-10-20_Thermoneutral_Operation.xlsx",
+    "bytes": 14705185,
+    "sha256": "25a2ec0d6db52cbf4cc4bb121256d0561458463ab0af7b7298c5dc9bc33b4ada"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-10-21_Thermoneutral_Operation_Point/2020-10-21_Thermoneutral_Operation.xlsx",
+    "bytes": 15189956,
+    "sha256": "4c2ca16d88a2e8e03a069da6c5e2bbd7af2d83368e36b8d0fe97e4d9d933472c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-11-03_Kombi-PV-Profile_PHOEBUS-1/2020-11-03_Data_measured_Kombi-PV-Profile_PHOEBUS-1.xlsx",
+    "bytes": 15019737,
+    "sha256": "8aa8f2ae37e8f734cd1338e9c820e71b6e7966f0abef1143826771e194313888"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-11-03_Kombi-PV-Profile_PHOEBUS-1/2020-11-03_Setpoint-Profile_Kombi-PV-Profile_PHOEBUS-1.xls",
+    "bytes": 404480,
+    "sha256": "88d0ad4f661bb133962286f06ab20afc4b9440393dbfd3d9ca602a8a2275ab23"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-11-05_Kombi-PV-Profile_PHOEBUS-2/2020-11-05_Data_measured_Kombi-PV-Profile_PHOEBUS-2.xlsx",
+    "bytes": 16385527,
+    "sha256": "5abbe5cf763e02242209b1c81a5e7c701359b5643da1992615e32b530236ef7e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-11-05_Kombi-PV-Profile_PHOEBUS-2/2020-11-05_Setpoint-Profile_Kombi-PV-Profile_PHOEBUS-2.xls",
+    "bytes": 278528,
+    "sha256": "d2373b275c0764d2b2a13bd2dc2f87761fca00630d12b0181f576c8ebdc10336"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-11-06_Kombi-Current-Step Response_60min_1/2020-11-06_Data_measured_Kombi-Current-Step Response_60min_1.xlsx",
+    "bytes": 15388418,
+    "sha256": "045f58095408eceeb41e5f8cabe294b06c376ca973f4bcd8f23ec4f58dc3df84"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-11-09_Kombi-Current-Step Response_60min_2/2020-11-09_Data_measured_Kombi-Current-Step Response_60min_2.xlsx",
+    "bytes": 16032773,
+    "sha256": "9c0b45f0c99613b27982b7a786a8bcf79d1012ed681aa5ff8503971c7780092b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-11-10_Kombi-Current-Step Response_60min_3/2020-11-10_Data_measured_Kombi-Current-Step Response_60min_3.xlsx",
+    "bytes": 15548191,
+    "sha256": "97e93394f77966e7e6909952b9dccecb9342012979a4fd9b857a1f93b92f8785"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-11-11_Kombi-Current-Step Response_60min_4/2020-11-11_Data_measured_Kombi-Current-Step Response_60min_4.xlsx",
+    "bytes": 15643693,
+    "sha256": "d087ec9dbb97430d4d22871c86ae162a2e4f83584f040e34e0c8635b66947973"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-11-12_Kombi-Current-Step Response_60min_5/2020-11-12_Data_measured_Kombi-Current-Step Response_60min_5.xlsx",
+    "bytes": 16153358,
+    "sha256": "e8f77d81e611f7428c42022b9aaef415228acdf9f6cfc3618a8afa5e32ea0822"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2020-12-08_Thermoneutral Operation_5-4bar_0.8 Acm-2/2020-12-08_Thermoneutral Operation_5-4bar_0.8 Acm-2.xlsx",
+    "bytes": 8163227,
+    "sha256": "be608c668805ded231acebc696dfba00a489e9f71da8dadea765d498ada8b357"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2021-01-20_Kombi-Current-Wind Power_300min_2/2021-01-20_Data_measured_Kombi-Current-Wind Power_300min_2.xlsx",
+    "bytes": 12758365,
+    "sha256": "a760eddce045046ce589652f60d6076e5ac58332ecdc8aa50218311923d0c936"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2021-01-20_Kombi-Current-Wind Power_300min_2/2021-01-20_Setpoint-Profile_Kombi-Current-Wind Power_300min_2.xls",
+    "bytes": 6509568,
+    "sha256": "8d00910c387d03e3d785be0175b089dff2f9fa28e0f13ca49d464b4d1d0d9b71"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2021-01-21_Kombi-PV-Profile_PHOEBUS-3/2021-01-21_Data_measured_Kombi-PV-Profile_PHOEBUS-3.xlsx",
+    "bytes": 15904021,
+    "sha256": "8e9247d3bf2cfb3682cd9472fd37929518934fe000383b75f0d1561744d60eac"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2021-01-21_Kombi-PV-Profile_PHOEBUS-3/2021-01-21_Setpoint-Profile_Kombi-PV-Profile_PHOEBUS-3.xls",
+    "bytes": 298496,
+    "sha256": "db079be12a6ab2c7f385c718a3c6b6af8724ee8d6c4a3112087de337819d8936"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2021-01-22_Kombi-PV-Profile_PHOEBUS-4/2021-01-22_Data_measured_Kombi-PV-Profile_PHOEBUS-4.xlsx",
+    "bytes": 15860561,
+    "sha256": "03bcb7ad6b0a138bbf2636e6a135796fc331f6585c40b8bd781885bb72e7fcc2"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2021-01-22_Kombi-PV-Profile_PHOEBUS-4/2021-01-22_Setpoint-Profile_Kombi-PV-Profile_PHOEBUS-4.xls",
+    "bytes": 292352,
+    "sha256": "729cc9bb2d60ae41d25061393534ab482f93c112a76bf83714fb235921829a1b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2021-05-06_Heating-Up-Phase_no current/2021-05-06_Data_measured_Heating-Up-Phase_no current.xlsx",
+    "bytes": 2904511,
+    "sha256": "b4983e053090c019a4ab93060965058e881d9e2e8ce18797d9ab2000bf187e03"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2021-12-21_Heating-Up-Phase_no_current/2021-12-21_Data_measured_Heating-Up-Phase_no_current.xlsx",
+    "bytes": 9952207,
+    "sha256": "934cbf62de3bf0917aef76887c81f4a86220dd769a17d1f9770f1c7d0d10a915"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2022-01-17_Heating-Up-Phase_no_current/2022-01-17_Data_measured_Heating-Up-Phase_no_current.xlsx",
+    "bytes": 13107477,
+    "sha256": "3e611b71146105a1f1ad944f5a93c367fce7253a0a233a8311f83d595096c816"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2022-01-26_Heating-Up-Phase_no_current/2022-01-26_Data_measured_Heating-Up-Phase_no_current.xlsx",
+    "bytes": 21096162,
+    "sha256": "113f5fc851cc2b7e5e87e8a8f94db1700172638d81a5511d12cbf79475ee98ff"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2023-10-11_Test_Dynamic_Ramping_constraints/2023-10-11_Data_measured_Test_Dynamic_Ramping_constraints.xlsx",
+    "bytes": 11487574,
+    "sha256": "fbf8475316e45e81401733ae2eb0d6edc51b96dc9e5416f56fbd057d1555299b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2023-10-11_Test_Dynamic_Ramping_constraints/2023-10-11_Setpoint-Profile_Test_Dynamic_Ramping_constraints.xls",
+    "bytes": 685568,
+    "sha256": "67a1ca13a679f331e92cda8f1c2d7cda4b79dfe29a8f9e53dfbea239ab975b58"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2023-11-20_PID_Dynamic-Ramping_turn-off_meas-4/2023-11-20_Data-measured_PID_Dynamic-Ramping_turn-off_meas-4.xlsx",
+    "bytes": 14094005,
+    "sha256": "9f7bc501b993c295022baaccaa955dbce638cee9b2c118e642f6f3047b347c19"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2023-11-27_PID_Benchmark_no-turn-off_meas-7/2023-11-27_Data-measured_PID_Benchmark_no-turn-off_meas-7.xlsx",
+    "bytes": 15542152,
+    "sha256": "a82ded33a570a6c90c9149fc96a381de1e28da0cf569112328646a66e3e82bfa"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/2023-11-27_PID_Benchmark_no-turn-off_meas-7/2023-11-27_Setpoint-Profile_PID_Benchmark_no-turn-off_meas-7.xls",
+    "bytes": 684544,
+    "sha256": "c0dde797fbb0369c7ea4ccd6394f13b0e7e2b555d72325b0760c5de660193c6c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/0291a5793059/2018-08-30_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 16281253,
+    "sha256": "8dce8b20213c5d0bd3dfc53dea55c5e8cc166377392073b8fd0311a8a134b68b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/03fc36712039/2020-12-09_Setpoint-Profile_Kombi-Current-Step Response_55\u00b0C_60min_1.xls",
+    "bytes": 187904,
+    "sha256": "97a7969291787e2c69199e6e3398647ecdd41a4ca608f93e4f6c7412baddafe3"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/0426e650088f/2019-07-26_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 5911542,
+    "sha256": "67668a6179db01366aa3a6e9929aa48979e04586d00dd49f04a3c6a90760051b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/04990e91ad68/2020-10-14_2nd_Data_measured_Heat-up_1.8V_75C_15lpm_Low_Current_Densities_abort.xlsx",
+    "bytes": 6548065,
+    "sha256": "ad55d0a5ce75ea2a1d7b8343bc6c993195e4c71a9c18e30fc4ac0de584785b8c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/057919645187/2018-06-04_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 4622230,
+    "sha256": "9457a5589c2c6a2057e5b7a3db83651d5b982737b0559727b341b1fce07e5f41"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/05a5c60b9ffb/2021-01-13_Setpoint-Profile_Kombi-Current-Step Response_45\u00b0C_60min_4.xls",
+    "bytes": 187904,
+    "sha256": "a36d077bfa0df5ee0958286f0994fb74d56aae612db6a5edf75f5a93084556fb"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/07753cdce59d/2023-10-26_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-2.xls",
+    "bytes": 691712,
+    "sha256": "7ea906fc35fd2771dfb65a14fc005fd101499d8d51f885d3d25ac69ede366e35"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/0831d4e18969/2020-11-04_Data_measured_Kombi-Current-Step Response_60C_10min.xlsx",
+    "bytes": 10746176,
+    "sha256": "f2dddbf7eafde2ceee4b5d117bc64630e9fd929802bae9f716fccbd89b130b60"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/09c1773eec0e/2021-01-26_Data_measured_Kombi-Current-Step Response_10min_2-3bar.xlsx",
+    "bytes": 15622948,
+    "sha256": "250edd4603c94482ceff111bd2f2c5de5087edc69c52b7b0b15240d7ddc98989"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/0a325a574be8/2018-02-27_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 3257963,
+    "sha256": "a539e7736071db9711e60f16d93a457d96efc3afa89b5c4d27bf6c2a17e6b43a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/0a42f1d77154/2019-08-05_2nd_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 4738851,
+    "sha256": "ad74790be436dc1f21ae6efe0409e74fa41343fb4947e3663407c5428e103ae9"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/0b1935a32888/2019-05-08_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 8241194,
+    "sha256": "68b810d9465c8d0b8457ae7bb22bd4f6e382e3ed2a4bea21cad955bac36de5c1"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/0e23be16ce4a/2018-06-13_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 12549997,
+    "sha256": "f77107ecf740ee50ab6c823339ba4afb8e10420613f59fb008b4d364f6b9adfa"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/0e3fadf697e1/2023-11-22_Data-measured_PID_Dynamic-Ramping_no-turn-off_meas-5.xlsx",
+    "bytes": 14682325,
+    "sha256": "8ea1f48d50a9eeb1cd41f9a6ea7d975844fca2d73f74bb51444837829fff2bdd"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/0fbd6ed11108/2023-11-02_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_meas-1.xlsx",
+    "bytes": 14480583,
+    "sha256": "3fbed63e2978fd632b425d23570363fa26a053c4e86475f769d4f1c774f1a41f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/10fcace4cad0/2020-11-16_Setpoint-Profile_Kombi-Current-Step Response_65\u00b0C_60min_1.xls",
+    "bytes": 187904,
+    "sha256": "bb20e2c60a94f5f5f42de4122a835fe61b0fbdabd0f33f03eb91b6c429d47464"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/155476422701/2020-10-15_2nd_Setpoint-Profile_Kombi-Current-Step Response_10min.xls",
+    "bytes": 196608,
+    "sha256": "9209e164c011e79e154bdb907ef53e70560c0293a3887b8f427cab6af43b51a8"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/1555bf67010d/2019-02-22_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 7194247,
+    "sha256": "d4570c5bead138af4d62b4308b7a68839ff2032f69ed18d080d889f88b50a36d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/15da7fe89d2c/2021-01-13_Data_measured_Kombi-Current-Step Response_45.C_60min_4.xlsx",
+    "bytes": 14449157,
+    "sha256": "9d6c95476127abfb384fd448b98125c27a83dd7178fa8828cc1684d16c04a528"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/15f12a128c28/2019-05-29_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 2201606,
+    "sha256": "8806ddba1137b6de0b58bd1a58de38f01742bac8a9163bff6c5efac24b4f68e4"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/17ab9baccb70/2021-01-11_Setpoint-Profile_Kombi-Current-Step Response_55\u00b0C_60min_2.xls",
+    "bytes": 187904,
+    "sha256": "483f224324dbcb70de9c7e22a8abaf56bd1cf4303bebc086f4734defacbc6a9d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/1a271d3e479d/2020-11-13_Data_measured_Kombi-Current.Pump-Step Response_10min_2_1bar.xlsx",
+    "bytes": 14425332,
+    "sha256": "772e47718d5c1611807066ca33e658d7e07ea592edec3f773642c5c63e2b597a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/1a841971da29/2021-02-10_1st_Setpoint-Profile_Kombi-Current-Step Response_10min_varPump.xls",
+    "bytes": 200192,
+    "sha256": "5484f56b32861c92b579dd5d80cf47bd41808c18580826b5cadbf2fd1634b2a7"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/1b08bcd5a96a/2020-10-14_1st_Data-measured_Heat-up_1.8V_75C_15lpm_Low_Current_Densities.xlsx",
+    "bytes": 9802456,
+    "sha256": "e57c0390ae49ff14846873b1f7628c065410008c72eeb32c3871f94815e3b917"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/1cb649dd4e5d/2018-05-23_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 4706527,
+    "sha256": "4cc20918fd47cd38db8cca40e42fa2ef93c0c4ce85f62715aee40ba194d0ede3"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/1d27da01154f/2021-01-14_Setpoint-Profile_Kombi-Current-Step Response_55\u00b0C_60min_3.xls",
+    "bytes": 187904,
+    "sha256": "73aa710206bbda5c298f87b6455d0f37b8eff65f423a1df104eca4939041c6ef"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/1d67c3fcb1d1/2023-11-28_Setpoint-Profile_Static-Feedforward_Dynamic-Ramping_no-turn-off_meas-8.xls",
+    "bytes": 736256,
+    "sha256": "1f8e41d52c24914f8a5e6d349737f4880d76f19e383efa6d1556881fc344c836"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/2055b4655cff/2019-06-11_1st_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 4201212,
+    "sha256": "9417d213e40a1f8b9a5f9b44e2a9c024b0ab5f6c200c1110b64437b784142540"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/214cfa36b5a7/2019-03-06_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 12335210,
+    "sha256": "5ab59a61c25e5ccf51f649e413bab136b614182bfa468dd142208dde556461e0"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/22163f7d139c/2019-02-18_1st_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 8361801,
+    "sha256": "9de536dfcb09bf8ebe2fd7453b486ac78cb316ab207f72f57472ea11cc9848d8"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/222a03220825/2020-11-10_Setpoint-Profile_Kombi-Current-Step Response_60min_3.xls",
+    "bytes": 187904,
+    "sha256": "1c230d534b86913d31d626384e51abb763b1aa44e9c792bc7abd056627c8369d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/22ac3d14624d/2018-04-16_Data_startup-phase_manual-mode_pressure-curve-emergency-stop.xlsx",
+    "bytes": 8548128,
+    "sha256": "a36e21e35d191ce932c0ad065e753f11149b4fc310f63160802cc341703035f9"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/27f0d96f89ec/2023-11-02_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_meas-1.xls",
+    "bytes": 708608,
+    "sha256": "fdd6e54019a45880f5167abeffe5e79836845c3800568a095a2c8d27247e28ac"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/2920bcfe19bb/2023-11-14_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_turn-off-1_meas-2.xlsx",
+    "bytes": 14137114,
+    "sha256": "84a3b0cf4eb1ec9e0d1db6a5e3804d429777beea8f1b570d299fcf91533e89bd"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/2981be9bf045/2020-11-18_Data_measured_Kombi-Current-Step Response_65.C_60min_2.xlsx",
+    "bytes": 15127263,
+    "sha256": "89c7c86a0216c0bd5f034c0d671b8667ad3b4c6775d48690339c0b230ef8e9f1"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/2b859c9047a3/2023-11-28_Data-measured_Static-Feedforward_Dynamic-Ramping_no-turn-off_meas-8.xlsx",
+    "bytes": 14147366,
+    "sha256": "35e12ef578be6fa1bf3dedd3703c9962fd294944727a02b75364796b30cf9c38"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/2bdad7a6c2e3/2020-10-15_1st_Setpoint-Profile_Kombi-Current-Step Response_10min_abort.xls",
+    "bytes": 196608,
+    "sha256": "df7edf896f3d8da46dffff776024134e82a297a57897cd99d93cd387a212d6ae"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/2d5f40096f01/2019-02-14_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 4302208,
+    "sha256": "dfd5f3a328da2913d0d53659f29915cd92ce1d92c964ec89607e0437d5032a4e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/2f5da34f1c8a/2020-10-14_2nd_Setpoint-Profile_Heat-up_1.8V_75C_15lpm_Low_Current_Densities_abort.xls",
+    "bytes": 190464,
+    "sha256": "9f0463b4685499144d8cdb5c6707eae026720bc5c05f93dd1ab1dfbfd954fe4a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/2f680e1a7275/2018-03-28_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 7406234,
+    "sha256": "aab74d3a510181d5ca004ba9a1a8784c22294ee537e5a39937c2887609261720"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/31dd1a22507a/2019-03-08_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 10289207,
+    "sha256": "a70280443ea12c95c91d3922a49c7a3339bb56699536cd115e16159000af3c73"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/321e910c3bf7/2018-10-01_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 10632685,
+    "sha256": "3b967cae5c3771f12123d5f4710d5e7f93c80d54f68ecd8f4993f33c6d7852a5"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/333f22c7efa0/2019-09-18_1st_Data-measured_Current-pressure-temperature-ramp.xlsx",
+    "bytes": 1747884,
+    "sha256": "b3402e2a8bf9bd29e79fae59bca7971053eb9ffef7e4b54a4d7ddeb157a1130f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/33b4eb8b6ed5/2019-02-19_1st_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 14799381,
+    "sha256": "f596eae3241c56972fdf83080c6f2743b1915f59e865bf372ab8dc7377ffec6c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/3412761890f5/2021-01-18_Data_measured_Kombi-Current-Step Response_25.C_60min_1.xlsx",
+    "bytes": 15789320,
+    "sha256": "c33c0b871e6fac1e623bfe16be65c1fc978e88697ccfaa83e781f2723f46194a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/38e0ab78e3f8/2020-12-14_Setpoint-Profile_Kombi-Current-Step Response_35\u00b0C_60min_1.xls",
+    "bytes": 188416,
+    "sha256": "91568da563a7c6aed845831ba7eed1f31ff48ae06d8bcc14c4e1389c3ed76b66"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/3a4dcb4e0a09/2018-10-02_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 14808111,
+    "sha256": "50423403761725d9f70f06387f8f93427bfd404de1ae3dd107af01cf37dbad8f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/3a98332eb190/2023-11-03_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-5.xlsx",
+    "bytes": 1525536,
+    "sha256": "7ed7a93e1412e5769d9c980dd5cd13505d305bd06fcda046e618337c32c479d3"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/3b4afdd2173e/2019-08-30_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 4942431,
+    "sha256": "c6f28ec7594f066b0b4185c789c6416cdd736995919daa9a61905718a0c69000"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/3c593d7575af/2021-01-26_Setpoint-Profile_Kombi-Current-Step Response_10min_2-3bar.xls",
+    "bytes": 196096,
+    "sha256": "f5ceaccc71405a74c960c226a34365fe2643bf15f723bf46dc77eb58b05420f9"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/40443f985644/2018-03-07_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 4807672,
+    "sha256": "8c65b970778d97c396675558e8788850022e1c3fa4dccc467f4d59b5cfd9521d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/43384617cba4/2018-03-22_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 12606729,
+    "sha256": "66c7833accaaf1adf7fe0b3b6fb9f36c01b1326d25df350a0ec566bf7761967a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/4455ee430300/2023-11-20_Setpoint-Profile_PID_Dynamic-Ramping_turn-off_meas-4.xls",
+    "bytes": 727040,
+    "sha256": "e280185d94e919e36dd8734d50cf03bb5e2c012084acad885d4a9e9fb2eb1f86"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/47110f3c03cb/2018-08-02_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 1298675,
+    "sha256": "5054f47a6fab825f1e459824509029927284cbe7c04688fa9013ce37045befd2"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/47999bf9ded0/2019-02-20_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 15653367,
+    "sha256": "fe87acb789ed0c735a5199b4efef1f77ab1339f1f4b2377faf570a2fe4558a69"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/48554cca135a/2020-12-15_Data_measured_Kombi-Current-Step Response_HighlyDynamic.xlsx",
+    "bytes": 14818878,
+    "sha256": "91ef80b2a20efd2bdc84b2ffa9e70f4d615259ca35cdcf494322d277f5dbed51"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/48ee4eaa3a14/2019-06-19_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 19867369,
+    "sha256": "9821bf23078970f0abea0a5dea1c48edd092ecd87c7eae1ef38d148a56250637"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/4a5e78644ec5/2023-11-03_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-5.xls",
+    "bytes": 708608,
+    "sha256": "5e75c86880838d111f72c941c8dca596cb2c2d589ccfea212ebef2b224ba97e2"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/4eae67bced44/2019-06-12_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 4115091,
+    "sha256": "9368e9afd8a8479ab0552046e78928b3c0c92f7950cdfc0149ab5c6f15141f77"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/506433ebfbc1/2021-01-28_Data_measured_Kombi-Current-Step Response_10min_Single-Stack.xlsx",
+    "bytes": 13895957,
+    "sha256": "6af704eecd51bf5257edbab24e44b401b2e99fd045b1767222f1254d98f5283c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/539b6ed0c9d5/2018-02-28_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 15580044,
+    "sha256": "8945870fb2f40c4693131683bacc908c70124f747451e3f0c0838c2881a71900"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/5448731dfbe5/2020-11-19_Data_measured_Kombi-Current-Step Response_65.C_60min_3.xlsx",
+    "bytes": 15147839,
+    "sha256": "7494694831236d485b9a218c68abad9a2fe8bc99ef541092d1427d0bce64ac1b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/5745d8ca6731/2023-11-29_Setpoint-Profile_Static-Feedforward_Dynamic-Ramping_turn-off_meas-9.xls",
+    "bytes": 758784,
+    "sha256": "516f405dffae81f703713d3ab08c15d5744efc5369f608209633c896ded72ff2"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/576e3cc6bf0a/2018-08-15_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 14036962,
+    "sha256": "1558466f29131b96ea1bfa29837cada0c5de1a03e485f8c39e9b4d030b2d9e7d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/57c9f81b723f/2020-11-16_Data_measured_Kombi-Current-Step Response_65.C_60min_1.xlsx",
+    "bytes": 14774676,
+    "sha256": "64b32677fe7b9a960065f4c88ff7a5239b996cae55ad18fc1bcd6be1cba4e4c8"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/5af221e8516c/2023-10-26_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-1.xlsx",
+    "bytes": 1862426,
+    "sha256": "774e153791bdc09a7040fea67c7f69f3962ff4234f645a236271f36d46c6799d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/5bc7b967aa29/2020-11-11_Setpoint-Profile_Kombi-Current-Step Response_60min_4.xls",
+    "bytes": 187904,
+    "sha256": "88fd07f09a422c22c02a0d68e526bc655d1d5aa1d636c06e9d13f6d348f94a15"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/5cc160e8acb0/2021-02-10_1st_Data_measured_Kombi-Current-Step Response_10min_varPump.xlsx",
+    "bytes": 4604380,
+    "sha256": "2930dd154a9ccedbbd765e2bad2ff9b292b8b7ebd6e652d172d318bf3d4496ea"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/5d0b48c3c8c8/2023-11-09_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_turn-off_abort-9.xlsx",
+    "bytes": 1791696,
+    "sha256": "28a44f4a8ea6419e24dda73fa52ce1769df4b3c92f570c005cf253ee15e1fb92"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/5faa1ae3b69f/2020-11-23_Setpoint-Profile_Kombi-Current-Step Response_65\u00b0C_60min_4.xls",
+    "bytes": 187904,
+    "sha256": "60d7180cb69c7318ff7801047cc0ed8ffe9852afc7ba7551bf062f79f44e02d7"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/6100b08771ec/2019-07-29_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 9654722,
+    "sha256": "570fb0994bdcb1f8a15b286395d07220c20f4ff1e2f85fb1b473d75b19a5e218"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/62b6fded0922/2018-09-24_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 12701271,
+    "sha256": "003c28195e0370d42a9607b4da579e13715711429fc6cd8513e2ac23ff7974a3"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/6832d5028577/2019-07-25_1st_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 1834777,
+    "sha256": "8603277e357b018d5d308c0cd73d2087f9903b7687ed654c3c2e8d765db15bff"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/69eb8cd2e35d/2019-07-25_2nd_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 11371454,
+    "sha256": "0f36eb477fa422e99b697580ebf38545a58a8af37fc239bd6c6a3433db4c267f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/6ab4255e1f34/2018-02-26_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 2906962,
+    "sha256": "2d4374f794a6c5fa062f4f9082b653636bca845d9a40ab996742f17b53d634fb"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/6ad32efb826e/2020-11-13_Setpoint-Profile_Kombi-Current+Pump-Step Response_10min_2_1bar.xls",
+    "bytes": 203776,
+    "sha256": "0fcca53f40c50b866ba69e43b84ecb5f64de9c0bf94e2c070d8e655232132d91"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/70e6a4b85e91/2020-11-09_Setpoint-Profile_Kombi-Current-Step Response_60min_2.xls",
+    "bytes": 187904,
+    "sha256": "cdc2b9933add2f3e0da1f42234273182b256d25c306f25106cd7fc8a83b9673d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/72431260c6ce/2018-08-28_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 10212875,
+    "sha256": "853ac58a0afe1b8fdc33332f0a3244949ce8684f52bea3afc11b462198bdfa1d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/75e93db1068c/2020-12-11_Data_measured_Kombi-Current-Step Response_45.C_60min_1-2.xlsx",
+    "bytes": 14381728,
+    "sha256": "ab329852df069a95d43bb49b5784292c650c2f3624e38adcc988d80215b7421e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/780a30852b49/2021-01-27_2nd_Setpoint-Profile_Kombi-Current-Step Response_75\u00b0C_5min.xls",
+    "bytes": 210944,
+    "sha256": "a4718f0c88b1958b3394baedcd13996a60f0d4a8044b137201fccc95b779df5c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/7a294b60c3db/2023-10-26_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-3.xls",
+    "bytes": 708608,
+    "sha256": "d3b23f3a89aa1b012c68b57317a6a4c8b7e8e0af83753af48562bb9e531ff2a4"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/7c52cb222a23/2020-12-14_Data_measured_Kombi-Current-Step Response_35.C_60min_1.xlsx",
+    "bytes": 13883835,
+    "sha256": "bf5c0594a338b53b1d7467052ed0d0de99516635f9ba4f1e5f7085e26b7aae95"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/7c90a9f185d8/2023-11-13_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_turn-off_abort-10.xls",
+    "bytes": 727040,
+    "sha256": "ed51bde45f812fe310d9330ff3253130db5d7549279c272de6e5a44850020cfd"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/7f1563c57fe9/2020-12-10_Data_measured_Kombi-Current-Step Response_45.C_60min_1.xlsx",
+    "bytes": 6512736,
+    "sha256": "242e996271154275fae64c7a3f26a5d2d259cd6189bc06439ffddb8c39f14611"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/80b81fefc40b/2019-08-02_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 3949755,
+    "sha256": "b3a99907f3513d54d59c29018ce60a75814ee0bef53082755951ba0b80aa4122"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/8105ceff34fa/2023-11-13_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_turn-off_abort-10.xlsx",
+    "bytes": 6471725,
+    "sha256": "266b61f3156b07458084ddf4d2ea7a7dd6be7fb00d641cc71042ba9db9c8fd7b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/869db02fcd7d/2021-01-19_Data_measured_Kombi-Current-Step Response_35-55.C_60min_1.xlsx",
+    "bytes": 16886007,
+    "sha256": "671678c9c514fb45f010a4b92519c88d658e2418031b2babe9cfb7192385e32f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/86c89884897d/2020-10-14_1st_Setpoint-Profile_Heat-up_1.8V_75C_15lpm_Low_Current_Densities.xls",
+    "bytes": 190464,
+    "sha256": "2c2612ac74778e4f34b7f36831513cc4906cf04ca589c451f9209c8e74a6ed94"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/8a20c8db48a1/2019-02-25_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 14978553,
+    "sha256": "7cbdfd9480024245e521e4a63791db46d48c4f84b3344a5f70ba3b78bd47641a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/902f027ce71f/2019-08-05_1st_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 3197563,
+    "sha256": "1cecced90024abf1c031701c6604c931a4df5ebdfc3932a99355d37a0c516f4b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/90d2144d0c4f/2023-11-09_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_turn-off_abort-9.xls",
+    "bytes": 727040,
+    "sha256": "e3d45671a838378d2076fa6b7a692f33609fb7274028b10c439fcce8e716ef38"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/93c8aad69992/2019-06-07_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 5164448,
+    "sha256": "b76357f52e1ea8bf727cdeeae7c42c575275045fac649e7dbef56d28473ba94c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/9552593633db/2018-03-06_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 12775257,
+    "sha256": "7695733ac6f51b664737c88cb78bdbb07865f704e074ca1038dd500338818bcc"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/95788e15446f/2023-11-14_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_turn-off-1_meas-2.xls",
+    "bytes": 727040,
+    "sha256": "cbeaa61652f079a62c8c76ebeedcc253898cc2b3ad6cd9f2edc24c66b5bf7382"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/97142f2969b6/2018-05-22_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 7577589,
+    "sha256": "9039e8d87124b84369aff212851b41be75822a4ef25485031dc6d95a6973743c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/9aa8bcea66d5/2019-07-24_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 12382581,
+    "sha256": "baae276436b1ae26f4d17f7d901fd042ecffd290e2e4afbf8d3b86a6af579b0b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/9b6c9413b55a/2020-11-12_Setpoint-Profile_Kombi-Current-Step Response_60min_5.xls",
+    "bytes": 187904,
+    "sha256": "fbb817c012add26a656f4b5d61d9fbde177818e426b5c2c88e0ed0e3b62aa7e2"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/9cde3a86526c/2018-03-08_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 14144590,
+    "sha256": "e41c8c06fd7a1172728f875ced244052b8b27f5a5abf2652775cf52799c4ee12"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/9db074cc55c4/2023-11-09_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_turn-off_abort-8.xlsx",
+    "bytes": 9234809,
+    "sha256": "d986ba341c335926de3e3d8ea29b82d4bac92ac0715dc71bc3f5f3bfcb8c6612"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/9e0844298f10/2020-11-04_Setpoint-Profile_Kombi-Current-Step Response_60C_10min.xls",
+    "bytes": 193536,
+    "sha256": "81aa1e78cfca15a0cf5ea4d352deef087d9f81855f1f442dc949b6ea4b19a9cc"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/9f2fe753a330/2023-11-29_Data-measured_Static-Feedforward_Dynamic-Ramping_turn-off_meas-9.xlsx",
+    "bytes": 16543323,
+    "sha256": "53c8dd78f32eafba3543ff9ef5f65b94d6454d0130c48b8e11f12b29b058d5d4"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/a01f33bab23c/2023-11-15_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_turn-off-2_meas-3.xls",
+    "bytes": 727040,
+    "sha256": "061af3354f671f1efc44fcd5a4e536144fa4814fe7b0ef20609743b8c85e005a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/a52779516ecc/2023-11-23_Data-measured_Dynamic-Feedforward_Benchmark_no-turn-off_meas-6.xlsx",
+    "bytes": 15309197,
+    "sha256": "3e248d1c38e8f6d97fec3b72ec17f86d31d91beb9d7c58bc2f9b0a2f6bcd4667"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/a61f6b956e1e/2019-02-21_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 18192741,
+    "sha256": "5dd8d899dff7240ae817d307c681ebf208dc4d40c4cc2de355f63443a6f459c4"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/a7ce97cfbf4c/2021-01-14_Data_measured_Kombi-Current-Step Response_55.C_60min_3.xlsx",
+    "bytes": 15190375,
+    "sha256": "33143b6be606ef13be8020f875d5ce51dc78115b80ee7eb3441baf98a13cf8fd"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/a87090a7b622/2021-01-15_Setpoint-Profile_Kombi-Current-Step Response_35\u00b0C_60min_2.xls",
+    "bytes": 187904,
+    "sha256": "c7701cb32464f9f601256eff83d7bab36b1eb662ad83d5de8944bf0b18894bd2"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/a87e22e2a451/2023-11-03_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-7.xlsx",
+    "bytes": 2278697,
+    "sha256": "6c274b065664feae94a827820d3424c32068ea612fc41eb20b0351da082bb157"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/a9c2538fc0c1/2019-02-19_2nd_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 2198329,
+    "sha256": "e1dc8a02bdabac15d35aacd60e6944e9794e8ef1206e8355ae7d4ee7fde94600"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/a9c392ac8fd8/2019-09-03_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 516254,
+    "sha256": "656931c11e12cf1c43f6736a8e4ae798735c1be56836a96aef9f6d1aacd0c903"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/aa04c0f36607/2019-07-23_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 3953134,
+    "sha256": "809d75b93a73d25df247cab2aea781cb0c6fe7672b245c1d857d6117dce43b59"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/aa7e43c4dafc/2019-05-27_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 1551897,
+    "sha256": "a921a4a2dcb03bbccc48a5fbdc343eb8d6e44dc114be1e45a4c82f791cc0868c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/ab6c596738d0/2023-11-03_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-4.xlsx",
+    "bytes": 2976753,
+    "sha256": "1b60bea8e52cb5e09762cbb8b3010d6b390b21fa1625ec46090eab9bf5d91859"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/acf7c4c48b3c/2023-11-03_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-6.xls",
+    "bytes": 708608,
+    "sha256": "e70a9dad37c32be4e5ac49f99cd021389a6d0fc737836172c9fb73906626d79f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/ad43f6dab11e/2023-10-26_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-1.xls",
+    "bytes": 691712,
+    "sha256": "781cb766c32d71adc45b981f3ffe2f5b2a439bcc2d0ea271df8698bfc9500040"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/ad4bdb44317f/2020-12-11_Setpoint-Profile_Kombi-Current-Step Response_45\u00b0C_60min_1-2.xls",
+    "bytes": 187904,
+    "sha256": "09248ce96e6f881eb4e3cb88e350581daf96acf7389c24da0937cf7fa861b6ea"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/ad4f779809d1/2018-06-12_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 11916888,
+    "sha256": "759a23badd7b90747be625f5e72f58e0d953e8437d26d21b291edf1d781e9b03"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/aeea707608cf/2021-01-11_Data_measured_Kombi-Current-Step Response_55.C_60min_2.xlsx",
+    "bytes": 14528990,
+    "sha256": "4e8ea190b8fda203b217a4b0d49bea7ba08c442cbfb207b865732c276586fd32"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/af3f36331f32/2023-11-23_Setpoint-Profile_Dynamic-Feedforward_Benchmark_no-turn-off_meas-6.xls",
+    "bytes": 693760,
+    "sha256": "84b918265f37694787721e01a1c2242fb5bc12f047b930541fd21b4c91a269d6"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/b083886895a8/2018-06-11_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 16239365,
+    "sha256": "382536bf5c4196d80a15263ed612c5a583974a0782987c1bfea6ecd8a3fde393"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/b23fe42b3154/2021-02-10_2nd_Setpoint-Profile_Kombi-Current-Step Response_10min_varPump.xls",
+    "bytes": 200704,
+    "sha256": "b6545673aa0c2b10f3bca513d2ad3bd8093bb72d34be7e2ce5788ae0b119b293"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/b2d027960941/2019-09-18_1st_Setpoint-profile_Current-pressure-temperature-ramp.xls",
+    "bytes": 41472,
+    "sha256": "c509fc2e620d1cacde2cb80a53263578d4c9277abd2f0d752466afdffb9a9a89"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/b3d25434dcbb/2021-01-27_1st_Data_measured_Kombi-Current-Step Response_75.C_5min.xlsx",
+    "bytes": 5211113,
+    "sha256": "34fff28e46c196ed669c3ef627a3247a62abf1e4db3a30c1255d1ed63d3c799e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/b44f49b16571/2020-10-15_2nd_Data_measured_Kombi-Current-Step Response_10min.xlsx",
+    "bytes": 6946407,
+    "sha256": "13dd6090e38c0f8fe51cb5c6e286e61aeb2e595b1d32c4ff6fa09ed3924d2fc8"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/b68dbe1902f6/2021-02-10_2nd_Data_measured_Kombi-Current-Step Response_10min_varPump.xlsx",
+    "bytes": 11575623,
+    "sha256": "1070d3c2e0119940ad322137d26511ee862281f9ff6fff5e4331f15b6a44d514"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/b70ee7ebb8e0/2019-09-18_2nd_Data-measured_Current-pressure-temperature-ramp.xlsx",
+    "bytes": 2895318,
+    "sha256": "66f83eda9076df4b961b63d43fe3841d535d820b5449677490ccbc9e5826d42e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/c17e7b5a09a0/2021-01-27_1st_Setpoint-Profile_Kombi-Current-Step Response_75.C_5min.xls",
+    "bytes": 212480,
+    "sha256": "8dced6487f2e39322193d50139c65a0d3baef12ee0b609fb9072491bff29da28"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/c26a78d2f8ae/2021-01-15_Data_measured_Kombi-Current-Step Response_35.C_60min_2.xlsx",
+    "bytes": 13873260,
+    "sha256": "86578448e9e048d9277cd0c2d7c6af7a7721dfa66244d12c2ccce6c711ea1b6f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/c2808c247da5/2023-11-03_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-4.xls",
+    "bytes": 708608,
+    "sha256": "7a0405ac09cdebbf9b0a4eef129db9a6d24a4efda45e8ccb30af59feabf48e04"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/c3533a2a3cb3/2018-06-14_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 5665254,
+    "sha256": "31d4a3aa3e85058bbc5a8a571923b51d7dfa241e486cec8ad0d4a421accde28b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/c527b50fe29e/2023-11-03_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-6.xlsx",
+    "bytes": 1315241,
+    "sha256": "4b7d31e58b7cd152d2f212c5b73cf0cc7e68c763fc5734f2c0a1b46ec149712e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/c8121be1081b/2020-12-15_Setpoint-Profile_Kombi-Current-Step Response_HighlyDynamic.xls",
+    "bytes": 247808,
+    "sha256": "5af98d35cd18986bb46ec86d5fe1be4cd0ae26e2cb351e527804ec1b4d68a418"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/ca20de84e85b/2023-10-26_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-3.xlsx",
+    "bytes": 2469201,
+    "sha256": "2ba84bf01e4316dca2db6d76138d66b8138f18597e7adfd6ec6e7d9496f14c8f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/cb7de36f2217/2019-07-22_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 3301732,
+    "sha256": "558872e3bc1f8bffc2ccfab40f968e955de0cf1c381ade53ccdac491856d7a75"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/ccf0fe0e94b3/2021-01-27_2nd_Data_measured_Kombi-Current-Step Response_75.C_5min.xlsx",
+    "bytes": 3701850,
+    "sha256": "362f3f97fb3c21643363be3540b7caea16afba07e6e2ca4139dcc13493421e3f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/cda0de4637a9/2018-02-23_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 6874980,
+    "sha256": "db583ad8bff327a82cb60e6a5a226815e5baaac8e15e79e7dea3608b96360299"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/cf7dc5a1fb1c/2019-02-18_2nd_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 2865232,
+    "sha256": "757a10ed068457e58398b9e316122c575ac7985558df4fc4b5eccfadebdb2742"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/d05b52a3aa31/2019-06-13_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 9345306,
+    "sha256": "8d14caa4b082e24006101db7fd49db40d2a67bb6523c4c10de0236d03f1c48ac"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/d0ebad02c02d/2021-01-12_Data_measured_Kombi-Current-Step Response_45.C_60min_3.xlsx",
+    "bytes": 13537128,
+    "sha256": "f19c9c0a68d6c61af25a671629628b376f04a2673a353d99d015025323a22a5b"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/d15f6a5321bc/2020-12-10_Setpoint-Profile_Kombi-Current-Step Response_45\u00b0C_60min_1.xls",
+    "bytes": 187904,
+    "sha256": "cf75fecba48c50631891c9a11f90778cfa5811382c12885648ec6f019411ae52"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/d1d9689d5623/2018-06-06_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 13869885,
+    "sha256": "789685c9b531ca02a315841092247b29e8f2967903e6c17f563e2853d8745d0a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/d32d42625540/2018-06-05_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 8367977,
+    "sha256": "10a2ac059597145fbb31db1e223eb3497ca55f588f1250aa04c786908c257bbb"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/d37b8153388b/2023-11-22_Setpoint-Profile_PID_Dynamic-Ramping_no-turn-off_meas-5.xls",
+    "bytes": 708608,
+    "sha256": "73c04cb1a4b269d4d58380ad9194eb9e140d79c1d145e47d6ce0dcdf1cdb1c0f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/d52e3cc75724/2020-11-18_Setpoint-Profile_Kombi-Current-Step Response_65\u00b0C_60min_2.xls",
+    "bytes": 187904,
+    "sha256": "6dd0153058d0aae9382345002a5f18311cb2a629f5254b67f82bb5165e20eacc"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/d76ae7bc3bd0/2023-11-09_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_turn-off_abort-8.xls",
+    "bytes": 727040,
+    "sha256": "9b30bb8da6fc001b0ee2f44e99d24f6f62317fad5a5d441c5eb22bf1e79b078a"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/dde30244774a/2021-01-12_Setpoint-Profile_Kombi-Current-Step Response_45\u00b0C_60min_3.xls",
+    "bytes": 187904,
+    "sha256": "60f829941ee0894d48931fc4ccad3de194069835fb96c86e71fe4b5868eb21e5"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/e181e9307269/2021-01-19_Setpoint-Profile_Kombi-Current-Step Response_35-55\u00b0C_60min_1.xls",
+    "bytes": 189440,
+    "sha256": "1dc8391b15cc9dd6d3f5939f802c0e8e36e3bb3df7fb772443c7f24e2055bf67"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/e2670ec83eaf/2021-01-18_Setpoint-Profile_Kombi-Current-Step Response_25\u00b0C_60min_1.xls",
+    "bytes": 188416,
+    "sha256": "b0a73540c43d2f2d5570f317d71fc083c8daaebdcc4eb023e888b41fa77d88de"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/e2a18addc8ca/2019-06-11_2nd_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 4426515,
+    "sha256": "4f1cfcc0c0965a35e0485d90048069ef555bedd39e51f3024b8af10df6ae5b3c"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/e4f18c8b34be/2020-10-15_1st_Data_measured_Kombi-Current-Step Response_10min_abort.xlsx",
+    "bytes": 1572708,
+    "sha256": "b387755145863a129525d2014d284774c7981b95f0b4ffa9b7a883d89a6a7167"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/e4f816aa4d4d/2023-11-15_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_turn-off-2_meas-3.xlsx",
+    "bytes": 15627244,
+    "sha256": "87b0fb95d6c89f42c677a77475f250ca2c7ac51cb6f44ff0efc64d34f851e682"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/e5bd5444b72b/2018-12-07_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 11350898,
+    "sha256": "101abf65d06cecbf59536f28145e76a272679c550c96f752e9586aef8f22dd9d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/eda1718d629e/2020-12-09_Data_measured_Kombi-Current-Step Response_55.C_60min_1.xlsx",
+    "bytes": 15461141,
+    "sha256": "8807201b7125836535f9d1c6dc32c7f0b5575c4eb46d51a2f523a7b6edbcce2d"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/ef4927d30c1a/2019-03-11_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 15635447,
+    "sha256": "ab92bf83f5e4c8fb76c00d5a51f45e7d65e9f2708d4a69a742ea3244362ec4aa"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/f09c735e9534/2021-01-28_Setpoint-Profile_Kombi-Current-Step Response_10min_Single-Stack.xls",
+    "bytes": 193536,
+    "sha256": "d439f180f1bbfb39fab34c4857dfcaf84637e42891275c41e0cd6ddfbd47f7bb"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/f1fb019b7600/2018-10-08_Data_startup-phase_manual-mode_temperature-control-loop.xlsx",
+    "bytes": 15859781,
+    "sha256": "6ac84968d6f7a57afeb981135d5659cdb30930aee1a48c55903049f04d1d5193"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/f3e8180b7463/2023-10-26_Data-measured_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-2.xlsx",
+    "bytes": 5969611,
+    "sha256": "e757c4f7da53522aa123c568009de61be9861432c2a996dbae906f3a239ea0f2"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/fa91cd6216eb/2023-11-03_Setpoint-Profile_Dynamic-Feedforward_Dynamic-Ramping_no-turn-off_abort-7.xls",
+    "bytes": 708608,
+    "sha256": "04d42aedb509c0dcef7933987f8369701efcd757ac489b1e1c53884429a0355f"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/fd5c961adbc7/2018-03-14_Data_startup-phase_manual-mode_pressure-control-loop.xlsx",
+    "bytes": 16888037,
+    "sha256": "2c015054d89295ed9586d724d543ddcdf9542b9da2cc9bef36256ddbaaea1e23"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/fdedb896ccf2/2020-11-06_Setpoint-Profile_Kombi-Current-Step Response_60min_1.xls",
+    "bytes": 187904,
+    "sha256": "3701bd950a527377399054954dad0277181ab70ca6c0eee2bb1f051eed67ecc9"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/fe6f82b20bbc/2020-11-23_Data_measured_Kombi-Current-Step Response_65.C_60min_4.xlsx",
+    "bytes": 14180714,
+    "sha256": "5a376eb4ca618932ff230ef5f0b630879e92870ead6fe08e14e090690b48e47e"
+  },
+  {
+    "path": "FEKKSS_RAW/OFFICIAL_FEKKSS/_LONGPATH/fe7f747aaebb/2020-11-19_Setpoint-Profile_Kombi-Current-Step Response_65\u00b0C_60min_3.xls",
+    "bytes": 187904,
+    "sha256": "bd3fd63ed0a030c91c4f488d6ec6051f08ffd673a945394f2a27b4efb383ea61"
+  },
+  {
+    "path": "JULICH3_S15_UNIFIED_DIGITAL_TWIN.py",
+    "bytes": 368159,
+    "sha256": "05aa7255b122a2b6fdc8ae05b9bda77db8c96e44ed55f688d46ebcdb886c1911"
+  },
+  {
+    "path": "LICENCE_DECISION_REQUIRED.md",
+    "bytes": 588,
+    "sha256": "f7e076fff29c7bd6a6b20a07442095fc7b231f97ced04626eaa231b6a295e179"
+  },
+  {
+    "path": "README.md",
+    "bytes": 4037,
+    "sha256": "c2455d7e709c49004757d77997134bbe3990135f04d396ea6bedd62e3e6d53a8"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/WIND_MANIFEST.json",
+    "bytes": 14870,
+    "sha256": "c6dc1360d88895f96a87306d2e8cced21c21a920536f921d239bfe640ef292b7"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+    "bytes": 2313759,
+    "sha256": "e39e7de540313c3fc74d6fba9bf6b571ae8bbac9ea2c8e4ae574fbeba60ef88b"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/10minutenwerte_wind_03321_20200101_20251231_hist.zip",
+    "bytes": 1388315,
+    "sha256": "968c027770bf18ee5e42b1886f105eac17fa240114b73d719aaebfe74ca1b7d2"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/DWD_10MIN_WIND_HISTORICAL_INDEX.html",
+    "bytes": 165071,
+    "sha256": "0a1b8cc782903ec25a728b7d8e48916f07158988848c5f3dbe690995af95173c"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/DWD_10MIN_WIND_STATIONS.txt",
+    "bytes": 351927,
+    "sha256": "afedb6aa46bb33979d344282c6609d4fd33cd4a1ff55a4a5b428b5abb0204fc9"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/NASA_POWER_HOURLY_2024.json",
+    "bytes": 316514,
+    "sha256": "943bf69a27ba1c3d62927057436cc9bd41be6adb2c668fb799d1e3c324d39a0e"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/NASA_POWER_HOURLY_2025.json",
+    "bytes": 315219,
+    "sha256": "465bd5d92eb13b0899d4a9e4b3b4d4fd4d144cda376684f9cdef5684d9444a7d"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-01.json",
+    "bytes": 21950,
+    "sha256": "fa476d61f462c2706b2991ef55f4bac74beb50d30429e84cb6b30dd935ebe1bb"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-02.json",
+    "bytes": 20529,
+    "sha256": "b94dd8eb21f339354805070fc2787ba05e715a2879f08057a59566ebcd0ad067"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-03.json",
+    "bytes": 21905,
+    "sha256": "93d3f10b4b565c0223e43c16825b9483bcd9eb4ac69414fe3d86e9333a0e0ca8"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-04.json",
+    "bytes": 21221,
+    "sha256": "018839a747ad23b955c6035f2655a59bb30bcfdea9346e1908a73544925550ce"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-05.json",
+    "bytes": 21905,
+    "sha256": "dad127818b86efa9f099a499972903e0ac28e0cdb48ae23a2b8c24e7fac1cd1e"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-06.json",
+    "bytes": 21210,
+    "sha256": "59bf302cca2d06a39fb705d724b59e6f950ac7b0800ef0fd2dfbadb711dca403"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-07.json",
+    "bytes": 21905,
+    "sha256": "1e765c749d804fd8e4c39ce8f648026b7244cd872536ade6a44cf650fe6db499"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-08.json",
+    "bytes": 21907,
+    "sha256": "f5242e9e7149c5149658ed64b928cd5213cdbfa15e300f2a0de219fac5570a49"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-09.json",
+    "bytes": 21209,
+    "sha256": "67303ad46bc65741a115ba0fc64fb28095ca83604377a4eb460693fd34638b40"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-10.json",
+    "bytes": 21903,
+    "sha256": "7aef380b67fc43d031119a9cfa3cdcb39f154c44128310aecceac2bb42694f64"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-11.json",
+    "bytes": 21212,
+    "sha256": "0351fd9554bbd5ef5f9c3c6dacf8ced979e9bf7f25eb191e34d30d559f6bce98"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2024-12.json",
+    "bytes": 21911,
+    "sha256": "4691737fb2c29d717981eebb8ce2e8641766fed62147e54194dc2a217250ce38"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-01.json",
+    "bytes": 21912,
+    "sha256": "e775b6c5b85d2e226d2e522754692ccdfdaf1b7adeb8f92e87afea053c62d101"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-02.json",
+    "bytes": 19818,
+    "sha256": "ebd9fc854c7f917e503670050a43ff0cf37cb496b285c5f7467b8f835aa54a09"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-03.json",
+    "bytes": 21906,
+    "sha256": "9ca0843306b513ba408a41270267b3d7e5fad2d83e3f9185bffd80391bc74c81"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-04.json",
+    "bytes": 21210,
+    "sha256": "77a1db60017655f5e3de99bc29fca7d07b08bb6f99eb32b732a9476777bcdfbe"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-05.json",
+    "bytes": 21906,
+    "sha256": "fe0c79892c87561d2a1567053a4aec3f864bbeabd5715dc02b7ff3b258daebfe"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-06.json",
+    "bytes": 21209,
+    "sha256": "f6ec4d9fd473d05fcb3cbee213b50891d04c49a622ffea0ec74c52ebf5674d7a"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-07.json",
+    "bytes": 21906,
+    "sha256": "e565204dc515884611567ef1dee9db7c1426096a59cb5b9d885a403b5f526b3a"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-08.json",
+    "bytes": 21904,
+    "sha256": "a0116b6427e4dc825cdad73136565853643c41d7a628ba76d6110c3023c26528"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-09.json",
+    "bytes": 21210,
+    "sha256": "c6b372efe4f976c6837f6e5af30562b922ed87933f7081e233395d1474b82328"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-10.json",
+    "bytes": 21913,
+    "sha256": "36ed2e8d8d13f71c1d66f58db89d4fa3e8ca526d37f988b01ca762a9a20be8ad"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-11.json",
+    "bytes": 21209,
+    "sha256": "df158ba3fb86573cce4798fe89a22fe88b37747118e78070eeb381939bd5fbc7"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S11/raw/OPENMETEO_PREVRUNS_2025-12.json",
+    "bytes": 21906,
+    "sha256": "5ada98a94a5efee7dee5ff6eecfd2a2fb0ca4b5d8cafc9634d4089088a6ca078"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/WIND_MANIFEST.json",
+    "bytes": 6032,
+    "sha256": "1d46d0d756b3e6e1a608bcefaf56f72d540d313ca1bc4b40226d896ac010f061"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+    "bytes": 2313759,
+    "sha256": "e39e7de540313c3fc74d6fba9bf6b571ae8bbac9ea2c8e4ae574fbeba60ef88b"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/10minutenwerte_wind_03321_20200101_20251231_hist.zip",
+    "bytes": 1388315,
+    "sha256": "968c027770bf18ee5e42b1886f105eac17fa240114b73d719aaebfe74ca1b7d2"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/DWD_10MIN_WIND_HISTORICAL_INDEX.html",
+    "bytes": 165071,
+    "sha256": "0a1b8cc782903ec25a728b7d8e48916f07158988848c5f3dbe690995af95173c"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/DWD_10MIN_WIND_STATIONS.txt",
+    "bytes": 351927,
+    "sha256": "afedb6aa46bb33979d344282c6609d4fd33cd4a1ff55a4a5b428b5abb0204fc9"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/NASA_POWER_HOURLY_2018.json",
+    "bytes": 315305,
+    "sha256": "4a61c80acefb55d9e72b0857a8c8e793425c0849c91e66ce7906731210317164"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/NASA_POWER_HOURLY_2019.json",
+    "bytes": 315707,
+    "sha256": "833ce46c66b48502fdf324db9657b99db2a3f73b4921bf81bad710207dbb66f8"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/NASA_POWER_HOURLY_2020.json",
+    "bytes": 316872,
+    "sha256": "fb390707cef44c4f81de1d9a94852086b6f2bf7382cb0a48aad67e71b9f39eba"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/NASA_POWER_HOURLY_2021.json",
+    "bytes": 315328,
+    "sha256": "6babf8a294a81cdb7916be4f35b0e08979a33150802fda3580caa7b213c35da7"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/NASA_POWER_HOURLY_2022.json",
+    "bytes": 315508,
+    "sha256": "8d24902ea1162ac6b3c29a0a3fdb7b74e186947999998253fa45904d51ea3818"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/NASA_POWER_HOURLY_2023.json",
+    "bytes": 316284,
+    "sha256": "e6dcd5737aafa4c2fb07847275d269e30251c1729d6474c7321f1f5e60ce5613"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/NASA_POWER_HOURLY_2024.json",
+    "bytes": 316513,
+    "sha256": "ee32726988fd4100743b256e918b4fd1480df4880bf22135e3bb9fa4b8548b2a"
+  },
+  {
+    "path": "WIND_INPUT_JULICH_S12/raw/NASA_POWER_HOURLY_2025.json",
+    "bytes": 315219,
+    "sha256": "94f0a38c026fc276ab3d8e3eb62c9c3171b36da39d0d508a0cd4827b9c06fa26"
+  },
+  {
+    "path": "checks/BUILD_ENVIRONMENT.txt",
+    "bytes": 190,
+    "sha256": "bb587f85e41f257de9999995ed756f847fde1972fc77f2ea6535d990534865a0"
+  },
+  {
+    "path": "checks/LARGE_FILE_REPORT.md",
+    "bytes": 475,
+    "sha256": "88b0373bf53ab5a9930668bae9e7651b8b7db579741e4ed9db5eb75920f53ed5"
+  },
+  {
+    "path": "checks/MANUAL_REPRODUCTION_CHECKLIST.md",
+    "bytes": 941,
+    "sha256": "12d1caa8ae4f3142783f84d6abb8f60ed602df867c5b2c01bdf5919fec6b4fb0"
+  },
+  {
+    "path": "checks/RELEASE_AUDIT.md",
+    "bytes": 1078,
+    "sha256": "c3bcf2f1c9b24d65a0bced605ebce58f37359a1d006bab15f97f7a1774f0666f"
+  },
+  {
+    "path": "checks/SELECTED_PUBLICATION_ARCHIVE.txt",
+    "bytes": 111,
+    "sha256": "8759bc54873ef1445588bb2770a6ed02a46b34ab679a65b0674672c09c4fbe7c"
+  },
+  {
+    "path": "data/README.md",
+    "bytes": 461,
+    "sha256": "b4edc0ae205cb8daf213fa70f543967bafb2c88fa818679ac51f5433ce5e4b1e"
+  },
+  {
+    "path": "data/figure_evidence/README.md",
+    "bytes": 541,
+    "sha256": "2ad839f5639dd1db838cb91547aa6d9d0bc68c418e4265aa7cdcb4612240cb4c"
+  },
+  {
+    "path": "data/figure_evidence/S10_TWIN_SETPOINT_PRESSURE_REVIEW.zip",
+    "bytes": 2939754,
+    "sha256": "4296a745fc1d117547d2c56633a86f35e3b75c887be74c8140e3475ead3c4c27"
+  },
+  {
+    "path": "data/figure_evidence/S11_WIND_TWIN_FORECAST_STUDY_REVIEW.zip",
+    "bytes": 399736,
+    "sha256": "9a41858b4438200946f1dd83df3b5fe90e88702d5beafbf06ddcb18730730076"
+  },
+  {
+    "path": "data/figure_evidence/S12_HOLD_TIME_ROBUSTNESS_REVIEW.zip",
+    "bytes": 640891,
+    "sha256": "ced252814bae9a837640e525655459ac8f5e5d794be62d05bb6003d9eb44496a"
+  },
+  {
+    "path": "data/figure_evidence/S15_UNIFIED_DIGITAL_TWIN_REVIEW.zip",
+    "bytes": 1305757,
+    "sha256": "84c76b480f02421a57ac7fa04a3424fbd91522a816b74283d37a42db59f7bf91"
+  },
+  {
+    "path": "data/figure_evidence/S6_START_MODEL_READINESS_REVIEW.zip",
+    "bytes": 880459,
+    "sha256": "1b1f187b852869bcfbd70ad7732e7b14e2b4731b91db57c4a53a622cababd839"
+  },
+  {
+    "path": "data/figure_evidence/S7_START_PENALTY_APPLICATION_REVIEW.zip",
+    "bytes": 742103,
+    "sha256": "4c6537c51e7a62a6d28e462b8980f3ca380678862b7fec8a46385ec3d83a132f"
+  },
+  {
+    "path": "data/figure_source/Figure_source_data.xlsx",
+    "bytes": 1545022,
+    "sha256": "7be9fd19fb7121c9b9c790ef107414983241d063a826c63edf940cdd6e8ac498"
+  },
+  {
+    "path": "data/figure_source/figure_captions.md",
+    "bytes": 10492,
+    "sha256": "d8c8eaae213896b1a4b75f08c3a8039971b7c24bb108e2dd54a5e9a81ef90237"
+  },
+  {
+    "path": "figures/main/Fig01_framework.pdf",
+    "bytes": 1271574,
+    "sha256": "12f3bb3135fcf3761d744f4625897c2b5cde7a77803a95ae07327bc8f1ebaf26"
+  },
+  {
+    "path": "figures/main/Fig01_framework.png",
+    "bytes": 5806707,
+    "sha256": "d0391692000ac550f4047563960b7405c6e7e555ea0d765c40b87f7b64b14ff5"
+  },
+  {
+    "path": "figures/main/Fig01_framework.tif",
+    "bytes": 15181460,
+    "sha256": "cc632d47c2656fad437e6ba904e459bb2bea66c10dbe9f499e22e5a7efd6c8b3"
+  },
+  {
+    "path": "figures/main/Fig02_process_schematic.pdf",
+    "bytes": 2803442,
+    "sha256": "848bdbfa7edf21ac15195ccc89d7087c23d6c7eb60b6a6894b267f7bba342d7e"
+  },
+  {
+    "path": "figures/main/Fig02_process_schematic.png",
+    "bytes": 2803494,
+    "sha256": "2c07528829f576eb7dc0914b92a8f2d05bb436bc4ee3d063117d54c2b8625e89"
+  },
+  {
+    "path": "figures/main/Fig02_process_schematic.tif",
+    "bytes": 3834550,
+    "sha256": "563b3f267eeb69ba5bcecf8c6bc292cdfecaf6b79e78302f685cbbd97af7f98f"
+  },
+  {
+    "path": "figures/main/Fig03_measured_stop_start_behaviour.pdf",
+    "bytes": 36700,
+    "sha256": "ae105186236de85e3e5a94a6119bb82aef769df5cb544a88e2392fb3d55382fa"
+  },
+  {
+    "path": "figures/main/Fig03_measured_stop_start_behaviour.png",
+    "bytes": 444552,
+    "sha256": "33339354c2dd293478ca1e5585b699183c7280c9f98e4983d50b4664e2c823e3"
+  },
+  {
+    "path": "figures/main/Fig03_measured_stop_start_behaviour.tif",
+    "bytes": 1038988,
+    "sha256": "079bb88ade407af2e4a44db88313711049afdce419c62ca3ad1d3420ae5398d8"
+  },
+  {
+    "path": "figures/main/Fig04_gas_hybrid_ablation.pdf",
+    "bytes": 24744,
+    "sha256": "d513180c34c4eb2a7cf4e4894e85b48ebc1df5b4011dedb99adc440277e6a21e"
+  },
+  {
+    "path": "figures/main/Fig04_gas_hybrid_ablation.png",
+    "bytes": 257044,
+    "sha256": "ca2ea349cc5001a82feeeed7f1d463c8184cdd1898ab5f985b7e34a6b5e6f322"
+  },
+  {
+    "path": "figures/main/Fig04_gas_hybrid_ablation.tif",
+    "bytes": 808082,
+    "sha256": "12e8823bc6bff988e1a05a41d4fed0b5bca91d04f9b10a1b4e61fd127bc72377"
+  },
+  {
+    "path": "figures/main/Fig05_pressure_temperature_submodels.pdf",
+    "bytes": 43405,
+    "sha256": "10c4f37d0d8a0623beccd8fe355ee24869fb64539f5dade69aca4a519da7fc7a"
+  },
+  {
+    "path": "figures/main/Fig05_pressure_temperature_submodels.png",
+    "bytes": 536580,
+    "sha256": "86e22a6727044de6ba568061bb2ac6af419d6213cabaa919e7358bdd250026b8"
+  },
+  {
+    "path": "figures/main/Fig05_pressure_temperature_submodels.tif",
+    "bytes": 1153186,
+    "sha256": "acf9e07fd5fc789155ff4d0d0391bf3dc3383d0b4017e2664413df8f1a2c5197"
+  },
+  {
+    "path": "figures/main/Fig06_coupled_twin_replay.pdf",
+    "bytes": 24343,
+    "sha256": "4aa9d3c588800035b23ac2e369aa536a90739ec3105a55979404da53287f709c"
+  },
+  {
+    "path": "figures/main/Fig06_coupled_twin_replay.png",
+    "bytes": 338368,
+    "sha256": "87d87e5fd777825fbe9a02fe07ce4ca9d287d70f72afadf0396cff2edceebccb"
+  },
+  {
+    "path": "figures/main/Fig06_coupled_twin_replay.tif",
+    "bytes": 637958,
+    "sha256": "867d163d20edae9826323aabfea436bc6623dc2bcaf0e3287c0d9f2941eb714f"
+  },
+  {
+    "path": "figures/main/Fig07_wind_inputs_and_operation.pdf",
+    "bytes": 31204,
+    "sha256": "252b095789aa438a1ecd2fc9199159abfdc758f870a857ef84dfa50873f4132b"
+  },
+  {
+    "path": "figures/main/Fig07_wind_inputs_and_operation.png",
+    "bytes": 541927,
+    "sha256": "7b6dbbb6ef1b0dcab1b68944e22b36df7df4118ade343ad9478486bb23e9383c"
+  },
+  {
+    "path": "figures/main/Fig07_wind_inputs_and_operation.tif",
+    "bytes": 1072924,
+    "sha256": "4e7aa1fdf950f4fbb8a17f89dc76d6c6b6aea733b20ae3938d8d1b2433d0be7f"
+  },
+  {
+    "path": "figures/main/Fig08_measured_gas_retention.pdf",
+    "bytes": 32481,
+    "sha256": "8bd5b92d348b1a5bd4dbab76850079811cf8ab1f3179966ad69470347910924e"
+  },
+  {
+    "path": "figures/main/Fig08_measured_gas_retention.png",
+    "bytes": 270374,
+    "sha256": "8e24a59d458027b5668966550d49a70e97015985f507bb0fbfb7475b62ac89e8"
+  },
+  {
+    "path": "figures/main/Fig08_measured_gas_retention.tif",
+    "bytes": 530162,
+    "sha256": "70bfa8cd9f7e95d221c792d31cd515632a19b592fb924ca5acaf594459a35235"
+  },
+  {
+    "path": "figures/main/Fig09_hold_time_curve.pdf",
+    "bytes": 28415,
+    "sha256": "fd512d6339b9cd8bf3e2f18acdd20e16ed3f7493961ac567384086f417a23352"
+  },
+  {
+    "path": "figures/main/Fig09_hold_time_curve.png",
+    "bytes": 416585,
+    "sha256": "45060c4dd2a673a3d741eee90fd3f523afcb599dace63b53af67fff091f34c05"
+  },
+  {
+    "path": "figures/main/Fig09_hold_time_curve.tif",
+    "bytes": 860400,
+    "sha256": "53a9f1d8f87e80c07f901a50c2418d53560cedcae4b0e317e9c48616ae92dae6"
+  },
+  {
+    "path": "figures/main/Fig10_per_start_law_and_robustness.pdf",
+    "bytes": 27057,
+    "sha256": "9200d94aaf109e0a9c753663c77247c9e7c70701bd906cc78ee302cf3fac5188"
+  },
+  {
+    "path": "figures/main/Fig10_per_start_law_and_robustness.png",
+    "bytes": 346528,
+    "sha256": "2531ba2a7795f671a91e60aa7cde800e51c31c65a66aa1298d1bb710cc04c980"
+  },
+  {
+    "path": "figures/main/Fig10_per_start_law_and_robustness.tif",
+    "bytes": 768092,
+    "sha256": "b2d097b72d6344481c0842629612e940e0b6163843d384c59f66d13d608fcb0a"
+  },
+  {
+    "path": "figures/main/Fig11_limits_of_weather_forecasts.pdf",
+    "bytes": 22904,
+    "sha256": "177f6062f8144984e5d82b519da0835d6bf254d2d41f7e1d311ce17f8bf2701b"
+  },
+  {
+    "path": "figures/main/Fig11_limits_of_weather_forecasts.png",
+    "bytes": 280102,
+    "sha256": "6774717ec2e845e315f765001557e8136e6f06060f10f3f24dcaa3e310008b98"
+  },
+  {
+    "path": "figures/main/Fig11_limits_of_weather_forecasts.tif",
+    "bytes": 601320,
+    "sha256": "9825c0901fb63f3786d744d46fd96a0e71076319bdf17cbdbf38d099a0b9bb95"
+  },
+  {
+    "path": "figures/supplementary/FigS01_start_events.pdf",
+    "bytes": 19132,
+    "sha256": "7060c1ff54b63b6ebbedf6a10c93f5a227a9217d03dc187552a024bd7e920132"
+  },
+  {
+    "path": "figures/supplementary/FigS01_start_events.png",
+    "bytes": 130298,
+    "sha256": "7ab01a1d79da93c18d3072bb6647e0c16175dea6f0d8b0e02982fa4b2bf6094b"
+  },
+  {
+    "path": "figures/supplementary/FigS01_start_events.tif",
+    "bytes": 458262,
+    "sha256": "df9960446131989f827b15e1f2013f8c547ccf26f15394d173560a91f9b2c65f"
+  },
+  {
+    "path": "figures/supplementary/FigS02_storage_reference_grid.pdf",
+    "bytes": 21782,
+    "sha256": "fc6cefbb42ea6969ace307ae19747a9ba8fe5ab28c535425562deff83f01525c"
+  },
+  {
+    "path": "figures/supplementary/FigS02_storage_reference_grid.png",
+    "bytes": 166728,
+    "sha256": "69c16ba37fe47890e5374d5a567870bdfb2a35af04646a2dada002f055596f85"
+  },
+  {
+    "path": "figures/supplementary/FigS02_storage_reference_grid.tif",
+    "bytes": 328768,
+    "sha256": "cd80d0d956550ecc07d7025c4cdc6de7f2d4e4b5c81b46e51dd7fae0e88b9fde"
+  },
+  {
+    "path": "figures/supplementary/FigS03_twin_replay_unseen_years.pdf",
+    "bytes": 17684,
+    "sha256": "3e1d64f00e1e2105ae5fea82f3409020d59ed15d8824e8a6f2a76fd3e9cfde99"
+  },
+  {
+    "path": "figures/supplementary/FigS03_twin_replay_unseen_years.png",
+    "bytes": 92364,
+    "sha256": "8abfeeae3348dfe9ca5dcef0412196d0e7d078cc8dee7aba770a661e908a9bd8"
+  },
+  {
+    "path": "figures/supplementary/FigS03_twin_replay_unseen_years.tif",
+    "bytes": 343794,
+    "sha256": "c0ab2003c1900a6b605bcdb42b547b7f2d67d40453dbcc9770c9c7931835d36e"
+  },
+  {
+    "path": "figures/supplementary/FigS04_low_current_check.pdf",
+    "bytes": 22128,
+    "sha256": "a24d7b024dc42333bd9bbdb4d31361841c852730ce4c1678323e0b7c2e0959ad"
+  },
+  {
+    "path": "figures/supplementary/FigS04_low_current_check.png",
+    "bytes": 132805,
+    "sha256": "c1913597970911221a47c200eddf58da4360af6b62bccb30338efae7b602ddd5"
+  },
+  {
+    "path": "figures/supplementary/FigS04_low_current_check.tif",
+    "bytes": 304936,
+    "sha256": "561521ae338acb4ff44986a07f111923f6447c2ea4fcffb88c9bb2535e3acc6a"
+  },
+  {
+    "path": "figures/supplementary/FigS05_twin_inputs_out_of_range.pdf",
+    "bytes": 17534,
+    "sha256": "6bb1fb3b6416068ca051129d624c6165678f7d89dac0f8b4dd5f896d4e9ea8d2"
+  },
+  {
+    "path": "figures/supplementary/FigS05_twin_inputs_out_of_range.png",
+    "bytes": 219986,
+    "sha256": "bfcdbb54208eeb53573ea7e832eddc211089ee0771da5f111f2a373e38bbe749"
+  },
+  {
+    "path": "figures/supplementary/FigS05_twin_inputs_out_of_range.tif",
+    "bytes": 540960,
+    "sha256": "050e021d18bfc40c36741b7b9b59a03ff9df0d6dd218e64c3d56e9fc5578cb57"
+  },
+  {
+    "path": "figures/supplementary/FigS06_parameter_draws.pdf",
+    "bytes": 25504,
+    "sha256": "53fde6533cd4ae4bf1b81e9fdc88d82bdd8804fca08f7720f6da486caaf45b48"
+  },
+  {
+    "path": "figures/supplementary/FigS06_parameter_draws.png",
+    "bytes": 141758,
+    "sha256": "f4882a652459d72e13457a20e0ee241ff669c323b9707b94509331b28edc66ec"
+  },
+  {
+    "path": "figures/supplementary/FigS06_parameter_draws.tif",
+    "bytes": 552384,
+    "sha256": "760dbced6e18239b683417029c07cf591249e1880dd4035c67d11034b1e12cc8"
+  },
+  {
+    "path": "figures/supplementary/FigS07_uncertainty_decomposition.pdf",
+    "bytes": 21761,
+    "sha256": "505c8015a590fbe8d93c1c6fb627a0602ee9babed5e96ff5d710fd15915fc104"
+  },
+  {
+    "path": "figures/supplementary/FigS07_uncertainty_decomposition.png",
+    "bytes": 108792,
+    "sha256": "365d37cf20b6ed41e4956627a1845891e8d61a15da2cf0ed14d567149aaed4ce"
+  },
+  {
+    "path": "figures/supplementary/FigS07_uncertainty_decomposition.tif",
+    "bytes": 509550,
+    "sha256": "c9ba313a4204d380900e5d887727fcddcd0c5866894668174d19b85ed4f8a408"
+  },
+  {
+    "path": "figures/supplementary/FigS08_hold_curves_all_runs.pdf",
+    "bytes": 17772,
+    "sha256": "48bef8208303b51849f5fb6816232c70939b9ee3bfd3b6a4f6f449e7e683e647"
+  },
+  {
+    "path": "figures/supplementary/FigS08_hold_curves_all_runs.png",
+    "bytes": 228349,
+    "sha256": "3b63502a2a844c2a3e238b6dc4cb1a5243a32a143b040f2712f4bad0cee28b09"
+  },
+  {
+    "path": "figures/supplementary/FigS08_hold_curves_all_runs.tif",
+    "bytes": 456632,
+    "sha256": "631c67b6082b304cd36bb6434b85af60d0b13fe8c18aaea313f43be5bfee539d"
+  },
+  {
+    "path": "figures/supplementary/FigS09_held_pressure_exposure.pdf",
+    "bytes": 15986,
+    "sha256": "3fa0697830216d7a3d5c3b690ac0d154e0ca5787dd9d08e7a4f952cc0a3d10af"
+  },
+  {
+    "path": "figures/supplementary/FigS09_held_pressure_exposure.png",
+    "bytes": 196744,
+    "sha256": "49409dd90a1e8c3b6ca22f9478d8c1fe580ea0b02e4a85c56b6cc97f32d9e39c"
+  },
+  {
+    "path": "figures/supplementary/FigS09_held_pressure_exposure.tif",
+    "bytes": 338476,
+    "sha256": "9cb278ac450feca21be4424b7d1bdb1c89bdf007020bf739166546739337b64f"
+  },
+  {
+    "path": "figures/supplementary/FigS10_twin_start_deficit_under_wind.pdf",
+    "bytes": 19004,
+    "sha256": "b283aa5d43a8fd5455f93233164a4a3ef29023c344db6a83e0752370ca104ace"
+  },
+  {
+    "path": "figures/supplementary/FigS10_twin_start_deficit_under_wind.png",
+    "bytes": 101377,
+    "sha256": "62e944db5bde59c04b67585605d786f2983fb9efe39475ed1b5596423f2cfc77"
+  },
+  {
+    "path": "figures/supplementary/FigS10_twin_start_deficit_under_wind.tif",
+    "bytes": 360560,
+    "sha256": "1ec58d9947745b87d629cbeaa7c970fba0cd6fed691153a0ed5ee7fa157bc3b2"
+  },
+  {
+    "path": "figures/supplementary/FigS11_step11_strategy_overview.pdf",
+    "bytes": 19040,
+    "sha256": "428a004c98cd3ca3e11f22a9a842796a5c614c9d87bbbd53568bedb07595913c"
+  },
+  {
+    "path": "figures/supplementary/FigS11_step11_strategy_overview.png",
+    "bytes": 151228,
+    "sha256": "a212a5f2435f065d3d1324f49bf28a87896284cbad99beceff2df847ca141060"
+  },
+  {
+    "path": "figures/supplementary/FigS11_step11_strategy_overview.tif",
+    "bytes": 700028,
+    "sha256": "79f271f28a2c04d050d3830542a41d97b118a9d013372eb2cf08d361cf27f1dc"
+  },
+  {
+    "path": "figures/supplementary/FigS12_forecast_value_all_step11_runs.pdf",
+    "bytes": 15809,
+    "sha256": "fa7ff6bfec40e1fa1f0da71f2297f035dcc316a10d46d8bdce7c78fd30702a0b"
+  },
+  {
+    "path": "figures/supplementary/FigS12_forecast_value_all_step11_runs.png",
+    "bytes": 188588,
+    "sha256": "c533fbfafdbc5c4871d124d044b70514e6ee7b7c2c8e7e654481ea0124a22508"
+  },
+  {
+    "path": "figures/supplementary/FigS12_forecast_value_all_step11_runs.tif",
+    "bytes": 708908,
+    "sha256": "38f45ceb556ccd10e0a67b026807ee30862a0750c2a31cf031958022da4d3db6"
+  },
+  {
+    "path": "figures/supplementary/FigS13_year_to_year.pdf",
+    "bytes": 12464,
+    "sha256": "f5e52ec8bd9a3714586cb868c55a0167516ae6dbf4f3b06d2b281375d7a21b84"
+  },
+  {
+    "path": "figures/supplementary/FigS13_year_to_year.png",
+    "bytes": 58776,
+    "sha256": "e5c477ef19a3dc8e17d94d3e71b35c24014c815929af835ecbc950c4b8e66bf9"
+  },
+  {
+    "path": "figures/supplementary/FigS13_year_to_year.tif",
+    "bytes": 260678,
+    "sha256": "b49f69ddd58ea0be3d07ad97fb18ade51d8f853e5f7156966d5b8db229e64904"
+  },
+  {
+    "path": "results/unified_twin/A1_SYSTEM_START_EVENTS.csv",
+    "bytes": 66699,
+    "sha256": "f0e205d35c7b485efe63bf843e6ce0567ec6dce5c4c46fe8c8248f4495f0c736"
+  },
+  {
+    "path": "results/unified_twin/ANALYSER_BASELINE_BY_SESSION.csv",
+    "bytes": 776,
+    "sha256": "f4f685d37178b9a5910c82a9c7fa223b1b8c88265c2051ac6521cb818ac82a6e"
+  },
+  {
+    "path": "results/unified_twin/A_COMPARABILITY_AUDIT.json",
+    "bytes": 10488,
+    "sha256": "5b3ae016c06a5b0ddf2120f95597d195bf8b1c1dd319648bf2758b3eae6ec716"
+  },
+  {
+    "path": "results/unified_twin/B0_SYSTEM_STOP_EVENTS.csv",
+    "bytes": 62945,
+    "sha256": "05a08c57615b3f88e510758aaefc2e2cb8b900780c7fdaff568a8b64f948252d"
+  },
+  {
+    "path": "results/unified_twin/C_SCENARIO_COMPARISON_S12_S14_S15.csv",
+    "bytes": 1843,
+    "sha256": "02a347ae8d3682c9ac40719201e2fe7ff8d3915f8548763ea57dcc4145fadbcf"
+  },
+  {
+    "path": "results/unified_twin/D_POWER_BOUNDARY.json",
+    "bytes": 1972,
+    "sha256": "4002f84b5ed7a85586f58529ff392d5130522c55bb614757e188e105a08faa5f"
+  },
+  {
+    "path": "results/unified_twin/D_RETENTION_STOPS_HELD_OUT.csv",
+    "bytes": 2843,
+    "sha256": "62e064a71af2e393affa90aee926313e226907cef6e39b20f9d8b1ec9a482002"
+  },
+  {
+    "path": "results/unified_twin/D_RETENTION_STOPS_TRAIN.csv",
+    "bytes": 9016,
+    "sha256": "e004647ac6a78be93a3162efd356ea50ed4089e9939389f04213e837f70d9804"
+  },
+  {
+    "path": "results/unified_twin/D_RETENTION_STOPS_TRAIN_LOOSE_CRITERION.csv",
+    "bytes": 13253,
+    "sha256": "e7413bc86a6176f23ad077b2614d85853ea4c5de00952b0dbdca5a9ae7bcbaf5"
+  },
+  {
+    "path": "results/unified_twin/D_VOLTAGE_CHANNEL_CHECK.json",
+    "bytes": 556,
+    "sha256": "36363b8b33ba75a7cb6fb3605b03d3c6a6d6550c84df9caaefb2eb63d3ae7901"
+  },
+  {
+    "path": "results/unified_twin/E_ENERGY_BIAS_BY_FOLD.csv",
+    "bytes": 2573,
+    "sha256": "3cea290efea7609e22feb98acd89268a2584c9e2b562f571fe3a55dce6f58c3c"
+  },
+  {
+    "path": "results/unified_twin/H_HOLD_TIME_SUMMARY.csv",
+    "bytes": 42971,
+    "sha256": "f1a80a107914a4762a8f9571f9bfc170002bce888aaa1274d3708aaadc7713ff"
+  },
+  {
+    "path": "results/unified_twin/H_SCENARIO_YEARS.csv",
+    "bytes": 87271,
+    "sha256": "6e8acd6cff9c451a6be990d06efe9b3efa5f28d518bb6eff826719e18b737f6c"
+  },
+  {
+    "path": "results/unified_twin/INPUT_REPAIR_REPORT.csv",
+    "bytes": 876,
+    "sha256": "1b7ffddc45439fce56b60ca0254ea1304d1e5b336ec832a9e2d7a6a7fcabf869"
+  },
+  {
+    "path": "results/unified_twin/LANE_B_DATE_FOLDS.csv",
+    "bytes": 41085,
+    "sha256": "dfe8f4618ecfa9ee8194b0a03fd54194d4364a352382d14d3551a2330bfddce4"
+  },
+  {
+    "path": "results/unified_twin/PD_PARAMETER_DRAWS.csv",
+    "bytes": 39972,
+    "sha256": "ec37169b5b15719b4cf6cfd9c1dea9ffb70a245bf67ebdf583289036dd36b43e"
+  },
+  {
+    "path": "results/unified_twin/POPULATION.json",
+    "bytes": 7677,
+    "sha256": "e2de40f5d3165bb492ce139d7f55b97c700ea8a366858734cb58b0eef5e2e0ac"
+  },
+  {
+    "path": "results/unified_twin/S15_RECEIPT.json",
+    "bytes": 185313,
+    "sha256": "4582258e09e11576e7f0d9d8603a257df9163cdef997e03f3f76a88b0432d8f6"
+  },
+  {
+    "path": "results/unified_twin/S15_REPORT.md",
+    "bytes": 93861,
+    "sha256": "b03f7f2cf38e7c3e57017b76d79751f2a7112a87f650a84d61e4365f4f9be071"
+  },
+  {
+    "path": "results/unified_twin/SAMPLING_INTERVAL_BY_SESSION.csv",
+    "bytes": 4770,
+    "sha256": "c9eaec1443ae1e7ad97159f9cd9d40b804cb972d4cb1a1aca6b9deb308002819"
+  },
+  {
+    "path": "results/unified_twin/SCENARIO_PLANT_RULES_P2.json",
+    "bytes": 5687,
+    "sha256": "49f99b3786001e300b5e877e28b5383135f545c5b9e52e6276cc9f3c6bd1114d"
+  },
+  {
+    "path": "results/unified_twin/SCENARIO_VOLTAGE_MODULE_P2.json",
+    "bytes": 1239,
+    "sha256": "7d65918de1b2d746ae1dad43f9620d06c1bbb18e39c45573b3ea05ec8e4c9826"
+  },
+  {
+    "path": "results/unified_twin/TASKS_AND_LEAKAGE_CHECKS.csv",
+    "bytes": 1213,
+    "sha256": "568a584fd156acc92eaa74ecff25e4fbccbc737df2ffb712c21ddf23d81bcf10"
+  },
+  {
+    "path": "results/unified_twin/T_COUPLED_REPLAY_EVENTS.csv",
+    "bytes": 255453,
+    "sha256": "df058926cc69864e773d101b3083277bc1a3d8f58946ca0f4c28ac5163190100"
+  },
+  {
+    "path": "results/unified_twin/T_COUPLED_REPLAY_SUMMARY.csv",
+    "bytes": 26039,
+    "sha256": "a0d3cfddc243cc1984158eed987c38262e5aabf9303cb143b345cf0a71767ae0"
+  },
+  {
+    "path": "results/unified_twin/T_PT_SUBMODEL_METRICS.csv",
+    "bytes": 198216,
+    "sha256": "902aa03523e3d16ea8090737b0b910ffa2bf4ff28a3ab373ecece5123d21d2b4"
+  },
+  {
+    "path": "results/unified_twin/U_UNIFIED_REPLAY_SUMMARY.csv",
+    "bytes": 14861,
+    "sha256": "011a0b04d8286b1275bd1a1e70c4197c018ad789d5018b4e5bb06b15eacafb45"
+  },
+  {
+    "path": "results/unified_twin/U_UNIFIED_ROW_METRICS.csv",
+    "bytes": 67316,
+    "sha256": "c426126f5f26c8a27f0a8580ad4225c427fac5d59bf1b7d5711d7984d8fc0243"
+  },
+  {
+    "path": "results/unified_twin/U_UNIFIED_SOLVER.csv",
+    "bytes": 8243,
+    "sha256": "51da2ec4618bcbf5e2fa14b1c5b46702b16995d80dd932c8fd4846a182ae0537"
+  },
+  {
+    "path": "results/unified_twin/V_ABLATION_SUMMARY.csv",
+    "bytes": 20770,
+    "sha256": "efa2be96e9fa1ee24fb329cb0c89959899cdc6f11e16e2f9a802397f6a84a4ce"
+  },
+  {
+    "path": "results/unified_twin/V_ERROR_DECOMPOSITION.csv",
+    "bytes": 5673,
+    "sha256": "8951d1d06137ffb1f76a526c88c4747c0a566351973e2be666de8afd0a6c7a43"
+  },
+  {
+    "path": "results/unified_twin/V_METRICS_BY_REGIME.csv",
+    "bytes": 104550,
+    "sha256": "c2170e1e0d3c10634341b1c592e89bce503e922df0cdcab380733bad1f70bd25"
+  },
+  {
+    "path": "results/unified_twin/V_PRIMARY_SELECTION.json",
+    "bytes": 408,
+    "sha256": "3c43228663f94bf7e6379429799169f7e058fc38bdfc3ff483408b57c70bb2c8"
+  },
+  {
+    "path": "results/unified_twin/V_SYNCHRONISED_TWIN.csv",
+    "bytes": 5719,
+    "sha256": "9966f4200bd17456ce8c4e23dbc0afb4644b4697cc2bf26da57a03243602b850"
+  },
+  {
+    "path": "results/unified_twin/V_VOLTAGE_MODULE_METRICS.csv",
+    "bytes": 21738,
+    "sha256": "caf04847a7630ff5eb277d31d4fdee648822b9ceee4763f390a1e9dab5abcb46"
+  },
+  {
+    "path": "results/unified_twin/V_VOLTAGE_MODULE_TASKS.csv",
+    "bytes": 5950,
+    "sha256": "2fee918b741fbfb1ac4f84e77d6ba494de78a6baadea84880f90004e26043d38"
+  },
+  {
+    "path": "results/unified_twin/W3_OOD_FRACTIONS.csv",
+    "bytes": 3100,
+    "sha256": "f3c858ed4dcf8c27b1f6fe81b08bf2a93098c38cc99b5975f25bba9a49a330c1"
+  },
+  {
+    "path": "results/unified_twin/WIND_MANIFEST.json",
+    "bytes": 6032,
+    "sha256": "1d46d0d756b3e6e1a608bcefaf56f72d540d313ca1bc4b40226d896ac010f061"
+  },
+  {
+    "path": "results/unified_twin/WQ_QUANTILE_MAP.csv",
+    "bytes": 56792,
+    "sha256": "1f53ae1fdd38201f2e9360246a9f469e74dd7b09199791f3e685b2f5965d1890"
+  },
+  {
+    "path": "tools/README.md",
+    "bytes": 378,
+    "sha256": "511d3de5eb61ae9129340c955708cb607af849d8bd51361cfe551c41062b3e44"
+  },
+  {
+    "path": "tools/data_preparation/JULICH3_S1_RAW_TO_CLEAN.py",
+    "bytes": 86454,
+    "sha256": "57c927492da6704a21cb11d3d73a8d4ae110a19eb92a62a0264a1b8cd5801848"
+  },
+  {
+    "path": "tools/forecast_evaluation/JULICH3_S11_WIND_TWIN_FORECAST_STUDY.py",
+    "bytes": 217552,
+    "sha256": "686f70f9a62494498849d60c656824884c7e62f364651adf33a12d88088256b1"
+  },
+  {
+    "path": "tools/publication_figures/Reproduce_S13_style_S15.py",
+    "bytes": 101340,
+    "sha256": "ebf1e1c137334caca0ae27390e9035a3899879ccf11f52e10bd3539cbcd1240b"
+  }
+]

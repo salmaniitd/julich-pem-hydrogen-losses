@@ -1,0 +1,31 @@
+{
+  "stack_1": {
+    "logged_h_total": 1012.4449772222174,
+    "on_h_total": 686.7386994442675,
+    "load_h_015_total": 566.7026016667154,
+    "charge_Ah_cm2_total": 557.158303473515,
+    "high_current_h_total": 2.0682733341720367,
+    "starts_total": 263,
+    "rows_with_gap_before": 214,
+    "rows_nonincreasing_time": 110
+  },
+  "stack_2": {
+    "logged_h_total": 1012.4449772222174,
+    "on_h_total": 665.2333427775568,
+    "load_h_015_total": 558.735465277897,
+    "charge_Ah_cm2_total": 533.2199021562992,
+    "high_current_h_total": 6.237630835506651,
+    "starts_total": 271,
+    "rows_with_gap_before": 214,
+    "rows_nonincreasing_time": 110
+  },
+  "V1_reference_logged_h": {
+    "stack_1": 570.6134772222224,
+    "stack_2": 562.5640075000002,
+    "note": "FEKKSS_FROZEN_V1 build log; V1 per-file hours are zero for no-current files, i.e. a load-based clock; comparison only"
+  },
+  "paper_reported_h": 1134.0,
+  "sum_of_stacks_logged_h": 2024.8899544444348,
+  "sum_of_stacks_load_h_015": 1125.4380669446123,
+  "interpretation": "Exposure clocks are observed lower bounds (unlogged operation cannot be counted). logged_h counts recorder time incl. idle; on_h counts debounced j >= 0.05 A/cm2; charge integrates max(j,0)."
+}

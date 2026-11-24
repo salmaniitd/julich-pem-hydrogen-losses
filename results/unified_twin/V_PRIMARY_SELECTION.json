@@ -1,0 +1,13 @@
+{
+  "candidate": "C1_TWIN_BOUNDARY",
+  "chosen_on": "P2 validation days (V4.9 date-voting RMSE)",
+  "validation_rmse_mV": {
+    "M0_physics": 15.066671851396565,
+    "C0_S14_TWIN_hybrid": 14.331927442019715,
+    "C1_TWIN_BOUNDARY_hybrid": 9.536257606585828,
+    "C2_TWIN_CAPACITY_hybrid": 15.689727057749
+  },
+  "diagnostic_not_eligible": {
+    "D1_S5_INFORMATION_hybrid": 5.548218891418615
+  }
+}

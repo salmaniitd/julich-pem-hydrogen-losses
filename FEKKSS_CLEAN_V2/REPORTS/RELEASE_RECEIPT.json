@@ -1,0 +1,562 @@
+{
+  "release": "FEKKSS_CLEAN_V2",
+  "script_version": "2.2.0",
+  "extract_version": "X2.1.0",
+  "config_sha256": "31ca56cffbf4765c6f4863405543a4d482823f77514848fc310ade7b8a6bb6ef",
+  "config": {
+    "raw_dir_name": "FEKKSS_RAW",
+    "out_dir_name": "FEKKSS_CLEAN_V2",
+    "zip_name": "FEKKSS_CLEAN_V2_REVIEW.zip",
+    "expected_release_fingerprint": "945d0a0aefb29071129002cfecdcd3aafed6807c9c147cc564301351ad2bc13f",
+    "expected_file_count": 264,
+    "measurement_ext": [
+      ".xlsx",
+      ".xlsm"
+    ],
+    "legacy_ext": [
+      ".xls"
+    ],
+    "header_search_rows": 80,
+    "n_cells_per_stack": 27,
+    "active_area_cm2": 300.0,
+    "faraday_C_per_mol": 96485.33212,
+    "molar_volume_stp_m3_per_mol": 0.022414,
+    "j_scale_candidates": [
+      0.001,
+      1.0,
+      1000.0
+    ],
+    "j_scale_min_current_A": 15.0,
+    "j_scale_tolerance": 0.05,
+    "gas_unit_factor_to_m3h": {
+      "m³/h": 1.0,
+      "m3/h": 1.0,
+      "l/min": 0.06
+    },
+    "gas_unit_check_min_total_current_A": 180.0,
+    "gas_unit_check_min_rows": 60,
+    "gas_unit_ratio_band": [
+      0.7,
+      1.3
+    ],
+    "gap_limit_s": 60.0,
+    "on_threshold_A_cm2": 0.05,
+    "load_threshold_A_cm2": 0.15,
+    "debounce_min_state_s": 30.0,
+    "high_current_A_cm2": 2.0,
+    "cell_valid_range_V": [
+      0.5,
+      3.5
+    ],
+    "cell_mean_mismatch_mV": 20.0,
+    "j_I_mismatch_rel": 0.05,
+    "u_on_range_V": [
+      1.2,
+      2.6
+    ],
+    "T_range_C": [
+      0.0,
+      100.0
+    ],
+    "u_stack_mismatch_V": 0.5,
+    "clock_deviation_s": 5.0,
+    "elapsed_h_mismatch_s": 2.0,
+    "gas_qc": {
+      "dropout_fraction": 0.1,
+      "dropout_min_j_each_A_cm2": 0.15,
+      "excess_factor": 1.5,
+      "ratio_band": [
+        1.5,
+        3.0
+      ],
+      "h2o2_alarm_info_molpct": 2.0
+    }
+  },
+  "created_utc": "2026-11-10T03:23:38.991428+00:00",
+  "runtime_s": 44.7,
+  "python": "3.11.18",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "pandas": "2.2.3",
+  "numpy": "1.26.4",
+  "pyarrow": "23.0.1",
+  "source_release_check": {
+    "files_found": 264,
+    "release_fingerprint": "945d0a0aefb29071129002cfecdcd3aafed6807c9c147cc564301351ad2bc13f",
+    "expected_fingerprint": "945d0a0aefb29071129002cfecdcd3aafed6807c9c147cc564301351ad2bc13f",
+    "expected_files": 264,
+    "fingerprint_match": true,
+    "count_match": true
+  },
+  "script_sha256": "57c927492da6704a21cb11d3d73a8d4ae110a19eb92a62a0264a1b8cd5801848",
+  "totals": {
+    "parts": 186,
+    "source_rows": 1798497,
+    "stack_rows": 3596994,
+    "workbooks_processed": 186,
+    "exact_duplicates_not_processed": 11,
+    "nonmeasurement_files": 67,
+    "parts_with_onoff_event": 158,
+    "parts_with_h2_in_o2": 66,
+    "date_conflicts": 4,
+    "parts_time_of_day_unknown": 0,
+    "unit_status_counts": {
+      "j_status_stack1": {
+        "VERIFIED_BY_CURRENT_OVER_AREA": 172,
+        "UNDETERMINED_TOO_FEW_LOADED_ROWS": 14
+      },
+      "j_status_stack2": {
+        "VERIFIED_BY_CURRENT_OVER_AREA": 170,
+        "UNDETERMINED_TOO_FEW_LOADED_ROWS": 16
+      },
+      "h2_status": {
+        "RECORDED_UNIT_FARADAY_CONSISTENT": 123,
+        "LABEL_CONFLICT_ALTERNATIVE_UNIT_FARADAY_CONSISTENT": 49,
+        "UNDETERMINED_INSUFFICIENT_LOAD": 13,
+        "UNDETERMINED_NEITHER_UNIT_CONSISTENT": 1
+      },
+      "o2_status": {
+        "RECORDED_UNIT_FARADAY_CONSISTENT": 115,
+        "LABEL_CONFLICT_ALTERNATIVE_UNIT_FARADAY_CONSISTENT": 50,
+        "UNDETERMINED_INSUFFICIENT_LOAD": 13,
+        "UNDETERMINED_NEITHER_UNIT_CONSISTENT": 8
+      }
+    },
+    "role_status_counts": {
+      "I_A_1": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "I_A_2": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "T_anode_out_C_1": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "T_anode_out_C_2": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "T_stack_C_1": {
+        "FOUND": 99,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 87,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "T_stack_C_2": {
+        "FOUND": 99,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 87,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "cond_anode_uScm": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "cond_cathode_uScm": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "dp_anode_cathode_bar": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "elapsed_h": {
+        "FOUND": 0,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 185,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 1
+      },
+      "elapsed_s": {
+        "FOUND": 0,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 185,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 1,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "flow_anode_lpm_1": {
+        "FOUND": 0,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 186,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "flow_anode_lpm_2": {
+        "FOUND": 0,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 186,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "flow_anode_share_lpm_1": {
+        "FOUND": 0,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 186,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "flow_anode_share_lpm_2": {
+        "FOUND": 0,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 186,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "flow_cathode_lpm_1": {
+        "FOUND": 0,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 186,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "flow_cathode_lpm_2": {
+        "FOUND": 0,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 186,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "flow_cathode_share_lpm_1": {
+        "FOUND": 0,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 186,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "flow_cathode_share_lpm_2": {
+        "FOUND": 0,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 186,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "h2_in_o2_molpct": {
+        "FOUND": 66,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 120,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "h2_out_raw": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "h2_sensor_anode_pct": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "h2_sensor_hood_pct": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "j_raw_1": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "j_raw_2": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "j_set_raw_1": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "j_set_raw_2": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "o2_out_raw": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "p_anode_bar_1": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "p_anode_bar_2": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "p_anode_sys_bar": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "p_cathode_bar_1": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "p_cathode_bar_2": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "p_cathode_sys_bar": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "row_clock": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "row_date": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "u_mean_V_1": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "u_mean_V_2": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "u_stack_V_1": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      },
+      "u_stack_V_2": {
+        "FOUND": 186,
+        "FOUND_RESOLVED_ALIAS_NOT_PREFIX_fias": 0,
+        "FOUND_RESOLVED_ALIAS_PREFIX_fias": 0,
+        "FOUND_RESOLVED_UNIT_h": 0,
+        "FOUND_RESOLVED_UNIT_s": 0,
+        "FOUND_RESOLVED_UNIT_s_LEFTMOST_OF_2": 0,
+        "MISSING": 0,
+        "NO_CANDIDATE_MATCHES_RULE_UNIT_h": 0
+      }
+    },
+    "unexpected_units": []
+  },
+  "outputs": {
+    "CELLS_ROWS.parquet": {
+      "bytes": 201454613,
+      "sha256": "f64f837ae35496627a103c1317cbf4e7725432c61b588d721ef973e6970fbe6a"
+    },
+    "STACK_ROWS.parquet": {
+      "bytes": 245689912,
+      "sha256": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e"
+    },
+    "SYSTEM_ROWS.parquet": {
+      "bytes": 95146537,
+      "sha256": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d"
+    }
+  },
+  "content_sha256": {
+    "stack": "6400fccecd81d413951df71378485633681c4f362627c652aae7d7cba3cafc9c",
+    "system": "8f8fd313f0b0c4aa169c25836a4e48f7c7c263b85ca5e980bc86fcafacaee534",
+    "cells": "2c751a16e4e22346104cb553d431e75a7f3dfe5c3d93bf78311afa69a27ad272"
+  },
+  "rows_deleted": 0,
+  "values_imputed": 0,
+  "raw_files_modified": false,
+  "not_established": {
+    "HEALTH_INDEX": "NOT_ESTABLISHED",
+    "SOH": "NOT_ESTABLISHED",
+    "RUL_STATUS": "NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA"
+  },
+  "unverified_assumptions": [
+    "active area 300 cm2 and 27 cells per stack (published description)",
+    "pressure gauge/absolute basis",
+    "H2 sensor % semantics (vol-% or %LEL)",
+    "gas meter reference conditions (STP assumed only for unit order-of-magnitude check)",
+    "plant local time zone of timestamps"
+  ]
+}

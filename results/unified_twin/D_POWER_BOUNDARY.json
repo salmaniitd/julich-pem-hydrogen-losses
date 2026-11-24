@@ -1,0 +1,38 @@
+{
+  "replay_power": "P_k = N_cells * U_k,meas * I_k,meas (measured mean cell voltage x measured current)",
+  "identity": "the twin solves N U_twin(I) I = P_k exactly, so I_twin/I_meas - 1 = U_meas/U_twin - 1: the current error IS the voltage error at the solved point",
+  "identity_check_max_abs_difference": 0.00011254156032891593,
+  "current_rel_error_median_abs": 0.0023290837706848033,
+  "voltage_rel_error_median_abs_at_solution": 0.0023285865788182925,
+  "classification": {
+    "1_conditional_historical_replay": "THIS gate U (defensible as conditional replay)",
+    "2_independent_measured_power": "NOT AVAILABLE (no separate power meter; see stack-voltage channel check)",
+    "3_autonomous_power_commanded_simulation": "wind scenarios only; no historical ground truth (plant was current-controlled)",
+    "4_power_to_current_inverse": "current criterion = electrical consistency, NOT independent evidence"
+  },
+  "defensible_claims": [
+    "gas start deficit reproduced when the twin chooses its own current, temperature and pressure from the recorded electrical power (conditional on that power)",
+    "power balance closes numerically; solver converges"
+  ],
+  "not_defensible": [
+    "the current accuracy as independent validation of the voltage module",
+    "validation of an autonomous power-commanded operation"
+  ],
+  "stack_voltage_channel": {
+    "status": "IDENTICAL_WITHIN_10mV - most likely derived from the same cell voltages (not an independent power signal)",
+    "stack1": {
+      "rows": 1006267,
+      "median_diff_V": 0.0,
+      "p95_abs_diff_V": 0.0001299999999986312,
+      "fraction_abs_diff_le_10mV_stack": 0.9952974707508047,
+      "correlation": 0.6471666406150866
+    },
+    "stack2": {
+      "rows": 1006267,
+      "median_diff_V": 0.0,
+      "p95_abs_diff_V": 0.0001299999999986312,
+      "fraction_abs_diff_le_10mV_stack": 0.9952974707508047,
+      "correlation": -0.6924395847191978
+    }
+  }
+}

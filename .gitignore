@@ -1,0 +1,27 @@
+# Manuscript & journal supplementary documents: never commit
+*.doc
+*.docx
+*.docm
+*.odt
+*.rtf
+paper/
+GITHUB_INPUTS/
+# Secrets, local env, caches, temp
+.env
+.env.*
+*.key
+*.pem
+*credentials*
+*token*
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+*.tmp
+*.bak
+*.crdownload
+.DS_Store
+Thumbs.db
+# Python-run logs and local Git metadata
+*.log

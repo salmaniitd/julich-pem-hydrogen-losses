@@ -1,0 +1,5599 @@
+{
+  "script": "JULICH3_S15_UNIFIED_DIGITAL_TWIN.py",
+  "version": "1.0.0",
+  "config_sha256": "28205fc3619031ef7ace45036365adc159f0ffc774f790bac557e5812d255eb6",
+  "config": {
+    "clean_dir_name": "FEKKSS_CLEAN_V2",
+    "expected_release_config_prefix": "31ca56cffbf4",
+    "out_dir_name": "S15_UNIFIED_DIGITAL_TWIN",
+    "zip_name": "S15_UNIFIED_DIGITAL_TWIN_REVIEW.zip",
+    "min_j_A_cm2": 0.15,
+    "max_j_A_cm2": 3.0,
+    "settle_after_state_change_s": 300.0,
+    "voltage_stride_s3": 2,
+    "train_stride_gas": 2,
+    "setpoint_change_tol_A_cm2": 0.002,
+    "T_ref_C": 70.0,
+    "p_atm_bar": 1.01325,
+    "input_rules": {
+      "rccd_min_dt_s": 2.0,
+      "rccd_max_abs_A_cm2_s": 1.0,
+      "duplicate_dt_s": 0.5,
+      "hold_limit_s": 60.0,
+      "ranges": {
+        "cond_anode_uScm": [
+          0.0,
+          50.0
+        ],
+        "cond_cathode_uScm": [
+          0.0,
+          50.0
+        ],
+        "p_cathode_sys_bar": [
+          -0.5,
+          40.0
+        ],
+        "p_anode_sys_bar": [
+          -0.5,
+          40.0
+        ],
+        "flow_anode_lpm": [
+          0.0,
+          100.0
+        ],
+        "flow_cathode_lpm": [
+          0.0,
+          100.0
+        ],
+        "j_set_Acm2": [
+          0.0,
+          3.5
+        ]
+      }
+    },
+    "baseline": {
+      "min_off_settled_s": 600.0,
+      "min_rows": 30,
+      "analyser_floor_molpct": -0.034
+    },
+    "start": {
+      "window_s": 300.0,
+      "peak_window_s": 900.0,
+      "sync_tolerance_s": 60.0,
+      "cold_below_C": 40.0,
+      "min_window_coverage": 0.5,
+      "h2_alarm_info_molpct": 2.0,
+      "coarse_file_dt_s": 5.0
+    },
+    "dynamics": {
+      "tau_s_flow": [
+        0,
+        15,
+        30,
+        60,
+        90,
+        120,
+        180,
+        300
+      ],
+      "delay_s_flow": [
+        0,
+        10,
+        20,
+        40
+      ],
+      "gap_s": 10.0,
+      "gap_factor_of_file_dt": 3.0,
+      "min_current_A": 90.0,
+      "history_tau_s": [
+        30,
+        300
+      ],
+      "deviation_tau_s": 60,
+      "t_on_cap_s": 1800.0
+    },
+    "storage": {
+      "deriv_window_s": [
+        4,
+        10,
+        20,
+        30,
+        60
+      ],
+      "gas_T_modes": [
+        "stack_outlet",
+        "constant_298K"
+      ],
+      "plausible_volume_m3": [
+        0.005,
+        2.0
+      ]
+    },
+    "meter_qc": {
+      "session_flag_max_fraction": 0.05,
+      "min_steady_rows": 60,
+      "pressure_rate_exempt_bar_s": 0.001,
+      "rate_window_s": 30.0
+    },
+    "gas_hp": {
+      "opt": "adamw",
+      "lr": 0.0005,
+      "eps": 1e-08,
+      "weight_decay": 0.001,
+      "batch": 2048,
+      "max_epochs": 60,
+      "patience": 7,
+      "lr_decay_patience": null,
+      "min_delta": 1e-10,
+      "loss": "smoothl1",
+      "beta": 0.5,
+      "clip": 5.0
+    },
+    "gas_dropout": {
+      "h2": 0.05,
+      "o2": 0.05
+    },
+    "gas_seeds": [
+      11,
+      22,
+      33
+    ],
+    "gas_targets": [
+      "h2",
+      "o2"
+    ],
+    "gate": {
+      "train_rows": 1000,
+      "val_rows": 200,
+      "test_rows": 200,
+      "train_dates": 3,
+      "val_dates": 1,
+      "test_dates": 1
+    },
+    "protocols_run": [
+      "P2_session_holdout",
+      "P4_leave_year_out"
+    ],
+    "p1_fractions": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "p2_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "val_fraction_of_train_groups": 0.15,
+    "chronological_train_max_year": 2020,
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2023
+    ],
+    "split_seed": 20261110,
+    "policy": {
+      "vent_max_ratio": 0.3,
+      "hold_min_ratio": 0.7,
+      "min_stop_pressure_bar": 0.5
+    },
+    "penalty": {
+      "window_s": 300.0,
+      "min_coverage": 0.6,
+      "delivery_fraction": 0.9
+    },
+    "turbine": {
+      "rated_power_quantile": 0.99,
+      "cut_in_ms": 3.0,
+      "rated_ms": 11.5,
+      "cut_out_ms": 25.0
+    },
+    "dispatch": {
+      "min_current_quantile": 0.01,
+      "max_current_quantile": 0.99,
+      "ramp_quantile": 0.99,
+      "p_of_i_bins": 20,
+      "interval_s": 60.0,
+      "min_on_s": 600.0,
+      "min_off_s": 300.0
+    },
+    "wind": {
+      "input_dir_name": "WIND_INPUT_JULICH_S12",
+      "site": {
+        "name": "Forschungszentrum Juelich",
+        "lat": 50.905,
+        "lon": 6.412
+      },
+      "period": [
+        "2024-01-01",
+        "2025-12-31"
+      ],
+      "nasa_url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude={lon}&latitude={lat}&start={y}0101&end={y}1231&format=JSON&time-standard=UTC",
+      "dwd_base": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/wind/historical/",
+      "dwd_years": [
+        2018,
+        2025
+      ],
+      "dwd_max_km": 50.0,
+      "dwd_min_coverage": 0.8,
+      "nasa_min_coverage": 0.99,
+      "calibration_years": [
+        2018,
+        2019,
+        2020
+      ],
+      "check_years": [
+        2021,
+        2022,
+        2023
+      ],
+      "nasa_years": [
+        2018,
+        2025
+      ],
+      "qm_fit_years": [
+        2018,
+        2023
+      ],
+      "qm_quantiles": 999,
+      "http_timeout_s": 120,
+      "http_retries": 3
+    },
+    "downscale": {
+      "dt_s": 2.0,
+      "hub_height_m": 30.0,
+      "shear_clip": [
+        0.0,
+        0.5
+      ],
+      "min_ws_for_shear": 0.5,
+      "block_s": 600.0,
+      "min_hourly_mean_for_calib": 2.0,
+      "iec_iref": 0.14,
+      "iec_b_ms": 5.6,
+      "iec_lambda_factor": 0.7,
+      "kaimal_factor": 8.1,
+      "u_ref_TL": 8.0,
+      "check_threshold_ms": 3.0,
+      "check_std_ratio": [
+        0.8,
+        1.25
+      ],
+      "check_count_ratio": [
+        0.7,
+        1.43
+      ],
+      "check_seeds": [
+        101,
+        102,
+        103
+      ]
+    },
+    "rules": {
+      "target_from_t_s": 900.0,
+      "fit_window_s": 900.0,
+      "min_build_bar": 0.5,
+      "min_heat_K": 2.0,
+      "min_cool_K": 1.0,
+      "min_events": 5,
+      "tau_grid_s": [
+        5.0,
+        5000.0
+      ],
+      "T_amb_bounds_C": [
+        0.0,
+        40.0
+      ]
+    },
+    "replay": {
+      "r2_min": 0.6,
+      "ratio_band": [
+        0.8,
+        1.25
+      ],
+      "dense_dt_s": 1.0,
+      "pad_s": 60.0
+    },
+    "pt": {
+      "window_s": 900.0,
+      "plateau_from_s": 900.0,
+      "plateau_to_s": 3600.0,
+      "min_rows_per_start": 10,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "hp": {
+        "opt": "adamw",
+        "lr": 0.001,
+        "eps": 1e-08,
+        "weight_decay": 0.001,
+        "batch": 1024,
+        "max_epochs": 80,
+        "patience": 8,
+        "lr_decay_patience": null,
+        "min_delta": 1e-10,
+        "loss": "smoothl1",
+        "beta": 0.5,
+        "clip": 5.0
+      },
+      "dropout": 0.05,
+      "eval_at_s": [
+        60.0,
+        300.0,
+        900.0
+      ]
+    },
+    "setpoint": {
+      "settle_rate_bar_s": 0.002,
+      "build_window_s": 1800.0,
+      "k_grid": [
+        0.2,
+        2.0,
+        37
+      ]
+    },
+    "gates": {
+      "p_r2_min": 0.8,
+      "p_rmse_max_bar": 1.0,
+      "T_rmse_max_K": 3.0,
+      "replay_r2_min": 0.6,
+      "replay_ratio_band": [
+        0.8,
+        1.25
+      ]
+    },
+    "scenario": {
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "twin_sample_starts_per_year": 600,
+      "held_pressure_min_bar": 0.5,
+      "evidence_hold_s": 900.0,
+      "max_days": null,
+      "ood_quantiles": [
+        0.005,
+        0.995
+      ],
+      "hold_grid_s": [
+        0.0,
+        120.0,
+        300.0,
+        600.0,
+        900.0,
+        1200.0,
+        1800.0,
+        3600.0,
+        "inf"
+      ],
+      "twin_holds_s": [
+        0.0,
+        900.0,
+        "inf"
+      ],
+      "sources": [
+        "NASA",
+        "DWD",
+        "NASA_QM"
+      ],
+      "sensitivity": [
+        {
+          "name": "DWD_MIN_ONOFF_SHORT",
+          "source": "DWD",
+          "min_on_s": 300.0,
+          "min_off_s": 150.0
+        },
+        {
+          "name": "DWD_MIN_ONOFF_LONG",
+          "source": "DWD",
+          "min_on_s": 1800.0,
+          "min_off_s": 900.0
+        },
+        {
+          "name": "DWD_NO_SUB10MIN_TURBULENCE",
+          "source": "DWD",
+          "iec_iref": 0.0
+        },
+        {
+          "name": "DWD_RETENTION_LOOSE_CRITERION",
+          "source": "DWD",
+          "retention": "loose"
+        },
+        {
+          "name": "DWD_CURRENT_FROM_MAP",
+          "source": "DWD",
+          "current_model": "map",
+          "rng_name": "DWD"
+        }
+      ]
+    },
+    "retention": {
+      "criteria": {
+        "strict": {
+          "kind": "gauge",
+          "min_ratio": 0.7,
+          "min_stop_pressure_bar": 2.0
+        },
+        "loose": {
+          "kind": "absolute",
+          "min_ratio": 0.5,
+          "min_stop_pressure_bar": 0.5
+        }
+      },
+      "primary_criterion": "strict",
+      "a_bounds": [
+        0.0,
+        0.5
+      ],
+      "tau_bounds_s": [
+        60.0,
+        100000000.0
+      ],
+      "loss": "soft_l1",
+      "f_scale": 0.02,
+      "min_events": 5
+    },
+    "uncertainty": {
+      "n_draws": 200,
+      "k_fine_points": 37
+    },
+    "gates_s12": {
+      "ood_max_fraction": 0.05,
+      "qm_max_abs_bias_ms": 0.3,
+      "qm_energy_ratio": [
+        0.85,
+        1.15
+      ],
+      "long_hold_f3600_min": 0.8,
+      "flat_after_900_max_extra": 0.25,
+      "law_g_per_start": [
+        2.0,
+        4.0
+      ],
+      "lc_min_starts": 8,
+      "lc_r2_min": 0.5,
+      "lc_ratio_band": [
+        0.8,
+        1.25
+      ],
+      "n_boot": 1000
+    },
+    "n_bootstrap": 1000,
+    "seed": 20261110,
+    "volt": {
+      "start_window_s": 300.0,
+      "train_stride": 2,
+      "seeds": [
+        11,
+        22,
+        33
+      ],
+      "dropout": 0.0,
+      "sync": {
+        "calib_s": 1800.0,
+        "min_rows": 30
+      },
+      "bins": {
+        "j": [
+          0.0,
+          0.3,
+          0.6,
+          1.0,
+          1.5,
+          2.0,
+          3.5
+        ],
+        "T": [
+          0.0,
+          40.0,
+          50.0,
+          60.0,
+          65.0,
+          70.0,
+          75.0,
+          100.0
+        ],
+        "p": [
+          -1.0,
+          1.0,
+          3.0,
+          5.0,
+          8.0,
+          12.0,
+          40.0
+        ]
+      },
+      "hp": {
+        "opt": "adamw",
+        "lr": 0.001,
+        "eps": 1e-08,
+        "weight_decay": 0.0001,
+        "batch": 4096,
+        "max_epochs": 40,
+        "patience": 6,
+        "lr_decay_patience": 3,
+        "min_delta": 1e-10,
+        "loss": "smoothl1",
+        "beta": 0.5,
+        "clip": 5.0
+      }
+    },
+    "unified": {
+      "current_model": "unified",
+      "block_iters": 4,
+      "replay_iters": 4,
+      "bisect_iters": 30,
+      "tol_rel": 0.002,
+      "j_bracket": [
+        0.05,
+        3.0
+      ],
+      "monotone_check_blocks": 2000
+    },
+    "gates_s14": {
+      "V_rmse_all_max_mV": 10.0,
+      "V_rmse_start_max_mV": 15.0,
+      "E_bias_max": 0.02,
+      "U_r2_min": 0.6,
+      "U_ratio_band": [
+        0.8,
+        1.25
+      ],
+      "U_current_mare_max": 0.05,
+      "C_rel_tol": 0.1,
+      "s12_reference_g_per_start": {
+        "NASA": 3.81,
+        "DWD": 3.51,
+        "NASA_QM": 3.57
+      },
+      "s14_reference": {
+        "run": "S14 v1.0.0 RUN_e0e34ced183f",
+        "voltage_P2_all_mV": 13.687803,
+        "voltage_P2_start_mV": 11.35623,
+        "voltage_P2_physics_mV": 14.055931,
+        "saved_g_per_start": {
+          "NASA": {
+            "TIMER_900": 3.807304,
+            "ALWAYS_HOLD": 4.339056
+          },
+          "DWD": {
+            "TIMER_900": 3.50563,
+            "ALWAYS_HOLD": 4.342439
+          },
+          "NASA_QM": {
+            "TIMER_900": 3.570237,
+            "ALWAYS_HOLD": 4.344241
+          }
+        },
+        "production_Nm3_per_year": {
+          "NASA": 24404.563501,
+          "DWD": 9996.161639,
+          "NASA_QM": 10279.431446
+        },
+        "stack_energy_MWh_per_year": {
+          "NASA": 105.595565,
+          "DWD": 42.063259,
+          "NASA_QM": 43.359474
+        },
+        "specific_energy_kWh_per_kg_delivered": {
+          "NASA": {
+            "ALWAYS_VENT": 49.480156,
+            "TIMER_900": 48.331828,
+            "ALWAYS_HOLD": 48.175673
+          },
+          "DWD": {
+            "ALWAYS_VENT": 49.374594,
+            "TIMER_900": 47.373564,
+            "ALWAYS_HOLD": 46.919658
+          },
+          "NASA_QM": {
+            "ALWAYS_VENT": 49.48818,
+            "TIMER_900": 47.450362,
+            "ALWAYS_HOLD": 47.030517
+          }
+        }
+      }
+    },
+    "v48_reference": {
+      "rmse_mV": 4.3561,
+      "r2": 0.99809,
+      "test_rows": 253148,
+      "test_dates": 18,
+      "validation_rmse_mV": 5.85,
+      "physics_only_test_rmse_mV": 11.01,
+      "split": "V4.8/V4.9 83-date split 53/12/18, test dates interleaved in time with training dates (= Lane A)",
+      "population": "canonical stack rows of the 83 dates (1,258,361 rows in total)",
+      "inputs": [
+        "operating_time_h",
+        "cycle_time_min",
+        "j",
+        "dj/dt",
+        "T",
+        "p_cat",
+        "p_an",
+        "flow_cat",
+        "flow_an",
+        "cond_cat",
+        "cond_an",
+        "stack_label",
+        "bias"
+      ],
+      "physics": "per stack bounded Huber-IRLS: a + b log10 j + c (j-1) + d (j^2-1) + e (T-70)",
+      "network": "6x32 Mish/SiLU, physics value as input + residual; Adam 1e-4, batch 16, patience 3, seed 42",
+      "status": "retrospective (test dates examined repeatedly in V3.0-V4.6)"
+    },
+    "step5_reference": {
+      "model": "M4 hybrid + operating time (Steps 3-5 inputs)",
+      "population": "settled on-load rows, stride 2",
+      "lane_A_mV": 4.21,
+      "P2_mV": 6.79,
+      "P4_mV": 16.96,
+      "P1_random_rows_mV": 1.5
+    },
+    "v49_split_table_sha256": "08acce198520d9bfba992324886833ee7a2f8ec533c75883b7c39e4f3f854632"
+  },
+  "created_utc": "2026-11-20T04:10:48.346562+00:00",
+  "runtime_s": 1261.3,
+  "python": "3.11.18",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "torch": "2.4.1+cu124",
+  "device": "cuda",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "pyarrow": "23.0.1",
+  "scipy": "1.17.1",
+  "release": {
+    "release": "RELEASE_31ca56cffbf4",
+    "config_sha256": "31ca56cffbf4765c6f4863405543a4d482823f77514848fc310ade7b8a6bb6ef",
+    "verified": true
+  },
+  "population": {
+    "S3_for_folds": {
+      "rows_per_step": {
+        "on_load_j_ge_min": 2033680,
+        "settled": 1963118,
+        "no_time_or_j_defects": 1962913,
+        "voltage_valid": 1958737,
+        "all_step5_inputs_finite": 1943868,
+        "after_stride": 971934,
+        "rows_with_nonfinite_start_history_inputs": 0
+      },
+      "sessions": {
+        "1": 152,
+        "2": 150
+      },
+      "years": {
+        "2018": 157641,
+        "2019": 151406,
+        "2020": 414731,
+        "2021": 115826,
+        "2023": 132330
+      }
+    },
+    "gas": {
+      "rows_valid_operating_step5": 1008721,
+      "rows_valid_operating": 1006267,
+      "rows_excluded_storage_driver_missing_block_edge_or_pressure": 2454,
+      "storage_driver_coverage": [
+        {
+          "column": "D_h2_0",
+          "gas": "h2",
+          "grid_index": 0,
+          "deriv_window_s": 4.0,
+          "gas_T_mode": "stack_outlet",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 394
+        },
+        {
+          "column": "D_h2_1",
+          "gas": "h2",
+          "grid_index": 1,
+          "deriv_window_s": 4.0,
+          "gas_T_mode": "constant_298K",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 394
+        },
+        {
+          "column": "D_h2_2",
+          "gas": "h2",
+          "grid_index": 2,
+          "deriv_window_s": 10.0,
+          "gas_T_mode": "stack_outlet",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 715
+        },
+        {
+          "column": "D_h2_3",
+          "gas": "h2",
+          "grid_index": 3,
+          "deriv_window_s": 10.0,
+          "gas_T_mode": "constant_298K",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 715
+        },
+        {
+          "column": "D_h2_4",
+          "gas": "h2",
+          "grid_index": 4,
+          "deriv_window_s": 20.0,
+          "gas_T_mode": "stack_outlet",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 1090
+        },
+        {
+          "column": "D_h2_5",
+          "gas": "h2",
+          "grid_index": 5,
+          "deriv_window_s": 20.0,
+          "gas_T_mode": "constant_298K",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 1090
+        },
+        {
+          "column": "D_h2_6",
+          "gas": "h2",
+          "grid_index": 6,
+          "deriv_window_s": 30.0,
+          "gas_T_mode": "stack_outlet",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 1495
+        },
+        {
+          "column": "D_h2_7",
+          "gas": "h2",
+          "grid_index": 7,
+          "deriv_window_s": 30.0,
+          "gas_T_mode": "constant_298K",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 1495
+        },
+        {
+          "column": "D_h2_8",
+          "gas": "h2",
+          "grid_index": 8,
+          "deriv_window_s": 60.0,
+          "gas_T_mode": "stack_outlet",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 2454
+        },
+        {
+          "column": "D_h2_9",
+          "gas": "h2",
+          "grid_index": 9,
+          "deriv_window_s": 60.0,
+          "gas_T_mode": "constant_298K",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 2454
+        },
+        {
+          "column": "D_o2_0",
+          "gas": "o2",
+          "grid_index": 0,
+          "deriv_window_s": 4.0,
+          "gas_T_mode": "stack_outlet",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 394
+        },
+        {
+          "column": "D_o2_1",
+          "gas": "o2",
+          "grid_index": 1,
+          "deriv_window_s": 4.0,
+          "gas_T_mode": "constant_298K",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 394
+        },
+        {
+          "column": "D_o2_2",
+          "gas": "o2",
+          "grid_index": 2,
+          "deriv_window_s": 10.0,
+          "gas_T_mode": "stack_outlet",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 715
+        },
+        {
+          "column": "D_o2_3",
+          "gas": "o2",
+          "grid_index": 3,
+          "deriv_window_s": 10.0,
+          "gas_T_mode": "constant_298K",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 715
+        },
+        {
+          "column": "D_o2_4",
+          "gas": "o2",
+          "grid_index": 4,
+          "deriv_window_s": 20.0,
+          "gas_T_mode": "stack_outlet",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 1090
+        },
+        {
+          "column": "D_o2_5",
+          "gas": "o2",
+          "grid_index": 5,
+          "deriv_window_s": 20.0,
+          "gas_T_mode": "constant_298K",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 1090
+        },
+        {
+          "column": "D_o2_6",
+          "gas": "o2",
+          "grid_index": 6,
+          "deriv_window_s": 30.0,
+          "gas_T_mode": "stack_outlet",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 1495
+        },
+        {
+          "column": "D_o2_7",
+          "gas": "o2",
+          "grid_index": 7,
+          "deriv_window_s": 30.0,
+          "gas_T_mode": "constant_298K",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 1495
+        },
+        {
+          "column": "D_o2_8",
+          "gas": "o2",
+          "grid_index": 8,
+          "deriv_window_s": 60.0,
+          "gas_T_mode": "stack_outlet",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 2454
+        },
+        {
+          "column": "D_o2_9",
+          "gas": "o2",
+          "grid_index": 9,
+          "deriv_window_s": 60.0,
+          "gas_T_mode": "constant_298K",
+          "step5_valid_rows": 1008721,
+          "missing_on_step5_valid_rows": 2454
+        }
+      ],
+      "blocks": 280,
+      "system_start_events": 300,
+      "system_stop_events": 257,
+      "grid_storage": [
+        {
+          "index": 0,
+          "window_s": 4.0,
+          "gas_T_mode": "stack_outlet"
+        },
+        {
+          "index": 1,
+          "window_s": 4.0,
+          "gas_T_mode": "constant_298K"
+        },
+        {
+          "index": 2,
+          "window_s": 10.0,
+          "gas_T_mode": "stack_outlet"
+        },
+        {
+          "index": 3,
+          "window_s": 10.0,
+          "gas_T_mode": "constant_298K"
+        },
+        {
+          "index": 4,
+          "window_s": 20.0,
+          "gas_T_mode": "stack_outlet"
+        },
+        {
+          "index": 5,
+          "window_s": 20.0,
+          "gas_T_mode": "constant_298K"
+        },
+        {
+          "index": 6,
+          "window_s": 30.0,
+          "gas_T_mode": "stack_outlet"
+        },
+        {
+          "index": 7,
+          "window_s": 30.0,
+          "gas_T_mode": "constant_298K"
+        },
+        {
+          "index": 8,
+          "window_s": 60.0,
+          "gas_T_mode": "stack_outlet"
+        },
+        {
+          "index": 9,
+          "window_s": 60.0,
+          "gas_T_mode": "constant_298K"
+        }
+      ]
+    },
+    "voltage_module": {
+      "rows_per_step": {
+        "on_load": 2033680,
+        "no_time_j_T_defects": 2033416,
+        "voltage_valid": 2028667,
+        "S14_population_twin_inputs_finite": 2028661,
+        "S15_common_population_all_candidate_inputs_finite": 2013011
+      },
+      "sessions": 154,
+      "rows_dropped_vs_S14_population": 15650,
+      "start_window_rows": 69143,
+      "inputs_all_candidates": [
+        "stack_label",
+        "j",
+        "T",
+        "p_cat_sys",
+        "p_an_sys",
+        "rccd",
+        "t_on_capped_s",
+        "j_lpf30",
+        "j_lpf300",
+        "j_dev60",
+        "flow_an",
+        "flow_cat",
+        "cond_an",
+        "cond_cat",
+        "op_time_h",
+        "h_in_session",
+        "j_set",
+        "cycle_time_s"
+      ]
+    }
+  },
+  "p2_fold_fingerprint_sha256": "b5a489241400047a39e5759c3a1f53431a9c8d2ab177f32dfb15af8cc02e4de6",
+  "wind_manifest_sha256": "1d46d0d756b3e6e1a608bcefaf56f72d540d313ca1bc4b40226d896ac010f061",
+  "verdict": {
+    "acceptance": {
+      "status": "FULLY_VALIDATED",
+      "mandatory_gates": {
+        "V_voltage_module": "PASS",
+        "E_energy": "PASS",
+        "U_conditional_replay": "PASS",
+        "T_twin_reproduction": "PASS"
+      },
+      "failed": [],
+      "rule": "FULLY_VALIDATED only if V, E, U and T all PASS (thresholds unchanged from S14); T or U FAIL -> no scenarios; otherwise scenarios are labelled CONDITIONAL with the failed gate(s) named",
+      "S14_note": "S14 required only T and U for its 'validated' label; its gate V had FAILED (13.69 mV). That label is corrected here."
+    },
+    "A_comparability_audit": {
+      "question": "why does V4.8 report 4.356 mV while the S14 voltage module reports 13.69 mV?",
+      "V48_reference": {
+        "rmse_mV": 4.3561,
+        "r2": 0.99809,
+        "test_rows": 253148,
+        "test_dates": 18,
+        "validation_rmse_mV": 5.85,
+        "physics_only_test_rmse_mV": 11.01,
+        "split": "V4.8/V4.9 83-date split 53/12/18, test dates interleaved in time with training dates (= Lane A)",
+        "population": "canonical stack rows of the 83 dates (1,258,361 rows in total)",
+        "inputs": [
+          "operating_time_h",
+          "cycle_time_min",
+          "j",
+          "dj/dt",
+          "T",
+          "p_cat",
+          "p_an",
+          "flow_cat",
+          "flow_an",
+          "cond_cat",
+          "cond_an",
+          "stack_label",
+          "bias"
+        ],
+        "physics": "per stack bounded Huber-IRLS: a + b log10 j + c (j-1) + d (j^2-1) + e (T-70)",
+        "network": "6x32 Mish/SiLU, physics value as input + residual; Adam 1e-4, batch 16, patience 3, seed 42",
+        "status": "retrospective (test dates examined repeatedly in V3.0-V4.6)"
+      },
+      "step5_reference": {
+        "model": "M4 hybrid + operating time (Steps 3-5 inputs)",
+        "population": "settled on-load rows, stride 2",
+        "lane_A_mV": 4.21,
+        "P2_mV": 6.79,
+        "P4_mV": 16.96,
+        "P1_random_rows_mV": 1.5
+      },
+      "S14_reference": {
+        "voltage_P2_all_mV": 13.687803,
+        "voltage_P2_start_mV": 11.35623,
+        "voltage_P2_physics_mV": 14.055931
+      },
+      "lane_A_partition": {
+        "table_sha256": "08acce198520d9bfba992324886833ee7a2f8ec533c75883b7c39e4f3f854632",
+        "dates_in_table": 83,
+        "dates_found_in_S15_population": 83,
+        "test_dates_found": 18,
+        "v49_exact_test_rows_reference": 253148
+      },
+      "lane_A_test_rows_in_S15_population": 252876,
+      "population_S15": {
+        "rows_per_step": {
+          "on_load": 2033680,
+          "no_time_j_T_defects": 2033416,
+          "voltage_valid": 2028667,
+          "S14_population_twin_inputs_finite": 2028661,
+          "S15_common_population_all_candidate_inputs_finite": 2013011
+        },
+        "sessions": 154,
+        "rows_dropped_vs_S14_population": 15650,
+        "start_window_rows": 69143,
+        "inputs_all_candidates": [
+          "stack_label",
+          "j",
+          "T",
+          "p_cat_sys",
+          "p_an_sys",
+          "rccd",
+          "t_on_capped_s",
+          "j_lpf30",
+          "j_lpf300",
+          "j_dev60",
+          "flow_an",
+          "flow_cat",
+          "cond_an",
+          "cond_cat",
+          "op_time_h",
+          "h_in_session",
+          "j_set",
+          "cycle_time_s"
+        ]
+      },
+      "comparability": {
+        "same_partition_as_V48": "Lane A uses the identical 83-date roles (SHA-verified table)",
+        "same_model_as_V48": "NO - the V4.8 model, checkpoint and row population are not available to this script; D1 carries the same INFORMATION (inputs) on the S15 population",
+        "same_rows_as_V48": "NO - S15 scores every on-load row with valid inputs (start-ups included); V4.8 scored its canonical rows. Row counts are reported; numbers are comparable in kind, not identical",
+        "apples_to_apples_inside_S15": "YES - within each partition every model is scored on identical rows"
+      },
+      "attribution_by_partition": {
+        "A_v49_historical": {
+          "rmse_all_on_load_mV": {
+            "M0_physics": 10.667472033201896,
+            "M0_physics_OLS": 10.689556236687697,
+            "C0_S14_TWIN_hybrid": 8.584871153913952,
+            "C1_TWIN_BOUNDARY_hybrid": 6.442055736131884,
+            "C2_TWIN_CAPACITY_hybrid": 10.07145236092487,
+            "D1_S5_INFORMATION_hybrid": 3.580647125095536,
+            "VT_selected": 6.442055736131884
+          },
+          "rmse_steady_mV": {
+            "M0_physics": 10.72133724021638,
+            "C0_S14_TWIN_hybrid": 8.655485708581867,
+            "D1_S5_INFORMATION_hybrid": 3.5161777595865704
+          },
+          "effect_residual_dnn_C0_minus_M0_mV": -2.082600879287945,
+          "effect_boundary_conditions_C1_minus_C0_mV": -2.1428154177820673,
+          "effect_capacity_C2_minus_C0_mV": 1.486581207010918,
+          "effect_V48_information_D1_minus_C0_mV": -5.004224028818415,
+          "effect_session_weighting_OLS_minus_WLS_mV": 0.022084203485800202,
+          "effect_including_start_transients_C0_all_minus_steady_mV": -0.070614554667916,
+          "effect_including_start_transients_D1_all_minus_steady_mV": 0.06446936550896565
+        },
+        "P2_session_holdout": {
+          "rmse_all_on_load_mV": {
+            "M0_physics": 14.05593057586427,
+            "M0_physics_OLS": 13.901267875329722,
+            "C0_S14_TWIN_hybrid": 13.687803009909153,
+            "C1_TWIN_BOUNDARY_hybrid": 9.920067258286585,
+            "C2_TWIN_CAPACITY_hybrid": 13.77905111464666,
+            "D1_S5_INFORMATION_hybrid": 7.133722273098689,
+            "VT_selected": 9.920067258286585
+          },
+          "rmse_steady_mV": {
+            "M0_physics": 13.98774608323643,
+            "C0_S14_TWIN_hybrid": 13.756029745229517,
+            "D1_S5_INFORMATION_hybrid": 7.066424358710322
+          },
+          "effect_residual_dnn_C0_minus_M0_mV": -0.36812756595511686,
+          "effect_boundary_conditions_C1_minus_C0_mV": -3.7677357516225687,
+          "effect_capacity_C2_minus_C0_mV": 0.091248104737506,
+          "effect_V48_information_D1_minus_C0_mV": -6.554080736810464,
+          "effect_session_weighting_OLS_minus_WLS_mV": -0.15466270053454778,
+          "effect_including_start_transients_C0_all_minus_steady_mV": -0.06822673532036383,
+          "effect_including_start_transients_D1_all_minus_steady_mV": 0.06729791438836674
+        },
+        "P4_leave_year_out": {
+          "rmse_all_on_load_mV": {
+            "M0_physics": 21.16800236111383,
+            "M0_physics_OLS": 21.196842267571,
+            "C0_S14_TWIN_hybrid": 23.245464642261688,
+            "C1_TWIN_BOUNDARY_hybrid": 21.24361335673042,
+            "C2_TWIN_CAPACITY_hybrid": 24.04728421344729,
+            "D1_S5_INFORMATION_hybrid": 17.92978216093536,
+            "VT_selected": 21.362900103889928
+          },
+          "rmse_steady_mV": {
+            "M0_physics": 21.248217499556606,
+            "C0_S14_TWIN_hybrid": 23.430366485235204,
+            "D1_S5_INFORMATION_hybrid": 17.8525628843713
+          },
+          "effect_residual_dnn_C0_minus_M0_mV": 2.077462281147856,
+          "effect_boundary_conditions_C1_minus_C0_mV": -2.0018512855312665,
+          "effect_capacity_C2_minus_C0_mV": 0.8018195711856038,
+          "effect_V48_information_D1_minus_C0_mV": -5.315682481326327,
+          "effect_session_weighting_OLS_minus_WLS_mV": 0.028839906457168496,
+          "effect_including_start_transients_C0_all_minus_steady_mV": -0.18490184297351675,
+          "effect_including_start_transients_D1_all_minus_steady_mV": 0.0772192765640618
+        }
+      },
+      "error_decomposition_summary": {
+        "A_v49_historical|M0_physics": {
+          "folds": 1,
+          "between_share_of_mse_mean": 0.5935593133241224,
+          "rmse_between_session_mV_mean": 8.218519213796567,
+          "rmse_within_session_mV_mean": 6.800801534495862,
+          "mean_mse_mV2": 113.7949595791446
+        },
+        "A_v49_historical|C0_S14_TWIN_hybrid": {
+          "folds": 1,
+          "between_share_of_mse_mean": 0.394109504193694,
+          "rmse_between_session_mV_mean": 5.389422554951029,
+          "rmse_within_session_mV_mean": 6.682375120680443,
+          "mean_mse_mV2": 73.70001272930386
+        },
+        "A_v49_historical|VT_selected": {
+          "folds": 1,
+          "between_share_of_mse_mean": 0.43375799878093246,
+          "rmse_between_session_mV_mean": 4.242757660315175,
+          "rmse_within_session_mV_mean": 4.8475859500649,
+          "mean_mse_mV2": 41.50008210742971
+        },
+        "A_v49_historical|D1_S5_INFORMATION_hybrid": {
+          "folds": 1,
+          "between_share_of_mse_mean": 0.4461237636858208,
+          "rmse_between_session_mV_mean": 2.3916036186145653,
+          "rmse_within_session_mV_mean": 2.664820062571701,
+          "mean_mse_mV2": 12.821033834454928
+        },
+        "P2_session_holdout|M0_physics": {
+          "folds": 1,
+          "between_share_of_mse_mean": 0.6020099037993656,
+          "rmse_between_session_mV_mean": 10.905897746924795,
+          "rmse_within_session_mV_mean": 8.867388493076005,
+          "mean_mse_mV2": 197.56918435351608
+        },
+        "P2_session_holdout|C0_S14_TWIN_hybrid": {
+          "folds": 1,
+          "between_share_of_mse_mean": 0.6293791925553933,
+          "rmse_between_session_mV_mean": 10.859002592810688,
+          "rmse_within_session_mV_mean": 8.33294749337885,
+          "mean_mse_mV2": 187.35595123807806
+        },
+        "P2_session_holdout|VT_selected": {
+          "folds": 1,
+          "between_share_of_mse_mean": 0.6281666404563173,
+          "rmse_between_session_mV_mean": 7.862344174517852,
+          "rmse_within_session_mV_mean": 6.049072531417913,
+          "mean_mse_mV2": 98.40773440892951
+        },
+        "P2_session_holdout|D1_S5_INFORMATION_hybrid": {
+          "folds": 1,
+          "between_share_of_mse_mean": 0.6327686068377576,
+          "rmse_between_session_mV_mean": 5.6746445060292,
+          "rmse_within_session_mV_mean": 4.3230085819828,
+          "mean_mse_mV2": 50.88999346970433
+        },
+        "P4_leave_year_out|M0_physics": {
+          "folds": 5,
+          "between_share_of_mse_mean": 0.6875768425770681,
+          "rmse_between_session_mV_mean": 18.053249535998226,
+          "rmse_within_session_mV_mean": 11.355448493723639,
+          "mean_mse_mV2": 508.08359834926944
+        },
+        "P4_leave_year_out|C0_S14_TWIN_hybrid": {
+          "folds": 5,
+          "between_share_of_mse_mean": 0.6833699508865279,
+          "rmse_between_session_mV_mean": 19.113556670045703,
+          "rmse_within_session_mV_mean": 12.640226949477157,
+          "mean_mse_mV2": 622.1319392685621
+        },
+        "P4_leave_year_out|VT_selected": {
+          "folds": 5,
+          "between_share_of_mse_mean": 0.7165644899150191,
+          "rmse_between_session_mV_mean": 17.843676082307542,
+          "rmse_within_session_mV_mean": 10.925367595806794,
+          "mean_mse_mV2": 516.9857362889485
+        },
+        "P4_leave_year_out|D1_S5_INFORMATION_hybrid": {
+          "folds": 5,
+          "between_share_of_mse_mean": 0.5644887244102837,
+          "rmse_between_session_mV_mean": 13.533940654294295,
+          "rmse_within_session_mV_mean": 10.613505010050464,
+          "mean_mse_mV2": 387.5274464991338
+        }
+      },
+      "how_to_read": [
+        "split effect = same model across Lane A (interleaved dates) vs P2 (random unseen days) vs P4 (unseen years)",
+        "input effect = D1 (V4.8 information) minus C0 (S14 twin inputs) on the same rows",
+        "transient effect = all on-load rows minus steady rows (start windows are included since S14)",
+        "between-session share = part of the MSE that is a constant offset per stack-day; no input that is constant within a day and absent from the model can be learnt by more network capacity"
+      ]
+    },
+    "voltage_ablation": [
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "all_on_load",
+        "model": "M0_physics",
+        "rows": 252876,
+        "sessions": 18,
+        "rmse": 10.667472033201896,
+        "mae": 7.180793156813809,
+        "r2": 0.9885188123110521,
+        "bias": -1.4103028963238182
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "all_on_load",
+        "model": "M0_physics_OLS",
+        "rows": 252876,
+        "sessions": 18,
+        "rmse": 10.689556236687697,
+        "mae": 7.511588007649932,
+        "r2": 0.9884712255272722,
+        "bias": 0.23214042786745456
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "all_on_load",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 252876,
+        "sessions": 18,
+        "rmse": 8.584871153913952,
+        "mae": 5.203534172476417,
+        "r2": 0.9925641374455212,
+        "bias": -1.1322306229418182
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "all_on_load",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 252876,
+        "sessions": 18,
+        "rmse": 6.442055736131884,
+        "mae": 4.218271213741565,
+        "r2": 0.995812905654659,
+        "bias": 0.5491109882862114
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "all_on_load",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 252876,
+        "sessions": 18,
+        "rmse": 10.07145236092487,
+        "mae": 5.379026832687768,
+        "r2": 0.9897659391149898,
+        "bias": -1.1351224372982105
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "all_on_load",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 252876,
+        "sessions": 18,
+        "rmse": 3.580647125095536,
+        "mae": 2.557953556458404,
+        "r2": 0.9987064392275007,
+        "bias": -0.5006712148963586
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "all_on_load",
+        "model": "VT_selected",
+        "rows": 252876,
+        "sessions": 18,
+        "rmse": 6.442055736131884,
+        "mae": 4.218271213741565,
+        "r2": 0.995812905654659,
+        "bias": 0.5491109882862114
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "start_window",
+        "model": "M0_physics",
+        "rows": 8260,
+        "sessions": 13,
+        "rmse": 8.926123892362218,
+        "mae": 7.26663669353376,
+        "r2": 0.988308555692219,
+        "bias": -3.8358249710488272
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "start_window",
+        "model": "M0_physics_OLS",
+        "rows": 8260,
+        "sessions": 13,
+        "rmse": 8.54230397763284,
+        "mae": 6.851273027413879,
+        "r2": 0.9892923938668081,
+        "bias": -3.157510334616986
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "start_window",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 8260,
+        "sessions": 13,
+        "rmse": 6.1356899059890155,
+        "mae": 4.02292421887005,
+        "r2": 0.9944758031055716,
+        "bias": -2.582875144395579
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "start_window",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 8260,
+        "sessions": 13,
+        "rmse": 6.757752678092143,
+        "mae": 4.849732604742253,
+        "r2": 0.9932988871616357,
+        "bias": -0.09178533869704465
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "start_window",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 8260,
+        "sessions": 13,
+        "rmse": 6.965904946926468,
+        "mae": 4.869859243488754,
+        "r2": 0.9928797140966591,
+        "bias": -3.760667327599226
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "start_window",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 8260,
+        "sessions": 13,
+        "rmse": 5.135221858082611,
+        "mae": 3.7786734875048924,
+        "r2": 0.9961304472901636,
+        "bias": -1.8751891412329624
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "start_window",
+        "model": "VT_selected",
+        "rows": 8260,
+        "sessions": 13,
+        "rmse": 6.757752678092143,
+        "mae": 4.849732604742253,
+        "r2": 0.9932988871616357,
+        "bias": -0.09178533869704465
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "steady",
+        "model": "M0_physics",
+        "rows": 244616,
+        "sessions": 18,
+        "rmse": 10.72133724021638,
+        "mae": 7.177894460026572,
+        "r2": 0.9884963907666514,
+        "bias": -1.3283997814939275
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "steady",
+        "model": "M0_physics_OLS",
+        "rows": 244616,
+        "sessions": 18,
+        "rmse": 10.754582819821037,
+        "mae": 7.5338850026819415,
+        "r2": 0.9884249375319227,
+        "bias": 0.34659947918920553
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "steady",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 244616,
+        "sessions": 18,
+        "rmse": 8.655485708581867,
+        "mae": 5.243400077473591,
+        "r2": 0.9925024547763075,
+        "bias": -1.083246403809758
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "steady",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 244616,
+        "sessions": 18,
+        "rmse": 6.431125052579981,
+        "mae": 4.196948523935234,
+        "r2": 0.9958608600026508,
+        "bias": 0.5707522695633221
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "steady",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 244616,
+        "sessions": 18,
+        "rmse": 10.159763117841964,
+        "mae": 5.396220001927655,
+        "r2": 0.9896699274630387,
+        "bias": -1.0464651099202535
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "steady",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 244616,
+        "sessions": 18,
+        "rmse": 3.5161777595865704,
+        "mae": 2.5167332494039036,
+        "r2": 0.9987626919115118,
+        "bias": -0.45425757853757454
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "subset": "steady",
+        "model": "VT_selected",
+        "rows": 244616,
+        "sessions": 18,
+        "rmse": 6.431125052579981,
+        "mae": 4.196948523935234,
+        "r2": 0.9958608600026508,
+        "bias": 0.5707522695633221
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "all_on_load",
+        "model": "M0_physics",
+        "rows": 343388,
+        "sessions": 23,
+        "rmse": 14.05593057586427,
+        "mae": 10.428950364861143,
+        "r2": 0.9831970953103287,
+        "bias": -0.7123625185629682
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "all_on_load",
+        "model": "M0_physics_OLS",
+        "rows": 343388,
+        "sessions": 23,
+        "rmse": 13.901267875329722,
+        "mae": 10.177303163721206,
+        "r2": 0.9835648382939746,
+        "bias": -0.7361625169847787
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "all_on_load",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 343388,
+        "sessions": 23,
+        "rmse": 13.687803009909153,
+        "mae": 9.349332824886718,
+        "r2": 0.9840657124642318,
+        "bias": -1.2250652644739688
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "all_on_load",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 343388,
+        "sessions": 23,
+        "rmse": 9.920067258286585,
+        "mae": 6.61850006873626,
+        "r2": 0.9916305987322345,
+        "bias": -1.3326038328995589
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "all_on_load",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 343388,
+        "sessions": 23,
+        "rmse": 13.77905111464666,
+        "mae": 9.340723593901982,
+        "r2": 0.9838525562831508,
+        "bias": -0.9938385876436339
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "all_on_load",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 343388,
+        "sessions": 23,
+        "rmse": 7.133722273098689,
+        "mae": 4.780863293612992,
+        "r2": 0.9956718973521732,
+        "bias": 0.7629390282781281
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "all_on_load",
+        "model": "VT_selected",
+        "rows": 343388,
+        "sessions": 23,
+        "rmse": 9.920067258286585,
+        "mae": 6.61850006873626,
+        "r2": 0.9916305987322345,
+        "bias": -1.3326038328995589
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "start_window",
+        "model": "M0_physics",
+        "rows": 10669,
+        "sessions": 18,
+        "rmse": 16.03747200243384,
+        "mae": 11.3395016033543,
+        "r2": 0.9877992784315379,
+        "bias": -0.926153172036859
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "start_window",
+        "model": "M0_physics_OLS",
+        "rows": 10669,
+        "sessions": 18,
+        "rmse": 15.146166998982627,
+        "mae": 10.904392490234017,
+        "r2": 0.9891177380489478,
+        "bias": -0.3633453014125153
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "start_window",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 10669,
+        "sessions": 18,
+        "rmse": 11.35623026813489,
+        "mae": 7.924202614459006,
+        "r2": 0.9938823859595722,
+        "bias": 0.2597191222322705
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "start_window",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 10669,
+        "sessions": 18,
+        "rmse": 8.818904500584269,
+        "mae": 6.3650684166264595,
+        "r2": 0.9963107084836778,
+        "bias": 1.3773659316981182
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "start_window",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 10669,
+        "sessions": 18,
+        "rmse": 10.090892550227478,
+        "mae": 7.246126608806245,
+        "r2": 0.99516971387389,
+        "bias": 0.53528466634826
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "start_window",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 10669,
+        "sessions": 18,
+        "rmse": 8.982883346566977,
+        "mae": 5.665619573035694,
+        "r2": 0.9961722354711455,
+        "bias": 2.897147970115006
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "start_window",
+        "model": "VT_selected",
+        "rows": 10669,
+        "sessions": 18,
+        "rmse": 8.818904500584269,
+        "mae": 6.3650684166264595,
+        "r2": 0.9963107084836778,
+        "bias": 1.3773659316981182
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "steady",
+        "model": "M0_physics",
+        "rows": 332719,
+        "sessions": 23,
+        "rmse": 13.98774608323643,
+        "mae": 10.399752539779069,
+        "r2": 0.9829065390422604,
+        "bias": -0.7055070865560412
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "steady",
+        "model": "M0_physics_OLS",
+        "rows": 332719,
+        "sessions": 23,
+        "rmse": 13.859498632025034,
+        "mae": 10.15398824625462,
+        "r2": 0.9832185468760595,
+        "bias": -0.7481173102876566
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "steady",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 332719,
+        "sessions": 23,
+        "rmse": 13.756029745229517,
+        "mae": 9.395031189618077,
+        "r2": 0.9834681773826212,
+        "bias": -1.2726765058571443
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "steady",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 332719,
+        "sessions": 23,
+        "rmse": 9.953361611284118,
+        "mae": 6.626626632883061,
+        "r2": 0.9913448601559823,
+        "bias": -1.4195019884557265
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "steady",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 332719,
+        "sessions": 23,
+        "rmse": 13.88111036645683,
+        "mae": 9.407889145715933,
+        "r2": 0.9831661699342085,
+        "bias": -1.0428716034823429
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "steady",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 332719,
+        "sessions": 23,
+        "rmse": 7.066424358710322,
+        "mae": 4.752492612211689,
+        "r2": 0.9956375149341036,
+        "bias": 0.6945032755845408
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "steady",
+        "model": "VT_selected",
+        "rows": 332719,
+        "sessions": 23,
+        "rmse": 9.953361611284118,
+        "mae": 6.626626632883061,
+        "r2": 0.9913448601559823,
+        "bias": -1.4195019884557265
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "all_on_load",
+        "model": "M0_physics",
+        "rows": 331213,
+        "sessions": 36,
+        "rmse": 32.04374641579412,
+        "mae": 27.852982710239534,
+        "r2": 0.9217100463804554,
+        "bias": -25.540441799243485
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "all_on_load",
+        "model": "M0_physics_OLS",
+        "rows": 331213,
+        "sessions": 36,
+        "rmse": 29.971783306256967,
+        "mae": 26.068234572460245,
+        "r2": 0.9315072456120725,
+        "bias": -23.657808573981132
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "all_on_load",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 331213,
+        "sessions": 36,
+        "rmse": 36.43519006342079,
+        "mae": 30.035954472656563,
+        "r2": 0.8987811165969073,
+        "bias": -27.642889362193444
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "all_on_load",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 331213,
+        "sessions": 36,
+        "rmse": 26.15327576512002,
+        "mae": 20.59240528056135,
+        "r2": 0.9478479181553853,
+        "bias": -15.486110349862852
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "all_on_load",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 331213,
+        "sessions": 36,
+        "rmse": 38.318780466733664,
+        "mae": 31.8668827603024,
+        "r2": 0.888045173586569,
+        "bias": -29.794558066632373
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "all_on_load",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 331213,
+        "sessions": 36,
+        "rmse": 23.39826055848667,
+        "mae": 19.38320409644722,
+        "r2": 0.9582567163333989,
+        "bias": -14.523907051853408
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "all_on_load",
+        "model": "VT_selected",
+        "rows": 331213,
+        "sessions": 36,
+        "rmse": 26.15327576512002,
+        "mae": 20.59240528056135,
+        "r2": 0.9478479181553853,
+        "bias": -15.486110349862852
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "start_window",
+        "model": "M0_physics",
+        "rows": 15928,
+        "sessions": 36,
+        "rmse": 18.862924970579897,
+        "mae": 15.003963738155159,
+        "r2": 0.9141127794319898,
+        "bias": 2.3696708176100003
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "start_window",
+        "model": "M0_physics_OLS",
+        "rows": 15928,
+        "sessions": 36,
+        "rmse": 18.527576863306372,
+        "mae": 14.801705023907452,
+        "r2": 0.9171394672413461,
+        "bias": 2.60920419581825
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "start_window",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 15928,
+        "sessions": 36,
+        "rmse": 18.239710548854337,
+        "mae": 14.415039623915535,
+        "r2": 0.9196943025615635,
+        "bias": 0.7129588671081625
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "start_window",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 15928,
+        "sessions": 36,
+        "rmse": 17.951997412745097,
+        "mae": 13.792283663786263,
+        "r2": 0.922207804611483,
+        "bias": -0.04931629914791671
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "start_window",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 15928,
+        "sessions": 36,
+        "rmse": 17.362145697090746,
+        "mae": 13.396215373676235,
+        "r2": 0.9272358824653365,
+        "bias": -0.8145394646740666
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "start_window",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 15928,
+        "sessions": 36,
+        "rmse": 21.04247614087094,
+        "mae": 16.30413228390378,
+        "r2": 0.893118101144589,
+        "bias": 5.995268434318033
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "start_window",
+        "model": "VT_selected",
+        "rows": 15928,
+        "sessions": 36,
+        "rmse": 17.951997412745097,
+        "mae": 13.792283663786263,
+        "r2": 0.922207804611483,
+        "bias": -0.04931629914791671
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "steady",
+        "model": "M0_physics",
+        "rows": 315285,
+        "sessions": 36,
+        "rmse": 32.56838598323019,
+        "mae": 28.502107071333025,
+        "r2": 0.9158573936327978,
+        "bias": -26.950443143301214
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "steady",
+        "model": "M0_physics_OLS",
+        "rows": 315285,
+        "sessions": 36,
+        "rmse": 30.435963911559366,
+        "mae": 26.637412562689242,
+        "r2": 0.9265151844329634,
+        "bias": -24.984801546680004
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "steady",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 315285,
+        "sessions": 36,
+        "rmse": 37.11848011444657,
+        "mae": 30.82511327092083,
+        "r2": 0.8907041033349584,
+        "bias": -29.075408989185892
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "steady",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 315285,
+        "sessions": 36,
+        "rmse": 26.500333604812194,
+        "mae": 20.935943149828816,
+        "r2": 0.9442908964630546,
+        "bias": -16.265967481156085
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "steady",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 315285,
+        "sessions": 36,
+        "rmse": 39.08041996557733,
+        "mae": 32.800009265319055,
+        "r2": 0.878844835467091,
+        "bias": -31.25861038847448
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "steady",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 315285,
+        "sessions": 36,
+        "rmse": 23.511010428171847,
+        "mae": 19.53875686879666,
+        "r2": 0.9561503555999837,
+        "bias": -15.560522898289934
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "subset": "steady",
+        "model": "VT_selected",
+        "rows": 315285,
+        "sessions": 36,
+        "rmse": 26.500333604812194,
+        "mae": 20.935943149828816,
+        "r2": 0.9442908964630546,
+        "bias": -16.265967481156085
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "all_on_load",
+        "model": "M0_physics",
+        "rows": 320783,
+        "sessions": 32,
+        "rmse": 26.77932965964779,
+        "mae": 20.5693415607962,
+        "r2": 0.9255993503207471,
+        "bias": 19.335614221812634
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "all_on_load",
+        "model": "M0_physics_OLS",
+        "rows": 320783,
+        "sessions": 32,
+        "rmse": 27.754387719682207,
+        "mae": 21.054230956865176,
+        "r2": 0.9200827324176997,
+        "bias": 19.652168236577534
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "all_on_load",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 320783,
+        "sessions": 32,
+        "rmse": 31.861471349869333,
+        "mae": 23.684183962071767,
+        "r2": 0.8946804536576427,
+        "bias": 22.796937660462696
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "all_on_load",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 320783,
+        "sessions": 32,
+        "rmse": 34.85426887810608,
+        "mae": 25.996205263688907,
+        "r2": 0.8739655474956279,
+        "bias": 25.20366806195995
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "all_on_load",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 320783,
+        "sessions": 32,
+        "rmse": 33.61623954802471,
+        "mae": 25.561685001003912,
+        "r2": 0.8827600608187863,
+        "bias": 24.508221307001197
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "all_on_load",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 320783,
+        "sessions": 32,
+        "rmse": 31.07540052273768,
+        "mae": 23.20176866516482,
+        "r2": 0.8998131332854136,
+        "bias": 22.463493562627807
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "all_on_load",
+        "model": "VT_selected",
+        "rows": 320783,
+        "sessions": 32,
+        "rmse": 34.85426887810608,
+        "mae": 25.996205263688907,
+        "r2": 0.8739655474956279,
+        "bias": 25.20366806195995
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "start_window",
+        "model": "M0_physics",
+        "rows": 17970,
+        "sessions": 32,
+        "rmse": 17.210666588637277,
+        "mae": 12.819722726008534,
+        "r2": 0.9484084737069444,
+        "bias": 4.841786289811027
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "start_window",
+        "model": "M0_physics_OLS",
+        "rows": 17970,
+        "sessions": 32,
+        "rmse": 17.623665871071967,
+        "mae": 13.012835966100388,
+        "r2": 0.945902711913235,
+        "bias": 4.389409871713956
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "start_window",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 17970,
+        "sessions": 32,
+        "rmse": 16.06008433175545,
+        "mae": 10.850342269804313,
+        "r2": 0.9550759774636318,
+        "bias": 8.023687532473433
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "start_window",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 17970,
+        "sessions": 32,
+        "rmse": 22.185287198723827,
+        "mae": 15.21666837159947,
+        "r2": 0.9142738925923263,
+        "bias": 12.10835414474744
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "start_window",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 17970,
+        "sessions": 32,
+        "rmse": 17.597038386142096,
+        "mae": 12.654340271764262,
+        "r2": 0.9460660589185343,
+        "bias": 7.595977023629643
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "start_window",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 17970,
+        "sessions": 32,
+        "rmse": 20.485241126763054,
+        "mae": 13.872956247158566,
+        "r2": 0.9269087895600392,
+        "bias": 10.741299690847205
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "start_window",
+        "model": "VT_selected",
+        "rows": 17970,
+        "sessions": 32,
+        "rmse": 22.185287198723827,
+        "mae": 15.21666837159947,
+        "r2": 0.9142738925923263,
+        "bias": 12.10835414474744
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "steady",
+        "model": "M0_physics",
+        "rows": 302813,
+        "sessions": 32,
+        "rmse": 27.241727365898804,
+        "mae": 21.02923149438933,
+        "r2": 0.9233509105717862,
+        "bias": 20.19572950067473
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "steady",
+        "model": "M0_physics_OLS",
+        "rows": 302813,
+        "sessions": 32,
+        "rmse": 28.24158296238252,
+        "mae": 21.53143592489508,
+        "r2": 0.9176211382920009,
+        "bias": 20.557914581075938
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "steady",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 302813,
+        "sessions": 32,
+        "rmse": 32.5590218179043,
+        "mae": 24.44578975577959,
+        "r2": 0.890508498115892,
+        "bias": 23.673634845854245
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "steady",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 302813,
+        "sessions": 32,
+        "rmse": 35.46411814488809,
+        "mae": 26.63590130695933,
+        "r2": 0.8700979377673137,
+        "bias": 25.980790547098664
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "steady",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 302813,
+        "sessions": 32,
+        "rmse": 34.332736053622426,
+        "mae": 26.327652726248335,
+        "r2": 0.8782540438256594,
+        "bias": 25.511854010260915
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "steady",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 302813,
+        "sessions": 32,
+        "rmse": 31.59247062818849,
+        "mae": 23.75537356043541,
+        "r2": 0.8969127637867519,
+        "bias": 23.159130222467027
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "subset": "steady",
+        "model": "VT_selected",
+        "rows": 302813,
+        "sessions": 32,
+        "rmse": 35.46411814488809,
+        "mae": 26.63590130695933,
+        "r2": 0.8700979377673137,
+        "bias": 25.980790547098664
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "all_on_load",
+        "model": "M0_physics",
+        "rows": 847455,
+        "sessions": 57,
+        "rmse": 14.465271697118306,
+        "mae": 12.041934936234568,
+        "r2": 0.9674140669436773,
+        "bias": 9.194758772650317
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "all_on_load",
+        "model": "M0_physics_OLS",
+        "rows": 847455,
+        "sessions": 57,
+        "rmse": 14.652201941344266,
+        "mae": 12.166563483441005,
+        "r2": 0.9665664293015629,
+        "bias": 9.824092648219304
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "all_on_load",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 847455,
+        "sessions": 57,
+        "rmse": 14.221844375196584,
+        "mae": 11.352776741479836,
+        "r2": 0.9685015767511258,
+        "bias": 6.863041425084088
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "all_on_load",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 847455,
+        "sessions": 57,
+        "rmse": 14.274522395615776,
+        "mae": 9.429739191413242,
+        "r2": 0.9682678029122669,
+        "bias": 7.977602040288396
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "all_on_load",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 847455,
+        "sessions": 57,
+        "rmse": 12.788283426879369,
+        "mae": 10.060976782533123,
+        "r2": 0.9745316108964103,
+        "bias": 7.366528376282846
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "all_on_load",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 847455,
+        "sessions": 57,
+        "rmse": 8.365253459983467,
+        "mae": 6.3820336267778774,
+        "r2": 0.9891022917009148,
+        "bias": -2.307105376762893
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "all_on_load",
+        "model": "VT_selected",
+        "rows": 847455,
+        "sessions": 57,
+        "rmse": 14.274522395615776,
+        "mae": 9.429739191413242,
+        "r2": 0.9682678029122669,
+        "bias": 7.977602040288396
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "start_window",
+        "model": "M0_physics",
+        "rows": 17995,
+        "sessions": 45,
+        "rmse": 12.27635348744364,
+        "mae": 9.664055443880748,
+        "r2": 0.973400575038939,
+        "bias": 3.8844313555137804
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "start_window",
+        "model": "M0_physics_OLS",
+        "rows": 17995,
+        "sessions": 45,
+        "rmse": 12.820005680923089,
+        "mae": 9.803391360330448,
+        "r2": 0.9709925259076367,
+        "bias": 5.988147284385872
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "start_window",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 17995,
+        "sessions": 45,
+        "rmse": 8.797214614792763,
+        "mae": 6.1640939256268945,
+        "r2": 0.986340844416174,
+        "bias": 0.4027421060934841
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "start_window",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 17995,
+        "sessions": 45,
+        "rmse": 10.28870914167367,
+        "mae": 7.513283261729523,
+        "r2": 0.9813166281365082,
+        "bias": 3.4627122042604443
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "start_window",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 17995,
+        "sessions": 45,
+        "rmse": 10.272097818946701,
+        "mae": 7.319816455171276,
+        "r2": 0.9813769087757692,
+        "bias": -3.3024995867628872
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "start_window",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 17995,
+        "sessions": 45,
+        "rmse": 9.631162308996934,
+        "mae": 7.424908643539587,
+        "r2": 0.9836284091862432,
+        "bias": -3.586864232519166
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "start_window",
+        "model": "VT_selected",
+        "rows": 17995,
+        "sessions": 45,
+        "rmse": 10.28870914167367,
+        "mae": 7.513283261729523,
+        "r2": 0.9813166281365082,
+        "bias": 3.4627122042604443
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "steady",
+        "model": "M0_physics",
+        "rows": 829460,
+        "sessions": 57,
+        "rmse": 14.50910050924891,
+        "mae": 12.0935226456659,
+        "r2": 0.9672792335811814,
+        "bias": 9.30996546359548
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "steady",
+        "model": "M0_physics_OLS",
+        "rows": 829460,
+        "sessions": 57,
+        "rmse": 14.689418641125181,
+        "mae": 12.217832118884996,
+        "r2": 0.966460876745105,
+        "bias": 9.907312859950048
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "steady",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 829460,
+        "sessions": 57,
+        "rmse": 14.316769504220286,
+        "mae": 11.465344372554604,
+        "r2": 0.9681409695367992,
+        "bias": 7.003196569690506
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "steady",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 829460,
+        "sessions": 57,
+        "rmse": 14.348728544697169,
+        "mae": 9.471316391585232,
+        "r2": 0.9679985742178208,
+        "bias": 8.07555184208634
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "steady",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 829460,
+        "sessions": 57,
+        "rmse": 12.837407004120516,
+        "mae": 10.120445810685023,
+        "r2": 0.9743848378012265,
+        "bias": 7.597991205346343
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "steady",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 829460,
+        "sessions": 57,
+        "rmse": 8.33565939333669,
+        "mae": 6.359408622646719,
+        "r2": 0.9892000334580536,
+        "bias": -2.2793412162134583
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "subset": "steady",
+        "model": "VT_selected",
+        "rows": 829460,
+        "sessions": 57,
+        "rmse": 14.348728544697169,
+        "mae": 9.471316391585232,
+        "r2": 0.9679985742178208,
+        "bias": 8.07555184208634
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "all_on_load",
+        "model": "M0_physics",
+        "rows": 236302,
+        "sessions": 14,
+        "rmse": 14.281333156669438,
+        "mae": 10.492860331583532,
+        "r2": 0.9717103716050203,
+        "bias": -6.331032102754759
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "all_on_load",
+        "model": "M0_physics_OLS",
+        "rows": 236302,
+        "sessions": 14,
+        "rmse": 14.969141067961544,
+        "mae": 10.814512107668934,
+        "r2": 0.9689198215309716,
+        "bias": -6.854635332176207
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "all_on_load",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 236302,
+        "sessions": 14,
+        "rmse": 12.107104590595847,
+        "mae": 9.956645827017768,
+        "r2": 0.9796684574356461,
+        "bias": -8.548395043738006
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "all_on_load",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 236302,
+        "sessions": 14,
+        "rmse": 9.953368835965959,
+        "mae": 7.847308759776868,
+        "r2": 0.9862586330515974,
+        "bias": -6.841641449470692
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "all_on_load",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 236302,
+        "sessions": 14,
+        "rmse": 11.276310339929832,
+        "mae": 9.089957381759735,
+        "r2": 0.9823630379208184,
+        "bias": -7.610046913528166
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "all_on_load",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 236302,
+        "sessions": 14,
+        "rmse": 6.183582652318968,
+        "mae": 4.7001929965105695,
+        "r2": 0.9946964083049845,
+        "bias": 1.4521526263364937
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "all_on_load",
+        "model": "VT_selected",
+        "rows": 236302,
+        "sessions": 14,
+        "rmse": 9.953368835965959,
+        "mae": 7.847308759776868,
+        "r2": 0.9862586330515974,
+        "bias": -6.841641449470692
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "start_window",
+        "model": "M0_physics",
+        "rows": 4658,
+        "sessions": 6,
+        "rmse": 11.712332659362232,
+        "mae": 7.929338816811468,
+        "r2": 0.9739480103681215,
+        "bias": -4.896964021804119
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "start_window",
+        "model": "M0_physics_OLS",
+        "rows": 4658,
+        "sessions": 6,
+        "rmse": 12.410922608860519,
+        "mae": 8.139597257327038,
+        "r2": 0.9707475508040526,
+        "bias": -5.768489547251241
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "start_window",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 4658,
+        "sessions": 6,
+        "rmse": 9.391131742058072,
+        "mae": 6.92860925387484,
+        "r2": 0.9832509582609379,
+        "bias": -0.25531399902396756
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "start_window",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 4658,
+        "sessions": 6,
+        "rmse": 7.765285749901155,
+        "mae": 5.921377552480583,
+        "r2": 0.9885483258441532,
+        "bias": -5.3536883310322345
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "start_window",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 4658,
+        "sessions": 6,
+        "rmse": 8.886416505310002,
+        "mae": 6.142928633771315,
+        "r2": 0.9850028951348739,
+        "bias": -1.1613174364218453
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "start_window",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 4658,
+        "sessions": 6,
+        "rmse": 6.256528677957635,
+        "mae": 3.7521802136302216,
+        "r2": 0.9925660270251273,
+        "bias": 2.2787346650617555
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "start_window",
+        "model": "VT_selected",
+        "rows": 4658,
+        "sessions": 6,
+        "rmse": 7.765285749901155,
+        "mae": 5.921377552480583,
+        "r2": 0.9885483258441532,
+        "bias": -5.3536883310322345
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "steady",
+        "model": "M0_physics",
+        "rows": 231644,
+        "sessions": 14,
+        "rmse": 14.328268320678605,
+        "mae": 10.544408755958036,
+        "r2": 0.9714597422260134,
+        "bias": -6.359868977964426
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "steady",
+        "model": "M0_physics_OLS",
+        "rows": 231644,
+        "sessions": 14,
+        "rmse": 15.016113470159562,
+        "mae": 10.868300478500435,
+        "r2": 0.9686537521979594,
+        "bias": -6.876476031983586
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "steady",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 231644,
+        "sessions": 14,
+        "rmse": 12.15549611846055,
+        "mae": 10.017534925624682,
+        "r2": 0.9794592707718238,
+        "bias": -8.715155985123399
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "steady",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 231644,
+        "sessions": 14,
+        "rmse": 9.992454815881262,
+        "mae": 7.886036236264867,
+        "r2": 0.9861191881997892,
+        "bias": -6.871561868845623
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "steady",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 231644,
+        "sessions": 14,
+        "rmse": 11.319193252927866,
+        "mae": 9.149217539191524,
+        "r2": 0.9821884616983623,
+        "bias": -7.739720817900225
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "steady",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 231644,
+        "sessions": 14,
+        "rmse": 6.182106993396467,
+        "mae": 4.719256056821462,
+        "r2": 0.9946869547597212,
+        "bias": 1.4355313491336217
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "subset": "steady",
+        "model": "VT_selected",
+        "rows": 231644,
+        "sessions": 14,
+        "rmse": 9.992454815881262,
+        "mae": 7.886036236264867,
+        "r2": 0.9861191881997892,
+        "bias": -6.871561868845623
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "all_on_load",
+        "model": "M0_physics",
+        "rows": 276084,
+        "sessions": 14,
+        "rmse": 19.57762111093427,
+        "mae": 13.08465682457381,
+        "r2": 0.9626253809496543,
+        "bias": -8.004197679443724
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "all_on_load",
+        "model": "M0_physics_OLS",
+        "rows": 276084,
+        "sessions": 14,
+        "rmse": 21.228016978600284,
+        "mae": 14.1807649425023,
+        "r2": 0.9560584078521439,
+        "bias": -11.74615668628629
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "all_on_load",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 276084,
+        "sessions": 14,
+        "rmse": 20.472919327900705,
+        "mae": 13.820278936082,
+        "r2": 0.9591288849433937,
+        "bias": -6.901834379837667
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "all_on_load",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 276084,
+        "sessions": 14,
+        "rmse": 18.6077300503901,
+        "mae": 13.128277968933748,
+        "r2": 0.9662367899948572,
+        "bias": -6.018573214905608
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "all_on_load",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 276084,
+        "sessions": 14,
+        "rmse": 22.989713012243037,
+        "mae": 15.699926111488264,
+        "r2": 0.9484624183456737,
+        "bias": -9.741297067466025
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "all_on_load",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 276084,
+        "sessions": 14,
+        "rmse": 17.783811678502605,
+        "mae": 13.42030321469682,
+        "r2": 0.969160549037248,
+        "bias": -9.529653095720095
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "all_on_load",
+        "model": "VT_selected",
+        "rows": 276084,
+        "sessions": 14,
+        "rmse": 19.57762111093427,
+        "mae": 13.08465682457381,
+        "r2": 0.9626253809496543,
+        "bias": -8.004197679443724
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "start_window",
+        "model": "M0_physics",
+        "rows": 11418,
+        "sessions": 14,
+        "rmse": 28.84599001669578,
+        "mae": 19.979637697805426,
+        "r2": 0.9602650202684516,
+        "bias": -14.485501857424419
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "start_window",
+        "model": "M0_physics_OLS",
+        "rows": 11418,
+        "sessions": 14,
+        "rmse": 28.581177548877818,
+        "mae": 19.89974427612451,
+        "r2": 0.9609912230751667,
+        "bias": -15.790368892896177
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "start_window",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 11418,
+        "sessions": 14,
+        "rmse": 26.820277894645738,
+        "mae": 18.626027962052447,
+        "r2": 0.9656498494425494,
+        "bias": -9.493714521649826
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "start_window",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 11418,
+        "sessions": 14,
+        "rmse": 20.129318684641973,
+        "mae": 14.911986202194292,
+        "r2": 0.9806509231606814,
+        "bias": 0.4998161428830844
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "start_window",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 11418,
+        "sessions": 14,
+        "rmse": 31.078115768732705,
+        "mae": 21.507043958095707,
+        "r2": 0.9538776466818367,
+        "bias": -13.196778789227526
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "start_window",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 11418,
+        "sessions": 14,
+        "rmse": 30.72131700195061,
+        "mae": 24.945350402476944,
+        "r2": 0.954930601973827,
+        "bias": -20.64156805087191
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "start_window",
+        "model": "VT_selected",
+        "rows": 11418,
+        "sessions": 14,
+        "rmse": 28.84599001669578,
+        "mae": 19.979637697805426,
+        "r2": 0.9602650202684516,
+        "bias": -14.485501857424419
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "steady",
+        "model": "M0_physics",
+        "rows": 264666,
+        "sessions": 14,
+        "rmse": 19.076717546156733,
+        "mae": 12.787199306001124,
+        "r2": 0.9621729433852287,
+        "bias": -7.724586656100401
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "steady",
+        "model": "M0_physics_OLS",
+        "rows": 264666,
+        "sessions": 14,
+        "rmse": 20.852530701184648,
+        "mae": 13.934041502274628,
+        "r2": 0.9548026690555282,
+        "bias": -11.57168465370533
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "steady",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 264666,
+        "sessions": 14,
+        "rmse": 20.154156235911227,
+        "mae": 13.612953316703113,
+        "r2": 0.9577793911085353,
+        "bias": -6.790017646826209
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "steady",
+        "model": "C1_TWIN_BOUNDARY_hybrid",
+        "rows": 264666,
+        "sessions": 14,
+        "rmse": 18.539277152160597,
+        "mae": 13.051326714872518,
+        "r2": 0.964274291989577,
+        "bias": -6.2997841361695
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "steady",
+        "model": "C2_TWIN_CAPACITY_hybrid",
+        "rows": 264666,
+        "sessions": 14,
+        "rmse": 22.575657397546,
+        "mae": 15.449400272987805,
+        "r2": 0.9470243783279648,
+        "bias": -9.592223554815838
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "steady",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rows": 264666,
+        "sessions": 14,
+        "rmse": 17.005627018120332,
+        "mae": 12.923099233867873,
+        "r2": 0.9699405832573682,
+        "bias": -9.050272121367803
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "subset": "steady",
+        "model": "VT_selected",
+        "rows": 264666,
+        "sessions": 14,
+        "rmse": 19.076717546156733,
+        "mae": 12.787199306001124,
+        "r2": 0.9621729433852287,
+        "bias": -7.724586656100401
+      }
+    ],
+    "voltage_error_decomposition": [
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "M0_physics",
+        "rmse_total_mV": 14.05593057586427,
+        "rmse_between_session_mV": 10.905897746924795,
+        "rmse_within_session_mV": 8.867388493076005,
+        "between_share_of_mse": 0.6020099037993656,
+        "stack_sessions": 46,
+        "median_abs_session_offset_mV": 8.175310268331959,
+        "max_abs_session_offset_mV": 31.559190928197037
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "M0_physics_OLS",
+        "rmse_total_mV": 13.901267875329722,
+        "rmse_between_session_mV": 10.71112208338137,
+        "rmse_within_session_mV": 8.86098822121856,
+        "between_share_of_mse": 0.5936918871273488,
+        "stack_sessions": 46,
+        "median_abs_session_offset_mV": 7.00440086429462,
+        "max_abs_session_offset_mV": 31.755324368255057
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "C0_S14_TWIN_hybrid",
+        "rmse_total_mV": 13.687803009909153,
+        "rmse_between_session_mV": 10.859002592810688,
+        "rmse_within_session_mV": 8.33294749337885,
+        "between_share_of_mse": 0.6293791925553933,
+        "stack_sessions": 46,
+        "median_abs_session_offset_mV": 6.822730227035388,
+        "max_abs_session_offset_mV": 31.7684770662275
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "VT_selected",
+        "rmse_total_mV": 9.920067258286585,
+        "rmse_between_session_mV": 7.862344174517852,
+        "rmse_within_session_mV": 6.049072531417913,
+        "between_share_of_mse": 0.6281666404563173,
+        "stack_sessions": 46,
+        "median_abs_session_offset_mV": 3.683953538271764,
+        "max_abs_session_offset_mV": 25.348522833642683
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rmse_total_mV": 7.133722273098689,
+        "rmse_between_session_mV": 5.6746445060292,
+        "rmse_within_session_mV": 4.3230085819828,
+        "between_share_of_mse": 0.6327686068377576,
+        "stack_sessions": 46,
+        "median_abs_session_offset_mV": 2.4472215351879076,
+        "max_abs_session_offset_mV": 21.925848512728898
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "model": "M0_physics",
+        "rmse_total_mV": 32.04374641579412,
+        "rmse_between_session_mV": 28.3271270236071,
+        "rmse_within_session_mV": 14.979170836469786,
+        "between_share_of_mse": 0.781481115228146,
+        "stack_sessions": 69,
+        "median_abs_session_offset_mV": 22.562134658479454,
+        "max_abs_session_offset_mV": 43.21658334081128
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "model": "M0_physics_OLS",
+        "rmse_total_mV": 29.971783306256967,
+        "rmse_between_session_mV": 26.457101663215944,
+        "rmse_within_session_mV": 14.082953033347795,
+        "between_share_of_mse": 0.7792186961516496,
+        "stack_sessions": 69,
+        "median_abs_session_offset_mV": 20.903041560407132,
+        "max_abs_session_offset_mV": 40.57643777066229
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "model": "C0_S14_TWIN_hybrid",
+        "rmse_total_mV": 36.43519006342079,
+        "rmse_between_session_mV": 31.184171357445596,
+        "rmse_within_session_mV": 18.84331530562143,
+        "between_share_of_mse": 0.7325315556428966,
+        "stack_sessions": 69,
+        "median_abs_session_offset_mV": 24.27038708639797,
+        "max_abs_session_offset_mV": 50.161836990723174
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "model": "VT_selected",
+        "rmse_total_mV": 26.15327576512002,
+        "rmse_between_session_mV": 22.343791224376346,
+        "rmse_within_session_mV": 13.592234068316248,
+        "between_share_of_mse": 0.7298969406039373,
+        "stack_sessions": 69,
+        "median_abs_session_offset_mV": 15.666290731883889,
+        "max_abs_session_offset_mV": 42.44244808517507
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rmse_total_mV": 23.39826055848667,
+        "rmse_between_session_mV": 18.73084214271828,
+        "rmse_within_session_mV": 14.022629916937898,
+        "between_share_of_mse": 0.6408368275830184,
+        "stack_sessions": 69,
+        "median_abs_session_offset_mV": 15.62077372727861,
+        "max_abs_session_offset_mV": 35.35782982380328
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "model": "M0_physics",
+        "rmse_total_mV": 26.77932965964779,
+        "rmse_between_session_mV": 23.920746505904564,
+        "rmse_within_session_mV": 12.038703568920802,
+        "between_share_of_mse": 0.797902920000729,
+        "stack_sessions": 64,
+        "median_abs_session_offset_mV": 14.539084438497031,
+        "max_abs_session_offset_mV": 63.40066311736448
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "model": "M0_physics_OLS",
+        "rmse_total_mV": 27.754387719682207,
+        "rmse_between_session_mV": 24.690777483941208,
+        "rmse_within_session_mV": 12.675627989687467,
+        "between_share_of_mse": 0.791418556949334,
+        "stack_sessions": 64,
+        "median_abs_session_offset_mV": 13.931006353332343,
+        "max_abs_session_offset_mV": 69.2293059996127
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "model": "C0_S14_TWIN_hybrid",
+        "rmse_total_mV": 31.861471349869333,
+        "rmse_between_session_mV": 27.640186228131036,
+        "rmse_within_session_mV": 15.848452979795212,
+        "between_share_of_mse": 0.7525758446001395,
+        "stack_sessions": 64,
+        "median_abs_session_offset_mV": 17.108413673548625,
+        "max_abs_session_offset_mV": 62.39780765519006
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "model": "VT_selected",
+        "rmse_total_mV": 34.85426887810608,
+        "rmse_between_session_mV": 30.768980936206635,
+        "rmse_within_session_mV": 16.37345019153468,
+        "between_share_of_mse": 0.7793172172434146,
+        "stack_sessions": 64,
+        "median_abs_session_offset_mV": 17.91741444545919,
+        "max_abs_session_offset_mV": 89.99384264706232
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rmse_total_mV": 31.07540052273768,
+        "rmse_between_session_mV": 27.074183134203203,
+        "rmse_within_session_mV": 15.253495509691941,
+        "between_share_of_mse": 0.7590620075563478,
+        "stack_sessions": 64,
+        "median_abs_session_offset_mV": 16.691926328417075,
+        "max_abs_session_offset_mV": 77.5387937167308
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "model": "M0_physics",
+        "rmse_total_mV": 14.465271697118306,
+        "rmse_between_session_mV": 11.868213203765292,
+        "rmse_within_session_mV": 8.269800518841013,
+        "between_share_of_mse": 0.6731587393129828,
+        "stack_sessions": 114,
+        "median_abs_session_offset_mV": 9.723602068673864,
+        "max_abs_session_offset_mV": 25.297550396465873
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "model": "M0_physics_OLS",
+        "rmse_total_mV": 14.652201941344266,
+        "rmse_between_session_mV": 12.34337016958211,
+        "rmse_within_session_mV": 7.894823277730997,
+        "between_share_of_mse": 0.7096786098928257,
+        "stack_sessions": 114,
+        "median_abs_session_offset_mV": 9.88963912540744,
+        "max_abs_session_offset_mV": 27.092678054867857
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "model": "C0_S14_TWIN_hybrid",
+        "rmse_total_mV": 14.221844375196584,
+        "rmse_between_session_mV": 11.37026757587922,
+        "rmse_within_session_mV": 8.542708744023784,
+        "between_share_of_mse": 0.639189343842056,
+        "stack_sessions": 114,
+        "median_abs_session_offset_mV": 9.830585078002775,
+        "max_abs_session_offset_mV": 25.10978889344041
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "model": "VT_selected",
+        "rmse_total_mV": 14.274522395615776,
+        "rmse_between_session_mV": 12.313878422993044,
+        "rmse_within_session_mV": 7.220137658430254,
+        "between_share_of_mse": 0.7441603907424024,
+        "stack_sessions": 114,
+        "median_abs_session_offset_mV": 5.093543170598442,
+        "max_abs_session_offset_mV": 37.31114010986681
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rmse_total_mV": 8.365253459983467,
+        "rmse_between_session_mV": 5.812869963589488,
+        "rmse_within_session_mV": 6.015646950758041,
+        "between_share_of_mse": 0.4828619755863729,
+        "stack_sessions": 114,
+        "median_abs_session_offset_mV": 4.13088629373739,
+        "max_abs_session_offset_mV": 21.29461030307751
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "model": "M0_physics",
+        "rmse_total_mV": 14.281333156669438,
+        "rmse_between_session_mV": 10.748629335641347,
+        "rmse_within_session_mV": 9.403374082571432,
+        "between_share_of_mse": 0.5664592487883684,
+        "stack_sessions": 27,
+        "median_abs_session_offset_mV": 7.87036108203955,
+        "max_abs_session_offset_mV": 23.74620259789569
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "model": "M0_physics_OLS",
+        "rmse_total_mV": 14.969141067961544,
+        "rmse_between_session_mV": 11.51701882663904,
+        "rmse_within_session_mV": 9.56208458754548,
+        "between_share_of_mse": 0.5919518623184693,
+        "stack_sessions": 27,
+        "median_abs_session_offset_mV": 7.210681799009565,
+        "max_abs_session_offset_mV": 26.415546131655923
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "model": "C0_S14_TWIN_hybrid",
+        "rmse_total_mV": 12.107104590595847,
+        "rmse_between_session_mV": 10.671131583964872,
+        "rmse_within_session_mV": 5.719172342685122,
+        "between_share_of_mse": 0.7768557094430885,
+        "stack_sessions": 27,
+        "median_abs_session_offset_mV": 8.764660754807855,
+        "max_abs_session_offset_mV": 18.60186349330902
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "model": "VT_selected",
+        "rmse_total_mV": 9.953368835965959,
+        "rmse_between_session_mV": 8.39019821688888,
+        "rmse_within_session_mV": 5.354822598937616,
+        "between_share_of_mse": 0.7105657114302272,
+        "stack_sessions": 27,
+        "median_abs_session_offset_mV": 6.9330566328738685,
+        "max_abs_session_offset_mV": 15.670622569854375
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rmse_total_mV": 6.183582652318968,
+        "rmse_between_session_mV": 4.425992109242762,
+        "rmse_within_session_mV": 4.318250602614546,
+        "between_share_of_mse": 0.5123195519178212,
+        "stack_sessions": 27,
+        "median_abs_session_offset_mV": 3.3114700345509767,
+        "max_abs_session_offset_mV": 8.924390788223617
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "model": "M0_physics",
+        "rmse_total_mV": 19.57762111093427,
+        "rmse_between_session_mV": 15.40153161107282,
+        "rmse_within_session_mV": 12.086193461815174,
+        "between_share_of_mse": 0.6188821895551144,
+        "stack_sessions": 28,
+        "median_abs_session_offset_mV": 8.210558767600876,
+        "max_abs_session_offset_mV": 36.78308845450059
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "model": "M0_physics_OLS",
+        "rmse_total_mV": 21.228016978600284,
+        "rmse_between_session_mV": 17.27051103318783,
+        "rmse_within_session_mV": 12.34334450204965,
+        "between_share_of_mse": 0.6618986942939856,
+        "stack_sessions": 28,
+        "median_abs_session_offset_mV": 9.11301656413092,
+        "max_abs_session_offset_mV": 40.012244470039946
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "model": "C0_S14_TWIN_hybrid",
+        "rmse_total_mV": 20.472919327900705,
+        "rmse_between_session_mV": 14.702026604807786,
+        "rmse_within_session_mV": 14.247485375260233,
+        "between_share_of_mse": 0.515697300904458,
+        "stack_sessions": 28,
+        "median_abs_session_offset_mV": 8.703342967078195,
+        "max_abs_session_offset_mV": 33.60607286886657
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "model": "VT_selected",
+        "rmse_total_mV": 19.57762111093427,
+        "rmse_between_session_mV": 15.40153161107282,
+        "rmse_within_session_mV": 12.086193461815174,
+        "between_share_of_mse": 0.6188821895551144,
+        "stack_sessions": 28,
+        "median_abs_session_offset_mV": 8.210558767600876,
+        "max_abs_session_offset_mV": 36.78308845450059
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rmse_total_mV": 17.783811678502605,
+        "rmse_between_session_mV": 11.625815921717734,
+        "rmse_within_session_mV": 13.45750207024989,
+        "between_share_of_mse": 0.4273632594078582,
+        "stack_sessions": 28,
+        "median_abs_session_offset_mV": 9.745994154097277,
+        "max_abs_session_offset_mV": 21.238580338809587
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "model": "M0_physics",
+        "rmse_total_mV": 10.667472033201896,
+        "rmse_between_session_mV": 8.218519213796567,
+        "rmse_within_session_mV": 6.800801534495862,
+        "between_share_of_mse": 0.5935593133241224,
+        "stack_sessions": 36,
+        "median_abs_session_offset_mV": 3.728646725052311,
+        "max_abs_session_offset_mV": 27.138530040863078
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "model": "M0_physics_OLS",
+        "rmse_total_mV": 10.689556236687697,
+        "rmse_between_session_mV": 7.9513404489080735,
+        "rmse_within_session_mV": 7.144424231725547,
+        "between_share_of_mse": 0.553300859547216,
+        "stack_sessions": 36,
+        "median_abs_session_offset_mV": 4.083783556260395,
+        "max_abs_session_offset_mV": 23.738234569732544
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "model": "C0_S14_TWIN_hybrid",
+        "rmse_total_mV": 8.584871153913952,
+        "rmse_between_session_mV": 5.389422554951029,
+        "rmse_within_session_mV": 6.682375120680443,
+        "between_share_of_mse": 0.394109504193694,
+        "stack_sessions": 36,
+        "median_abs_session_offset_mV": 2.100228012980838,
+        "max_abs_session_offset_mV": 12.405815584398972
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "model": "VT_selected",
+        "rmse_total_mV": 6.442055736131884,
+        "rmse_between_session_mV": 4.242757660315175,
+        "rmse_within_session_mV": 4.8475859500649,
+        "between_share_of_mse": 0.43375799878093246,
+        "stack_sessions": 36,
+        "median_abs_session_offset_mV": 1.935063411619049,
+        "max_abs_session_offset_mV": 15.06564821633533
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "rmse_total_mV": 3.580647125095536,
+        "rmse_between_session_mV": 2.3916036186145653,
+        "rmse_within_session_mV": 2.664820062571701,
+        "between_share_of_mse": 0.4461237636858208,
+        "stack_sessions": 36,
+        "median_abs_session_offset_mV": 1.514159250747687,
+        "max_abs_session_offset_mV": 6.9582557122616375
+      }
+    ],
+    "synchronised_twin": [
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "M0_physics",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 44,
+        "scored_rows": 298073,
+        "open_loop_rmse_mV": 14.245797731192742,
+        "open_loop_r2": 0.9833612314628556,
+        "synchronised_rmse_mV": 11.521203727058161,
+        "synchronised_r2": 0.9891171324079304,
+        "synchronised_bias_mV": -1.3814846926006712
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "M0_physics_OLS",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 44,
+        "scored_rows": 298073,
+        "open_loop_rmse_mV": 14.050990278862546,
+        "open_loop_r2": 0.9838131814108884,
+        "synchronised_rmse_mV": 11.637742518321899,
+        "synchronised_r2": 0.9888958550706229,
+        "synchronised_bias_mV": -1.3566470842789449
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "C0_S14_TWIN_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 44,
+        "scored_rows": 298073,
+        "open_loop_rmse_mV": 13.819852260595406,
+        "open_loop_r2": 0.9843413457998633,
+        "synchronised_rmse_mV": 11.601974232870415,
+        "synchronised_r2": 0.9889640067537754,
+        "synchronised_bias_mV": -4.382435715141439
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "VT_selected",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 44,
+        "scored_rows": 298073,
+        "open_loop_rmse_mV": 10.29723962429595,
+        "open_loop_r2": 0.9913066078378034,
+        "synchronised_rmse_mV": 9.830209979552311,
+        "synchronised_r2": 0.9920772997990283,
+        "synchronised_bias_mV": -3.595242877250821
+      },
+      {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 44,
+        "scored_rows": 298073,
+        "open_loop_rmse_mV": 7.279941781558749,
+        "open_loop_r2": 0.9956548632880875,
+        "synchronised_rmse_mV": 5.971357575714877,
+        "synchronised_r2": 0.9970765626620801,
+        "synchronised_bias_mV": -1.6815111460205727
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "model": "M0_physics",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 62,
+        "scored_rows": 264877,
+        "open_loop_rmse_mV": 33.945299016525354,
+        "open_loop_r2": 0.9046908697199505,
+        "synchronised_rmse_mV": 23.933778275819186,
+        "synchronised_r2": 0.9526197054792762,
+        "synchronised_bias_mV": -10.928945404310717
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "model": "M0_physics_OLS",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 62,
+        "scored_rows": 264877,
+        "open_loop_rmse_mV": 31.721852613109853,
+        "open_loop_r2": 0.9167676196398635,
+        "synchronised_rmse_mV": 22.478003012991394,
+        "synchronised_r2": 0.9582082382461747,
+        "synchronised_bias_mV": -10.258257213874982
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "model": "C0_S14_TWIN_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 62,
+        "scored_rows": 264877,
+        "open_loop_rmse_mV": 38.79616268807009,
+        "open_loop_r2": 0.87550475249889,
+        "synchronised_rmse_mV": 28.51278101001778,
+        "synchronised_r2": 0.9327558688800787,
+        "synchronised_bias_mV": -11.225410419543309
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "model": "VT_selected",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 62,
+        "scored_rows": 264877,
+        "open_loop_rmse_mV": 26.921701789050868,
+        "open_loop_r2": 0.9400512340131011,
+        "synchronised_rmse_mV": 20.56426536726417,
+        "synchronised_r2": 0.9650214640171668,
+        "synchronised_bias_mV": -2.50754995132887
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2018",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 62,
+        "scored_rows": 264877,
+        "open_loop_rmse_mV": 23.96619154438111,
+        "open_loop_r2": 0.9524912852926719,
+        "synchronised_rmse_mV": 21.534249674627723,
+        "synchronised_r2": 0.9616438756941831,
+        "synchronised_bias_mV": -8.714894427100152
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "model": "M0_physics",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 56,
+        "scored_rows": 261665,
+        "open_loop_rmse_mV": 28.373911569301736,
+        "open_loop_r2": 0.9182038845849985,
+        "synchronised_rmse_mV": 20.653068151261632,
+        "synchronised_r2": 0.9566625440155305,
+        "synchronised_bias_mV": 8.815602644158593
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "model": "M0_physics_OLS",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 56,
+        "scored_rows": 261665,
+        "open_loop_rmse_mV": 29.419282940009737,
+        "open_loop_r2": 0.9120656771627277,
+        "synchronised_rmse_mV": 21.898566322950686,
+        "synchronised_r2": 0.9512779421375493,
+        "synchronised_bias_mV": 9.159305107964203
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "model": "C0_S14_TWIN_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 56,
+        "scored_rows": 261665,
+        "open_loop_rmse_mV": 34.16630267928017,
+        "open_loop_r2": 0.8813984881152388,
+        "synchronised_rmse_mV": 25.768756087138293,
+        "synchronised_r2": 0.9325345895670425,
+        "synchronised_bias_mV": 13.11537238790209
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "model": "VT_selected",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 56,
+        "scored_rows": 261665,
+        "open_loop_rmse_mV": 36.577737383167694,
+        "open_loop_r2": 0.864066051447237,
+        "synchronised_rmse_mV": 28.76128403122679,
+        "synchronised_r2": 0.9159552094400805,
+        "synchronised_bias_mV": 11.992085380220583
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2019",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 56,
+        "scored_rows": 261665,
+        "open_loop_rmse_mV": 32.55465341917407,
+        "open_loop_r2": 0.8923236291352561,
+        "synchronised_rmse_mV": 26.509790376040577,
+        "synchronised_r2": 0.928598580725047,
+        "synchronised_bias_mV": 12.969691157591829
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "model": "M0_physics",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 112,
+        "scored_rows": 738732,
+        "open_loop_rmse_mV": 14.522075337491973,
+        "open_loop_r2": 0.9658546574133269,
+        "synchronised_rmse_mV": 11.752863494667977,
+        "synchronised_r2": 0.9776353818480354,
+        "synchronised_bias_mV": 0.549109364410841
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "model": "M0_physics_OLS",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 112,
+        "scored_rows": 738732,
+        "open_loop_rmse_mV": 14.596701352344516,
+        "open_loop_r2": 0.9655028236776156,
+        "synchronised_rmse_mV": 11.610030089268246,
+        "synchronised_r2": 0.9781756763211512,
+        "synchronised_bias_mV": -1.462937535869991
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "model": "C0_S14_TWIN_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 112,
+        "scored_rows": 738732,
+        "open_loop_rmse_mV": 14.285359258755307,
+        "open_loop_r2": 0.9669587524207995,
+        "synchronised_rmse_mV": 11.777907896181327,
+        "synchronised_r2": 0.9775399659096344,
+        "synchronised_bias_mV": -2.5662804763857032
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "model": "VT_selected",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 112,
+        "scored_rows": 738732,
+        "open_loop_rmse_mV": 14.264492931742097,
+        "open_loop_r2": 0.9670552072501365,
+        "synchronised_rmse_mV": 10.317248892798878,
+        "synchronised_r2": 0.9827653718087582,
+        "synchronised_bias_mV": -2.050687574969224
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2020",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 112,
+        "scored_rows": 738732,
+        "open_loop_rmse_mV": 8.361695425363445,
+        "open_loop_r2": 0.9886795734251996,
+        "synchronised_rmse_mV": 10.017868116738335,
+        "synchronised_r2": 0.9837510716555842,
+        "synchronised_bias_mV": 3.0913417142938564
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "model": "M0_physics",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 27,
+        "scored_rows": 214654,
+        "open_loop_rmse_mV": 13.932137019461834,
+        "open_loop_r2": 0.9737153151313251,
+        "synchronised_rmse_mV": 14.030281322630772,
+        "synchronised_r2": 0.9733436882461778,
+        "synchronised_bias_mV": 7.106164071067145
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "model": "M0_physics_OLS",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 27,
+        "scored_rows": 214654,
+        "open_loop_rmse_mV": 14.486534311139227,
+        "open_loop_r2": 0.971581817476076,
+        "synchronised_rmse_mV": 14.612618959248673,
+        "synchronised_r2": 0.9710849851292687,
+        "synchronised_bias_mV": 7.493392593368828
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "model": "C0_S14_TWIN_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 27,
+        "scored_rows": 214654,
+        "open_loop_rmse_mV": 12.338343346663182,
+        "open_loop_r2": 0.9793851108683423,
+        "synchronised_rmse_mV": 9.00251158299699,
+        "synchronised_r2": 0.9890252489329272,
+        "synchronised_bias_mV": -3.7399453417262567
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "model": "VT_selected",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 27,
+        "scored_rows": 214654,
+        "open_loop_rmse_mV": 10.23335620794186,
+        "open_loop_r2": 0.9858191101505315,
+        "synchronised_rmse_mV": 8.613066331154371,
+        "synchronised_r2": 0.9899542380138692,
+        "synchronised_bias_mV": -4.935529927315328
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2021",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 27,
+        "scored_rows": 214654,
+        "open_loop_rmse_mV": 5.996846226805682,
+        "open_loop_r2": 0.9951301775678167,
+        "synchronised_rmse_mV": 6.729233580073043,
+        "synchronised_r2": 0.9938680513760071,
+        "synchronised_bias_mV": -1.6223429462523116
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "model": "M0_physics",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 28,
+        "scored_rows": 238982,
+        "open_loop_rmse_mV": 20.36364831856265,
+        "open_loop_r2": 0.961753619844787,
+        "synchronised_rmse_mV": 14.134251253282603,
+        "synchronised_r2": 0.9815742669237539,
+        "synchronised_bias_mV": -5.87121569184656
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "model": "M0_physics_OLS",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 28,
+        "scored_rows": 238982,
+        "open_loop_rmse_mV": 22.14947019268571,
+        "open_loop_r2": 0.9547513271085721,
+        "synchronised_rmse_mV": 13.779594879849498,
+        "synchronised_r2": 0.9824873422565832,
+        "synchronised_bias_mV": -4.198794018227005
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "model": "C0_S14_TWIN_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 28,
+        "scored_rows": 238982,
+        "open_loop_rmse_mV": 21.198380128852165,
+        "open_loop_r2": 0.9585538196497898,
+        "synchronised_rmse_mV": 19.79016392090181,
+        "synchronised_r2": 0.9638774879936045,
+        "synchronised_bias_mV": -11.851301701324669
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "model": "VT_selected",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 28,
+        "scored_rows": 238982,
+        "open_loop_rmse_mV": 20.36364831856265,
+        "open_loop_r2": 0.961753619844787,
+        "synchronised_rmse_mV": 14.134251253282603,
+        "synchronised_r2": 0.9815742669237539,
+        "synchronised_bias_mV": -5.87121569184656
+      },
+      {
+        "protocol": "P4_leave_year_out",
+        "fold": "test_2023",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 28,
+        "scored_rows": 238982,
+        "open_loop_rmse_mV": 18.16945429969311,
+        "open_loop_r2": 0.9695517084786334,
+        "synchronised_rmse_mV": 15.025344292790212,
+        "synchronised_r2": 0.9791777322969101,
+        "synchronised_bias_mV": 4.355117454560779
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "model": "M0_physics",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 34,
+        "scored_rows": 214304,
+        "open_loop_rmse_mV": 10.68551663899497,
+        "open_loop_r2": 0.9887167164523686,
+        "synchronised_rmse_mV": 9.3762076488894,
+        "synchronised_r2": 0.9913124186190749,
+        "synchronised_bias_mV": -0.6845949038970488
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "model": "M0_physics_OLS",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 34,
+        "scored_rows": 214304,
+        "open_loop_rmse_mV": 10.765923743749084,
+        "open_loop_r2": 0.9885462671078044,
+        "synchronised_rmse_mV": 9.861465680973618,
+        "synchronised_r2": 0.9903899114907616,
+        "synchronised_bias_mV": -0.7764902592930257
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "model": "C0_S14_TWIN_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 34,
+        "scored_rows": 214304,
+        "open_loop_rmse_mV": 8.822929969520047,
+        "open_loop_r2": 0.9923074537431156,
+        "synchronised_rmse_mV": 8.604887961130952,
+        "synchronised_r2": 0.9926829690461267,
+        "synchronised_bias_mV": -1.5014926079932063
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "model": "VT_selected",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 34,
+        "scored_rows": 214304,
+        "open_loop_rmse_mV": 5.888570531370048,
+        "open_loop_r2": 0.9965733936548817,
+        "synchronised_rmse_mV": 6.335126088430439,
+        "synchronised_r2": 0.9960339792834352,
+        "synchronised_bias_mV": -0.25095753664716663
+      },
+      {
+        "protocol": "A_v49_historical",
+        "fold": "v49",
+        "model": "D1_S5_INFORMATION_hybrid",
+        "status": "RUN",
+        "calib_s": 1800.0,
+        "sessions_synchronised": 34,
+        "scored_rows": 214304,
+        "open_loop_rmse_mV": 3.5256954963553566,
+        "open_loop_r2": 0.9987716162744319,
+        "synchronised_rmse_mV": 3.5255182028758068,
+        "synchronised_r2": 0.9987717398125816,
+        "synchronised_bias_mV": 0.1133315016573294
+      }
+    ],
+    "V_voltage_module": {
+      "status": "PASS",
+      "thresholds_unchanged_from_S14": {
+        "all_on_load_mV": 10.0,
+        "start_window_mV": 15.0
+      },
+      "primary": {
+        "candidate": "C1_TWIN_BOUNDARY",
+        "chosen_on": "P2 validation days (V4.9 date-voting RMSE)",
+        "validation_rmse_mV": {
+          "M0_physics": 15.066671851396565,
+          "C0_S14_TWIN_hybrid": 14.331927442019715,
+          "C1_TWIN_BOUNDARY_hybrid": 9.536257606585828,
+          "C2_TWIN_CAPACITY_hybrid": 15.689727057749
+        },
+        "diagnostic_not_eligible": {
+          "D1_S5_INFORMATION_hybrid": 5.548218891418615
+        }
+      },
+      "P2_all_on_load": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "all_on_load",
+        "model": "VT_selected",
+        "rows": 343388,
+        "sessions": 23,
+        "n": 343388,
+        "rmse": 9.920067258286585,
+        "mae": 6.61850006873626,
+        "r2": 0.9916305987322345,
+        "bias": -1.3326038328995589
+      },
+      "P2_start_window": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "start_window",
+        "model": "VT_selected",
+        "rows": 10669,
+        "sessions": 18,
+        "n": 10669,
+        "rmse": 8.818904500584269,
+        "mae": 6.3650684166264595,
+        "r2": 0.9963107084836778,
+        "bias": 1.3773659316981182
+      },
+      "P2_physics_only_all": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "all_on_load",
+        "model": "M0_physics",
+        "rows": 343388,
+        "sessions": 23,
+        "n": 343388,
+        "rmse": 14.05593057586427,
+        "mae": 10.428950364861143,
+        "r2": 0.9831970953103287,
+        "bias": -0.7123625185629682
+      },
+      "P2_C0_S14_refit_all": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "subset": "all_on_load",
+        "model": "C0_S14_TWIN_hybrid",
+        "rows": 343388,
+        "sessions": 23,
+        "n": 343388,
+        "rmse": 13.687803009909153,
+        "mae": 9.349332824886718,
+        "r2": 0.9840657124642318,
+        "bias": -1.2250652644739688
+      },
+      "P4_by_fold": [
+        {
+          "fold": "test_2018",
+          "subset": "all_on_load",
+          "rmse": 26.15327576512002,
+          "r2": 0.9478479181553853,
+          "bias": -15.486110349862852
+        },
+        {
+          "fold": "test_2018",
+          "subset": "start_window",
+          "rmse": 17.951997412745097,
+          "r2": 0.922207804611483,
+          "bias": -0.04931629914791671
+        },
+        {
+          "fold": "test_2018",
+          "subset": "steady",
+          "rmse": 26.500333604812194,
+          "r2": 0.9442908964630546,
+          "bias": -16.265967481156085
+        },
+        {
+          "fold": "test_2019",
+          "subset": "all_on_load",
+          "rmse": 34.85426887810608,
+          "r2": 0.8739655474956279,
+          "bias": 25.20366806195995
+        },
+        {
+          "fold": "test_2019",
+          "subset": "start_window",
+          "rmse": 22.185287198723827,
+          "r2": 0.9142738925923263,
+          "bias": 12.10835414474744
+        },
+        {
+          "fold": "test_2019",
+          "subset": "steady",
+          "rmse": 35.46411814488809,
+          "r2": 0.8700979377673137,
+          "bias": 25.980790547098664
+        },
+        {
+          "fold": "test_2020",
+          "subset": "all_on_load",
+          "rmse": 14.274522395615776,
+          "r2": 0.9682678029122669,
+          "bias": 7.977602040288396
+        },
+        {
+          "fold": "test_2020",
+          "subset": "start_window",
+          "rmse": 10.28870914167367,
+          "r2": 0.9813166281365082,
+          "bias": 3.4627122042604443
+        },
+        {
+          "fold": "test_2020",
+          "subset": "steady",
+          "rmse": 14.348728544697169,
+          "r2": 0.9679985742178208,
+          "bias": 8.07555184208634
+        },
+        {
+          "fold": "test_2021",
+          "subset": "all_on_load",
+          "rmse": 9.953368835965959,
+          "r2": 0.9862586330515974,
+          "bias": -6.841641449470692
+        },
+        {
+          "fold": "test_2021",
+          "subset": "start_window",
+          "rmse": 7.765285749901155,
+          "r2": 0.9885483258441532,
+          "bias": -5.3536883310322345
+        },
+        {
+          "fold": "test_2021",
+          "subset": "steady",
+          "rmse": 9.992454815881262,
+          "r2": 0.9861191881997892,
+          "bias": -6.871561868845623
+        },
+        {
+          "fold": "test_2023",
+          "subset": "all_on_load",
+          "rmse": 19.57762111093427,
+          "r2": 0.9626253809496543,
+          "bias": -8.004197679443724
+        },
+        {
+          "fold": "test_2023",
+          "subset": "start_window",
+          "rmse": 28.84599001669578,
+          "r2": 0.9602650202684516,
+          "bias": -14.485501857424419
+        },
+        {
+          "fold": "test_2023",
+          "subset": "steady",
+          "rmse": 19.076717546156733,
+          "r2": 0.9621729433852287,
+          "bias": -7.724586656100401
+        }
+      ],
+      "selected": "hybrid"
+    },
+    "E_energy": {
+      "status": "PASS",
+      "P2": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "model": "VT_selected",
+        "sessions": 23,
+        "pooled_bias": -0.0009716565555860646,
+        "median_session_bias": -0.0006064967092945794,
+        "median_abs_session_bias": 0.0023095377966513286,
+        "p90_abs_session_bias": 0.005549760579139873,
+        "max_abs_session_bias": 0.015204659307840651,
+        "pooled_abs_row_error": 0.004615049326466462
+      },
+      "absolute_errors_reported": "median/p90/max |session bias| and pooled |row error| (a small signed bias can hide cancelling errors)",
+      "P4": [
+        {
+          "protocol": "P4_leave_year_out",
+          "fold": "test_2018",
+          "model": "VT_selected",
+          "sessions": 36,
+          "pooled_bias": -0.011493258253394978,
+          "median_session_bias": -0.009648895390761192,
+          "median_abs_session_bias": 0.009648895390761192,
+          "p90_abs_session_bias": 0.022172400270387693,
+          "max_abs_session_bias": 0.024989019747894137,
+          "pooled_abs_row_error": 0.014185849555880245
+        },
+        {
+          "protocol": "P4_leave_year_out",
+          "fold": "test_2019",
+          "model": "VT_selected",
+          "sessions": 32,
+          "pooled_bias": 0.018070026909589032,
+          "median_session_bias": 0.0138907959233463,
+          "median_abs_session_bias": 0.0138907959233463,
+          "p90_abs_session_bias": 0.024634487600977042,
+          "max_abs_session_bias": 0.03469849224185961,
+          "pooled_abs_row_error": 0.018477485215695182
+        },
+        {
+          "protocol": "P4_leave_year_out",
+          "fold": "test_2020",
+          "model": "VT_selected",
+          "sessions": 57,
+          "pooled_bias": 0.006197522402544786,
+          "median_session_bias": 0.0032126359828883455,
+          "median_abs_session_bias": 0.003346877981130758,
+          "p90_abs_session_bias": 0.01434168653061758,
+          "max_abs_session_bias": 0.018644701666936214,
+          "pooled_abs_row_error": 0.006785175952881885
+        },
+        {
+          "protocol": "P4_leave_year_out",
+          "fold": "test_2021",
+          "model": "VT_selected",
+          "sessions": 14,
+          "pooled_bias": -0.004564748281544073,
+          "median_session_bias": -0.004160868988702271,
+          "median_abs_session_bias": 0.004160868988702271,
+          "p90_abs_session_bias": 0.006505140495345041,
+          "max_abs_session_bias": 0.00797260407605016,
+          "pooled_abs_row_error": 0.0049892561434304716
+        },
+        {
+          "protocol": "P4_leave_year_out",
+          "fold": "test_2023",
+          "model": "VT_selected",
+          "sessions": 14,
+          "pooled_bias": -0.005350331246426365,
+          "median_session_bias": -0.00291651542778526,
+          "median_abs_session_bias": 0.003380668326708247,
+          "p90_abs_session_bias": 0.01228806375876882,
+          "max_abs_session_bias": 0.013085607369513474,
+          "pooled_abs_row_error": 0.00821563580907749
+        }
+      ],
+      "lane_A": [
+        {
+          "protocol": "A_v49_historical",
+          "fold": "v49",
+          "model": "VT_selected",
+          "sessions": 18,
+          "pooled_bias": 0.0002658578833394376,
+          "median_session_bias": 0.0004492084451083178,
+          "median_abs_session_bias": 0.0014587899131732196,
+          "p90_abs_session_bias": 0.0032619295683829824,
+          "max_abs_session_bias": 0.008880577620148378,
+          "pooled_abs_row_error": 0.002898978998291181
+        }
+      ]
+    },
+    "U_unified_replay": {
+      "status": "PASS",
+      "unified_h2": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "target": "h2",
+        "subset": "starts_with_setpoint",
+        "variant": "UNIFIED",
+        "starts": 33,
+        "r2": 0.706261510544288,
+        "total_ratio": 1.0237335192187416,
+        "median_abs_rel_error": 0.19107795444305353,
+        "current_median_abs_rel_error": 0.002178368565968425,
+        "current_median_rel_bias": -0.0007531465459953424
+      },
+      "paired_setpoint_physics_measured_current_h2": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "target": "h2",
+        "subset": "starts_with_setpoint",
+        "variant": "SETPOINT_PHYSICS",
+        "starts": 33,
+        "r2": 0.7016586584233538,
+        "total_ratio": 1.0119239695393347,
+        "median_abs_rel_error": 0.19460735095106085,
+        "current_median_abs_rel_error": null,
+        "current_median_rel_bias": null
+      },
+      "paired_unified_map_h2": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "target": "h2",
+        "subset": "starts_with_setpoint",
+        "variant": "UNIFIED_MAP",
+        "starts": 33,
+        "r2": 0.7037786439573506,
+        "total_ratio": 1.0171997818698078,
+        "median_abs_rel_error": 0.1868671984231203,
+        "current_median_abs_rel_error": 0.018553555267691202,
+        "current_median_rel_bias": -0.010416022918952939
+      },
+      "unified_o2_reported": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "target": "o2",
+        "subset": "starts_with_setpoint",
+        "variant": "UNIFIED",
+        "starts": 33,
+        "r2": 0.8780002501308142,
+        "total_ratio": 0.9654555299328301,
+        "median_abs_rel_error": 0.13514597846842516,
+        "current_median_abs_rel_error": 0.002178368565968425,
+        "current_median_rel_bias": -0.0007531465459953424
+      },
+      "P4_unified_h2_by_fold": [
+        {
+          "fold": "test_2018",
+          "starts": 36,
+          "r2": 0.3619496854843931,
+          "total_ratio": 1.3959937137618872,
+          "current_median_abs_rel_error": 0.00545697344863455
+        },
+        {
+          "fold": "test_2019",
+          "starts": 54,
+          "r2": 0.8416411904062518,
+          "total_ratio": 1.0979074879947497,
+          "current_median_abs_rel_error": 0.00401262757041182
+        },
+        {
+          "fold": "test_2020",
+          "starts": 48,
+          "r2": 0.5594407392876649,
+          "total_ratio": 0.9146774373970187,
+          "current_median_abs_rel_error": 0.0028394564196789207
+        },
+        {
+          "fold": "test_2021",
+          "starts": 14,
+          "r2": 0.9381377588443228,
+          "total_ratio": 1.0108080889051867,
+          "current_median_abs_rel_error": 0.0024056136754814217
+        },
+        {
+          "fold": "test_2023",
+          "starts": 33,
+          "r2": -0.3898591316736164,
+          "total_ratio": 0.35683343762734354,
+          "current_median_abs_rel_error": 0.002372159982325872
+        }
+      ],
+      "solver_P2_h2": [
+        {
+          "protocol": "P2_session_holdout",
+          "fold": "all",
+          "target": "h2",
+          "variant": "UNIFIED",
+          "mode": "unified",
+          "rows": 4875,
+          "events": 33,
+          "iterations": 3,
+          "max_rel_change_per_iteration": [
+            0.26950284323968826,
+            0.003086234761965396,
+            0.00036838788399011876
+          ],
+          "converged": true,
+          "power_closure_median_abs_rel": 6.2189545797319174e-09,
+          "power_closure_p95_abs_rel": 1.0213895547899274e-05,
+          "stack1_clipped_high_fraction": 0.0,
+          "stack1_clipped_low_fraction": 0.0,
+          "stack2_clipped_high_fraction": 0.0,
+          "stack2_clipped_low_fraction": 0.0,
+          "current_error_minus_voltage_error_max_abs": 0.00011254156032891593,
+          "current_rel_error_median_abs": 0.0023290837706848033,
+          "voltage_rel_error_median_abs_at_solution": 0.0023285865788182925,
+          "voltage_abs_error_rmse_mV_at_solution": 12.551384666379779
+        },
+        {
+          "protocol": "P2_session_holdout",
+          "fold": "all",
+          "target": "h2",
+          "variant": "UNIFIED_MAP",
+          "mode": "map",
+          "rows": 4875,
+          "events": 33,
+          "iterations": 0,
+          "max_rel_change_per_iteration": [],
+          "converged": true,
+          "power_closure_median_abs_rel": 0.022216250340791117,
+          "power_closure_p95_abs_rel": 0.06071121068070649
+        },
+        {
+          "protocol": "P2_session_holdout",
+          "fold": "all",
+          "target": "h2",
+          "variant": "UNIFIED_STACKV",
+          "mode": "unified_stackV",
+          "rows": 4875,
+          "events": 33,
+          "iterations": 3,
+          "max_rel_change_per_iteration": [
+            0.2695072662395462,
+            0.0030867379003464137,
+            0.00036847631844591635
+          ],
+          "converged": true,
+          "power_closure_median_abs_rel": 6.147413644156522e-09,
+          "power_closure_p95_abs_rel": 1.0223207566392427e-05,
+          "stack1_clipped_high_fraction": 0.0,
+          "stack1_clipped_low_fraction": 0.0,
+          "stack2_clipped_high_fraction": 0.0,
+          "stack2_clipped_low_fraction": 0.0,
+          "current_error_minus_voltage_error_max_abs": 0.00011256093614220308,
+          "current_rel_error_median_abs": 0.002328986328566096,
+          "voltage_rel_error_median_abs_at_solution": 0.002328014094903408,
+          "voltage_abs_error_rmse_mV_at_solution": 12.551414193280678
+        }
+      ],
+      "inputs": "measured stack power, pressure set point, state at the start (p0, T0, history)",
+      "not_inputs": "measured current, temperature, pressures",
+      "kind": "CONDITIONAL_HISTORICAL_REPLAY",
+      "paired_unified_stack_voltage_channel_h2": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "target": "h2",
+        "subset": "starts_with_setpoint",
+        "variant": "UNIFIED_STACKV",
+        "starts": 33,
+        "r2": 0.7062615399550243,
+        "total_ratio": 1.0237334950083905,
+        "median_abs_rel_error": 0.19107791833810375,
+        "current_median_abs_rel_error": 0.0021786131174250656,
+        "current_median_rel_bias": -0.0007530896867362635
+      },
+      "power_boundary": {
+        "replay_power": "P_k = N_cells * U_k,meas * I_k,meas (measured mean cell voltage x measured current)",
+        "identity": "the twin solves N U_twin(I) I = P_k exactly, so I_twin/I_meas - 1 = U_meas/U_twin - 1: the current error IS the voltage error at the solved point",
+        "identity_check_max_abs_difference": 0.00011254156032891593,
+        "current_rel_error_median_abs": 0.0023290837706848033,
+        "voltage_rel_error_median_abs_at_solution": 0.0023285865788182925,
+        "classification": {
+          "1_conditional_historical_replay": "THIS gate U (defensible as conditional replay)",
+          "2_independent_measured_power": "NOT AVAILABLE (no separate power meter; see stack-voltage channel check)",
+          "3_autonomous_power_commanded_simulation": "wind scenarios only; no historical ground truth (plant was current-controlled)",
+          "4_power_to_current_inverse": "current criterion = electrical consistency, NOT independent evidence"
+        },
+        "defensible_claims": [
+          "gas start deficit reproduced when the twin chooses its own current, temperature and pressure from the recorded electrical power (conditional on that power)",
+          "power balance closes numerically; solver converges"
+        ],
+        "not_defensible": [
+          "the current accuracy as independent validation of the voltage module",
+          "validation of an autonomous power-commanded operation"
+        ],
+        "stack_voltage_channel": {
+          "status": "IDENTICAL_WITHIN_10mV - most likely derived from the same cell voltages (not an independent power signal)",
+          "stack1": {
+            "rows": 1006267,
+            "median_diff_V": 0.0,
+            "p95_abs_diff_V": 0.0001299999999986312,
+            "fraction_abs_diff_le_10mV_stack": 0.9952974707508047,
+            "correlation": 0.6471666406150866
+          },
+          "stack2": {
+            "rows": 1006267,
+            "median_diff_V": 0.0,
+            "p95_abs_diff_V": 0.0001299999999986312,
+            "fraction_abs_diff_le_10mV_stack": 0.9952974707508047,
+            "correlation": -0.6924395847191978
+          }
+        }
+      }
+    },
+    "T_twin_reproduction": {
+      "coupled_replay_h2": {
+        "protocol": "P2_session_holdout",
+        "fold": "all",
+        "target": "h2",
+        "subset": "starts_with_setpoint",
+        "variant": "SETPOINT_PHYSICS",
+        "starts": 33,
+        "r2": 0.7016586584233538,
+        "total_ratio": 1.0119239695393347,
+        "median_abs_rel_error": 0.19460735095106085,
+        "median_measured_Nm3": 0.04181631139541847
+      },
+      "pressure": "PASS",
+      "temperature": "PASS",
+      "status": "PASS",
+      "selected_k": {
+        "cat": 0.65,
+        "an": 0.6000000000000001
+      },
+      "temperature_model": "T2"
+    },
+    "W1_data": {
+      "nasa_hourly_coverage_2024_2025": 1.0,
+      "nasa_years_loaded": [
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "dwd_station": {
+        "station_id": 3321,
+        "name": "M\u00f6nchengladbach-Hilderath",
+        "dist_km": 25.416999525666476,
+        "zip_files": [
+          "10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+          "10minutenwerte_wind_03321_20200101_20251231_hist.zip"
+        ],
+        "coverage_2018_2023": 0.9837910137430904,
+        "lat": 51.1313,
+        "lon": 6.3608,
+        "height_m": 76.0
+      },
+      "manifest_sha256": "1d46d0d756b3e6e1a608bcefaf56f72d540d313ca1bc4b40226d896ac010f061",
+      "files": 12,
+      "dwd_10min_coverage_2018_2023": 0.9835665576596446,
+      "dwd_10min_coverage_2024_2025": 0.9934735522115823,
+      "status": "PASS"
+    },
+    "W2_downscaling": {
+      "check_years": [
+        2021,
+        2022,
+        2023
+      ],
+      "threshold_ms": 3.0,
+      "measured": {
+        "residual_std": 0.1259134276551549,
+        "upcrossings_per_day": 5.568071842160338,
+        "median_spell_10min_steps": 2.0,
+        "spells": 6096,
+        "valid_days": 1094.9930555555557
+      },
+      "method": {
+        "residual_std": 0.12487298663396335,
+        "upcrossings_per_day": 5.7571141369491174,
+        "median_spell_10min_steps": 2.0,
+        "spells": 6303.0,
+        "valid_days": 1094.9930555555557
+      },
+      "linear_only": {
+        "residual_std": 0.0,
+        "upcrossings_per_day": 1.3022913641004825,
+        "median_spell_10min_steps": 29.0,
+        "spells": 1425,
+        "valid_days": 1094.9930555555557
+      },
+      "ratio_method_over_measured": {
+        "residual_std": 0.9917368541182037,
+        "upcrossings_per_day": 1.0339511235033623,
+        "median_spell_10min_steps": 1.0
+      },
+      "ratio_linear_only_over_measured": {
+        "upcrossings_per_day": 0.23388551746760702,
+        "median_spell_10min_steps": 14.5
+      },
+      "status": "DOWNSCALING_VALIDATED_10MIN",
+      "note": "sub-10-min turbulence (IEC 61400-1 NTM) cannot be checked with 10-min data: sensitivity only",
+      "calibration": {
+        "sigma": 0.1250060646608294,
+        "phi": 0.2913181389593407,
+        "n": 108948,
+        "pairs": 107600,
+        "years": [
+          2018,
+          2019,
+          2020
+        ]
+      }
+    },
+    "not_established": {
+      "HEALTH_INDEX": "NOT_ESTABLISHED",
+      "SOH": "NOT_ESTABLISHED",
+      "RUL_STATUS": "NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA"
+    },
+    "D_retention": {
+      "status": "IDENTIFIED",
+      "gas_T_mode": {
+        "cat": "stack_outlet",
+        "an": "stack_outlet"
+      },
+      "fit_cat_h2_side": {
+        "status": "IDENTIFIED",
+        "events": 42,
+        "a": 0.0343844899766574,
+        "tau_s": 291746.43421140435,
+        "tau_at_upper_bound": false,
+        "a_at_bound": false,
+        "weighted_rmse": 0.06234163664691703,
+        "max_observed_hold_s": 8183.981,
+        "fraction_f_above_1": 0.09523809523809523
+      },
+      "fit_an_o2_side": {
+        "status": "IDENTIFIED",
+        "events": 42,
+        "a": 0.01662440475228448,
+        "tau_s": 2424854.999648794,
+        "tau_at_upper_bound": false,
+        "a_at_bound": false,
+        "weighted_rmse": 0.056099103577982014,
+        "max_observed_hold_s": 8183.981,
+        "fraction_f_above_1": 0.30952380952380953
+      },
+      "f_300s": 0.9646230873914007,
+      "f_900s": 0.9626413010011216,
+      "f_3600s": 0.9537735266303233,
+      "f_14400s": 0.919111830852707,
+      "f_900s_ci95": [
+        0.9526221571911813,
+        0.9731722364999249
+      ],
+      "f_3600s_ci95": [
+        0.938828766726607,
+        0.970665895111754
+      ],
+      "held_out_validation": {
+        "held_out_held_stops": 12,
+        "cat": {
+          "n": 12,
+          "rmse": 0.09209493056850125,
+          "bias_pred_minus_meas": -0.0020872435061083847,
+          "max_t_s": 902.0349999999999
+        },
+        "an": {
+          "n": 12,
+          "rmse": 0.10398568132004189,
+          "bias_pred_minus_meas": 0.022501991153804652,
+          "max_t_s": 902.0349999999999
+        }
+      },
+      "LONG_HOLD_LOSSY": false,
+      "LONG_HOLD_LOSSY_at_ci_lower_bound": false,
+      "criterion": "strict",
+      "criterion_definition": {
+        "strict": {
+          "kind": "gauge",
+          "min_ratio": 0.7,
+          "min_stop_pressure_bar": 2.0
+        },
+        "loose": {
+          "kind": "absolute",
+          "min_ratio": 0.5,
+          "min_stop_pressure_bar": 0.5
+        }
+      },
+      "loose_criterion_sensitivity": {
+        "stops": 58,
+        "fit_cat": {
+          "status": "IDENTIFIED",
+          "events": 58,
+          "a": 0.057536880287648584,
+          "tau_s": 80400.51026343691,
+          "tau_at_upper_bound": false,
+          "a_at_bound": false,
+          "weighted_rmse": 0.19854078122872043,
+          "max_observed_hold_s": 21604.028,
+          "fraction_f_above_1": 0.06896551724137931
+        },
+        "f_900s": 0.9319720541983041,
+        "f_3600s": 0.9011943625514275
+      },
+      "high_pressure_holds_longer_than_1h": [
+        {
+          "session": "2019-07-25",
+          "off_duration_s": 6647.905000000001,
+          "p_cat_stop_bar": 4.08203,
+          "f_cat": 0.9754318784841333
+        },
+        {
+          "session": "2018-06-14",
+          "off_duration_s": 8183.981,
+          "p_cat_stop_bar": 5.04557,
+          "f_cat": 0.9306671189103138
+        }
+      ],
+      "extrapolated_beyond_longest_observed_hold_s": 8183.981,
+      "metered_share_of_stored_drop_during_holds": 1.135327171849135,
+      "metered_share_used_in_sensitivity_column": 1.0
+    },
+    "PD_parameter_draws": {
+      "draws": 200,
+      "train_sessions": 107,
+      "retention_criterion": "strict",
+      "retention_table_rows": 42,
+      "storage_h2": {
+        "point_alpha": 0.9928474431322262,
+        "point_beta": 0.013626562121297892,
+        "draw0_refit_beta": 0.013626562121297809,
+        "draw0_matches_point_fit": true
+      },
+      "k_cat": {
+        "point_k": 0.65,
+        "draw0_refit_k": 0.65,
+        "selected": "P5"
+      },
+      "retention_cat": {
+        "status": "IDENTIFIED",
+        "events": 42,
+        "a": 0.0343844899766574,
+        "tau_s": 291746.43421140435,
+        "tau_at_upper_bound": false,
+        "a_at_bound": false,
+        "weighted_rmse": 0.06234163664691703,
+        "max_observed_hold_s": 8183.981,
+        "fraction_f_above_1": 0.09523809523809523
+      },
+      "storage_o2": {
+        "point_alpha": 0.9666473767704334,
+        "point_beta": 0.012095466351774848,
+        "draw0_refit_beta": 0.012095466351774919,
+        "draw0_matches_point_fit": true
+      },
+      "k_an": {
+        "point_k": 0.6000000000000001,
+        "draw0_refit_k": 0.6000000000000001,
+        "selected": "P5"
+      },
+      "retention_an": {
+        "status": "IDENTIFIED",
+        "events": 42,
+        "a": 0.01662440475228448,
+        "tau_s": 2424854.999648794,
+        "tau_at_upper_bound": false,
+        "a_at_bound": false,
+        "weighted_rmse": 0.056099103577982014,
+        "max_observed_hold_s": 8183.981,
+        "fraction_f_above_1": 0.30952380952380953
+      }
+    },
+    "WQ_quantile_map": {
+      "check_years": [
+        2024,
+        2025
+      ],
+      "hours": 17425,
+      "nasa_raw": {
+        "mean_bias_ms": 1.8389635556804766,
+        "mae_ms": 2.0762397593752775,
+        "pearson_r": 0.7715307223356024,
+        "quantile_rmse_ms": 1.8910066815942992,
+        "turbine_energy_ratio_vs_dwd": 2.6167575260659546
+      },
+      "nasa_qm": {
+        "mean_bias_ms": 0.057689783764330524,
+        "mae_ms": 1.2017597140522611,
+        "pearson_r": 0.77369240814431,
+        "quantile_rmse_ms": 0.08067915245850978,
+        "turbine_energy_ratio_vs_dwd": 1.0414067572483234
+      },
+      "mean_dwd_hub_ms": 3.957107281550162,
+      "status": "QM_VALIDATED",
+      "note": "DWD station is 25 km from the site: the map moves the reanalysis level to a MEASURED level, it does not prove which level is right at Juelich",
+      "map": {
+        "fit_hours": 51729,
+        "fit_years": [
+          2018,
+          2023
+        ],
+        "mean_nasa_fit_ms": 5.930893994106283,
+        "mean_dwd_fit_ms": 4.125965296931396
+      }
+    },
+    "sources": {
+      "median_shear_exponent_2024_2025": 0.2301087689303799,
+      "median_shear_exponent_all_years": 0.22516796148075632,
+      "hub_scale_from_10m": 1.2876261396200739,
+      "mean_U_hub_ms_2024_2025": {
+        "NASA": 5.7888940436606475,
+        "DWD": 3.957107281550162,
+        "NASA_QM": 4.008539799416094
+      },
+      "dwd_gaps_longer_than_1h_filled_from": "NASA_QM",
+      "plant_P_min_kW": 5.7384007706574005,
+      "plant_P_max_kW": 61.84276408,
+      "turbine_rated_kW": 64.48233436401884,
+      "pressure_setpoint_bar": [
+        5.0,
+        3.99957
+      ]
+    },
+    "H_L_gates": {
+      "H_curve_flattens_after_900s": {
+        "NASA": {
+          "saved_900s_g": 3.80722607801225,
+          "saved_infinite_hold_g": 4.338977334309184,
+          "extra_fraction": 0.13966894673472102,
+          "status": "PASS"
+        },
+        "DWD": {
+          "saved_900s_g": 3.5055810422649865,
+          "saved_infinite_hold_g": 4.342388236761577,
+          "extra_fraction": 0.23870713140208058,
+          "status": "PASS"
+        },
+        "NASA_QM": {
+          "saved_900s_g": 3.5701861931034804,
+          "saved_infinite_hold_g": 4.344189086927936,
+          "extra_fraction": 0.21679622629194945,
+          "status": "PASS"
+        },
+        "overall": "PASS"
+      },
+      "L_per_start_law": {
+        "NASA": {
+          "saved_900s_g_per_start": 3.80722607801225,
+          "combined_ci95": [
+            3.5588261660139073,
+            4.11689074726281
+          ],
+          "status": "PASS"
+        },
+        "DWD": {
+          "saved_900s_g_per_start": 3.5055810422649865,
+          "combined_ci95": [
+            3.2595585634447817,
+            3.7965323402871487
+          ],
+          "status": "PASS"
+        },
+        "NASA_QM": {
+          "saved_900s_g_per_start": 3.5701861931034804,
+          "combined_ci95": [
+            3.319875580668814,
+            3.8560955313401486
+          ],
+          "status": "PASS"
+        },
+        "overall": "PASS"
+      },
+      "forecast_ceiling_pct_of_production": {
+        "NASA": {
+          "timer_900_vented_pct": 0.45848509670306065,
+          "combined_ci95_pct": [
+            0.4067574759410546,
+            0.510251796608214
+          ],
+          "meaning": "upper bound of what ANY forecast-informed stop policy could still recover (Step 11: oracle = timer)"
+        },
+        "DWD": {
+          "timer_900_vented_pct": 1.2357165082362964,
+          "combined_ci95_pct": [
+            1.0798794262086269,
+            1.3604534885160982
+          ],
+          "meaning": "upper bound of what ANY forecast-informed stop policy could still recover (Step 11: oracle = timer)"
+        },
+        "NASA_QM": {
+          "timer_900_vented_pct": 1.1578071148806495,
+          "combined_ci95_pct": [
+            1.0252416941912472,
+            1.2859869875535033
+          ],
+          "meaning": "upper bound of what ANY forecast-informed stop policy could still recover (Step 11: oracle = timer)"
+        }
+      }
+    },
+    "C_consistency_with_S12": {
+      "by_source": {
+        "NASA": {
+          "S15_g_per_start": 3.80722607801225,
+          "S12_reference_g_per_start": 3.81,
+          "relative_change": -0.0007280635138451341,
+          "S14_reference_g_per_start": 3.807304,
+          "relative_change_vs_S14": -2.046644758335603e-05,
+          "status": "CONSISTENT_WITH_S12"
+        },
+        "DWD": {
+          "S15_g_per_start": 3.5055810422649865,
+          "S12_reference_g_per_start": 3.51,
+          "relative_change": -0.0012589623176676445,
+          "S14_reference_g_per_start": 3.50563,
+          "relative_change_vs_S14": -1.3965459849885065e-05,
+          "status": "CONSISTENT_WITH_S12"
+        },
+        "NASA_QM": {
+          "S15_g_per_start": 3.5701861931034804,
+          "S12_reference_g_per_start": 3.57,
+          "relative_change": 5.21549309469016e-05,
+          "S14_reference_g_per_start": 3.570237,
+          "relative_change_vs_S14": -1.4230678949234132e-05,
+          "status": "CONSISTENT_WITH_S12"
+        }
+      },
+      "tolerance": 0.1,
+      "status": "CONSISTENT_WITH_S12",
+      "meaning": "information only; if CHANGED, the Step-15 values supersede Step 12/14 in the paper",
+      "paired_current_model": {
+        "run": "DWD_CURRENT_FROM_MAP",
+        "source": "DWD",
+        "seed": 1,
+        "starts_unified": 20585.0,
+        "starts_map": 20585.0,
+        "starts_identical": true,
+        "production_Nm3_unified": 20065.877155410133,
+        "production_Nm3_map": 19984.58547651099,
+        "production_ratio_unified_over_map": 1.0040677190424936,
+        "TIMER_900_saved_g_per_start_unified": 3.5039256770015914,
+        "TIMER_900_saved_g_per_start_map": 3.503940045337998,
+        "stack_energy_MWh_unified": 84.27141532520857,
+        "stack_energy_MWh_map_current": 83.88891699941715,
+        "median_block_current_unified_over_map": 1.0053189277333479
+      }
+    },
+    "scenario_comparison": [
+      {
+        "source": "NASA",
+        "strategy": "ALWAYS_VENT",
+        "S15_production_Nm3_per_year": 24503.69171520314,
+        "S15_delivered_Nm3_per_year": 23827.587356450353,
+        "S15_saved_g_per_start": 0.0,
+        "S14_saved_g_per_start": 0.0,
+        "S12_saved_g_per_start": 0.0,
+        "S15_stack_energy_MWh_per_year": 105.60197446488147,
+        "S14_stack_energy_MWh_per_year": 105.595565,
+        "S15_specific_energy_kWh_per_kg_produced": 47.91761677836771,
+        "S15_specific_energy_kWh_per_kg_delivered": 49.27727225167478,
+        "S14_specific_energy_kWh_per_kg_delivered": 49.480156,
+        "S14_production_Nm3_per_year": 24404.563501
+      },
+      {
+        "source": "NASA",
+        "strategy": "TIMER_900",
+        "S15_production_Nm3_per_year": 24503.69171520314,
+        "S15_delivered_Nm3_per_year": 24391.345940546867,
+        "S15_saved_g_per_start": 3.80722607801225,
+        "S14_saved_g_per_start": 3.807304,
+        "S12_saved_g_per_start": 3.81,
+        "S15_stack_energy_MWh_per_year": 105.60197446488147,
+        "S14_stack_energy_MWh_per_year": 105.595565,
+        "S15_specific_energy_kWh_per_kg_produced": 47.91761677836771,
+        "S15_specific_energy_kWh_per_kg_delivered": 48.13832381887993,
+        "S14_specific_energy_kWh_per_kg_delivered": 48.331828,
+        "S14_production_Nm3_per_year": 24404.563501
+      },
+      {
+        "source": "NASA",
+        "strategy": "ALWAYS_HOLD",
+        "S15_production_Nm3_per_year": 24503.69171520314,
+        "S15_delivered_Nm3_per_year": 24470.085508200285,
+        "S15_saved_g_per_start": 4.338977334309184,
+        "S14_saved_g_per_start": 4.339056,
+        "S12_saved_g_per_start": null,
+        "S15_stack_energy_MWh_per_year": 105.60197446488147,
+        "S14_stack_energy_MWh_per_year": 105.595565,
+        "S15_specific_energy_kWh_per_kg_produced": 47.91761677836771,
+        "S15_specific_energy_kWh_per_kg_delivered": 47.98342485852328,
+        "S14_specific_energy_kWh_per_kg_delivered": 48.175673,
+        "S14_production_Nm3_per_year": 24404.563501
+      },
+      {
+        "source": "DWD",
+        "strategy": "ALWAYS_VENT",
+        "S15_production_Nm3_per_year": 10017.515979345906,
+        "S15_delivered_Nm3_per_year": 9493.630682140547,
+        "S15_saved_g_per_start": 0.0,
+        "S14_saved_g_per_start": 0.0,
+        "S12_saved_g_per_start": 0.0,
+        "S15_stack_energy_MWh_per_year": 42.06188797334913,
+        "S14_stack_energy_MWh_per_year": 42.063259,
+        "S15_specific_energy_kWh_per_kg_produced": 46.68565001305502,
+        "S15_specific_energy_kWh_per_kg_delivered": 49.26189575624841,
+        "S14_specific_energy_kWh_per_kg_delivered": 49.374594,
+        "S14_production_Nm3_per_year": 9996.161639
+      },
+      {
+        "source": "DWD",
+        "strategy": "TIMER_900",
+        "S15_production_Nm3_per_year": 10017.515979345906,
+        "S15_delivered_Nm3_per_year": 9893.72788067392,
+        "S15_saved_g_per_start": 3.5055810422649865,
+        "S14_saved_g_per_start": 3.50563,
+        "S12_saved_g_per_start": 3.51,
+        "S15_stack_energy_MWh_per_year": 42.06188797334913,
+        "S14_stack_energy_MWh_per_year": 42.063259,
+        "S15_specific_energy_kWh_per_kg_produced": 46.68565001305502,
+        "S15_specific_energy_kWh_per_kg_delivered": 47.269770368909015,
+        "S14_specific_energy_kWh_per_kg_delivered": 47.373564,
+        "S14_production_Nm3_per_year": 9996.161639
+      },
+      {
+        "source": "DWD",
+        "strategy": "ALWAYS_HOLD",
+        "S15_production_Nm3_per_year": 10017.515979345906,
+        "S15_delivered_Nm3_per_year": 9989.23393521783,
+        "S15_saved_g_per_start": 4.342388236761577,
+        "S14_saved_g_per_start": 4.342439,
+        "S12_saved_g_per_start": null,
+        "S15_stack_energy_MWh_per_year": 42.06188797334913,
+        "S14_stack_energy_MWh_per_year": 42.063259,
+        "S15_specific_energy_kWh_per_kg_produced": 46.68565001305502,
+        "S15_specific_energy_kWh_per_kg_delivered": 46.81782887906016,
+        "S14_specific_energy_kWh_per_kg_delivered": 46.919658,
+        "S14_production_Nm3_per_year": 9996.161639
+      },
+      {
+        "source": "NASA_QM",
+        "strategy": "ALWAYS_VENT",
+        "S15_production_Nm3_per_year": 10304.248999835216,
+        "S15_delivered_Nm3_per_year": 9766.579310465688,
+        "S15_saved_g_per_start": 0.0,
+        "S14_saved_g_per_start": 0.0,
+        "S12_saved_g_per_start": 0.0,
+        "S15_stack_energy_MWh_per_year": 43.3583851620475,
+        "S14_stack_energy_MWh_per_year": 43.359474,
+        "S15_specific_energy_kWh_per_kg_produced": 46.785518367218124,
+        "S15_specific_energy_kWh_per_kg_delivered": 49.36115455752058,
+        "S14_specific_energy_kWh_per_kg_delivered": 49.48818,
+        "S14_production_Nm3_per_year": 10279.431446
+      },
+      {
+        "source": "NASA_QM",
+        "strategy": "TIMER_900",
+        "S15_production_Nm3_per_year": 10304.248999835216,
+        "S15_delivered_Nm3_per_year": 10184.945671780106,
+        "S15_saved_g_per_start": 3.5701861931034804,
+        "S14_saved_g_per_start": 3.570237,
+        "S12_saved_g_per_start": 3.57,
+        "S15_stack_energy_MWh_per_year": 43.3583851620475,
+        "S14_stack_energy_MWh_per_year": 43.359474,
+        "S15_specific_energy_kWh_per_kg_produced": 46.785518367218124,
+        "S15_specific_energy_kWh_per_kg_delivered": 47.333549571887,
+        "S14_specific_energy_kWh_per_kg_delivered": 47.450362,
+        "S14_production_Nm3_per_year": 10279.431446
+      },
+      {
+        "source": "NASA_QM",
+        "strategy": "ALWAYS_HOLD",
+        "S15_production_Nm3_per_year": 10304.248999835216,
+        "S15_delivered_Nm3_per_year": 10275.645920120565,
+        "S15_saved_g_per_start": 4.344189086927936,
+        "S14_saved_g_per_start": 4.344241,
+        "S12_saved_g_per_start": null,
+        "S15_stack_energy_MWh_per_year": 43.3583851620475,
+        "S14_stack_energy_MWh_per_year": 43.359474,
+        "S15_specific_energy_kWh_per_kg_produced": 46.785518367218124,
+        "S15_specific_energy_kWh_per_kg_delivered": 46.91574958788801,
+        "S14_specific_energy_kWh_per_kg_delivered": 47.030517,
+        "S14_production_Nm3_per_year": 10279.431446
+      }
+    ],
+    "energy_tables": {
+      "NASA": [
+        {
+          "strategy": "ALWAYS_VENT",
+          "stack_energy_MWh_per_year": 105.60197446488147,
+          "specific_energy_kWh_per_kg_produced": 47.91761677836771,
+          "specific_energy_kWh_per_kg_delivered": 49.27727225167478,
+          "energy_in_vented_h2_MWh_per_year": 2.9137632018243353
+        },
+        {
+          "strategy": "TIMER_120",
+          "stack_energy_MWh_per_year": 105.60197446488147,
+          "specific_energy_kWh_per_kg_produced": 47.91761677836771,
+          "specific_energy_kWh_per_kg_delivered": 49.27727225167478,
+          "energy_in_vented_h2_MWh_per_year": 2.9137632018243353
+        },
+        {
+          "strategy": "TIMER_300",
+          "stack_energy_MWh_per_year": 105.60197446488147,
+          "specific_energy_kWh_per_kg_produced": 47.91761677836771,
+          "specific_energy_kWh_per_kg_delivered": 48.61296221895348,
+          "energy_in_vented_h2_MWh_per_year": 1.5104994246242618
+        },
+        {
+          "strategy": "TIMER_600",
+          "stack_energy_MWh_per_year": 105.60197446488147,
+          "specific_energy_kWh_per_kg_produced": 47.91761677836771,
+          "specific_energy_kWh_per_kg_delivered": 48.2277272127672,
+          "energy_in_vented_h2_MWh_per_year": 0.6790341587168855
+        },
+        {
+          "strategy": "TIMER_900",
+          "stack_energy_MWh_per_year": 105.60197446488147,
+          "specific_energy_kWh_per_kg_produced": 47.91761677836771,
+          "specific_energy_kWh_per_kg_delivered": 48.13832381887993,
+          "energy_in_vented_h2_MWh_per_year": 0.4841693147456532
+        },
+        {
+          "strategy": "TIMER_1200",
+          "stack_energy_MWh_per_year": 105.60197446488147,
+          "specific_energy_kWh_per_kg_produced": 47.91761677836771,
+          "specific_energy_kWh_per_kg_delivered": 48.09702608860394,
+          "energy_in_vented_h2_MWh_per_year": 0.3939116186399213
+        },
+        {
+          "strategy": "TIMER_1800",
+          "stack_energy_MWh_per_year": 105.60197446488147,
+          "specific_energy_kWh_per_kg_produced": 47.91761677836771,
+          "specific_energy_kWh_per_kg_delivered": 48.0547328983881,
+          "energy_in_vented_h2_MWh_per_year": 0.3013175213300036
+        },
+        {
+          "strategy": "TIMER_3600",
+          "stack_energy_MWh_per_year": 105.60197446488147,
+          "specific_energy_kWh_per_kg_produced": 47.91761677836771,
+          "specific_energy_kWh_per_kg_delivered": 48.0163053104286,
+          "energy_in_vented_h2_MWh_per_year": 0.21704510114418182
+        },
+        {
+          "strategy": "ALWAYS_HOLD",
+          "stack_energy_MWh_per_year": 105.60197446488147,
+          "specific_energy_kWh_per_kg_produced": 47.91761677836771,
+          "specific_energy_kWh_per_kg_delivered": 47.98342485852328,
+          "energy_in_vented_h2_MWh_per_year": 0.14483049554425706
+        }
+      ],
+      "DWD": [
+        {
+          "strategy": "ALWAYS_VENT",
+          "stack_energy_MWh_per_year": 42.06188797334913,
+          "specific_energy_kWh_per_kg_produced": 46.68565001305502,
+          "specific_energy_kWh_per_kg_delivered": 49.26189575624841,
+          "energy_in_vented_h2_MWh_per_year": 2.1997074651410062
+        },
+        {
+          "strategy": "TIMER_120",
+          "stack_energy_MWh_per_year": 42.06188797334913,
+          "specific_energy_kWh_per_kg_produced": 46.68565001305502,
+          "specific_energy_kWh_per_kg_delivered": 49.26189575624841,
+          "energy_in_vented_h2_MWh_per_year": 2.1997074651410062
+        },
+        {
+          "strategy": "TIMER_300",
+          "stack_energy_MWh_per_year": 42.06188797334913,
+          "specific_energy_kWh_per_kg_produced": 46.68565001305502,
+          "specific_energy_kWh_per_kg_delivered": 48.211739484228836,
+          "energy_in_vented_h2_MWh_per_year": 1.3314227003740193
+        },
+        {
+          "strategy": "TIMER_600",
+          "stack_energy_MWh_per_year": 42.06188797334913,
+          "specific_energy_kWh_per_kg_produced": 46.68565001305502,
+          "specific_energy_kWh_per_kg_delivered": 47.4561921273841,
+          "energy_in_vented_h2_MWh_per_year": 0.6829552612367188
+        },
+        {
+          "strategy": "TIMER_900",
+          "stack_energy_MWh_per_year": 42.06188797334913,
+          "specific_energy_kWh_per_kg_produced": 46.68565001305502,
+          "specific_energy_kWh_per_kg_delivered": 47.269770368909015,
+          "energy_in_vented_h2_MWh_per_year": 0.5197656933625325
+        },
+        {
+          "strategy": "TIMER_1200",
+          "stack_energy_MWh_per_year": 42.06188797334913,
+          "specific_energy_kWh_per_kg_produced": 46.68565001305502,
+          "specific_energy_kWh_per_kg_delivered": 47.17704702520319,
+          "energy_in_vented_h2_MWh_per_year": 0.43811741892986145
+        },
+        {
+          "strategy": "TIMER_1800",
+          "stack_energy_MWh_per_year": 42.06188797334913,
+          "specific_energy_kWh_per_kg_produced": 46.68565001305502,
+          "specific_energy_kWh_per_kg_delivered": 47.08017356022929,
+          "energy_in_vented_h2_MWh_per_year": 0.3524711994288472
+        },
+        {
+          "strategy": "TIMER_3600",
+          "stack_energy_MWh_per_year": 42.06188797334913,
+          "specific_energy_kWh_per_kg_produced": 46.68565001305502,
+          "specific_energy_kWh_per_kg_delivered": 46.974147746216154,
+          "energy_in_vented_h2_MWh_per_year": 0.25832846182432706
+        },
+        {
+          "strategy": "ALWAYS_HOLD",
+          "stack_energy_MWh_per_year": 42.06188797334913,
+          "specific_energy_kWh_per_kg_produced": 46.68565001305502,
+          "specific_energy_kWh_per_kg_delivered": 46.81782887906016,
+          "energy_in_vented_h2_MWh_per_year": 0.11875161209876471
+        }
+      ],
+      "NASA_QM": [
+        {
+          "strategy": "ALWAYS_VENT",
+          "stack_energy_MWh_per_year": 43.3583851620475,
+          "specific_energy_kWh_per_kg_produced": 46.785518367218124,
+          "specific_energy_kWh_per_kg_delivered": 49.36115455752058,
+          "energy_in_vented_h2_MWh_per_year": 2.26241519221976
+        },
+        {
+          "strategy": "TIMER_120",
+          "stack_energy_MWh_per_year": 43.3583851620475,
+          "specific_energy_kWh_per_kg_produced": 46.785518367218124,
+          "specific_energy_kWh_per_kg_delivered": 49.36115455752058,
+          "energy_in_vented_h2_MWh_per_year": 2.26241519221976
+        },
+        {
+          "strategy": "TIMER_300",
+          "stack_energy_MWh_per_year": 43.3583851620475,
+          "specific_energy_kWh_per_kg_produced": 46.785518367218124,
+          "specific_energy_kWh_per_kg_delivered": 48.319616520811785,
+          "energy_in_vented_h2_MWh_per_year": 1.3765841579320124
+        },
+        {
+          "strategy": "TIMER_600",
+          "stack_energy_MWh_per_year": 43.3583851620475,
+          "specific_energy_kWh_per_kg_produced": 46.785518367218124,
+          "specific_energy_kWh_per_kg_delivered": 47.536107287570786,
+          "energy_in_vented_h2_MWh_per_year": 0.6846232340847342
+        },
+        {
+          "strategy": "TIMER_900",
+          "stack_energy_MWh_per_year": 43.3583851620475,
+          "specific_energy_kWh_per_kg_produced": 46.785518367218124,
+          "specific_energy_kWh_per_kg_delivered": 47.333549571887,
+          "energy_in_vented_h2_MWh_per_year": 0.5020064683035417
+        },
+        {
+          "strategy": "TIMER_1200",
+          "stack_energy_MWh_per_year": 43.3583851620475,
+          "specific_energy_kWh_per_kg_produced": 46.785518367218124,
+          "specific_energy_kWh_per_kg_delivered": 47.229244670664784,
+          "energy_in_vented_h2_MWh_per_year": 0.40735895959229107
+        },
+        {
+          "strategy": "TIMER_1800",
+          "stack_energy_MWh_per_year": 43.3583851620475,
+          "specific_energy_kWh_per_kg_produced": 46.785518367218124,
+          "specific_energy_kWh_per_kg_delivered": 47.12124482544117,
+          "energy_in_vented_h2_MWh_per_year": 0.3089170742124644
+        },
+        {
+          "strategy": "TIMER_3600",
+          "stack_energy_MWh_per_year": 43.3583851620475,
+          "specific_energy_kWh_per_kg_produced": 46.785518367218124,
+          "specific_energy_kWh_per_kg_delivered": 47.01424612413067,
+          "energy_in_vented_h2_MWh_per_year": 0.21094172509500825
+        },
+        {
+          "strategy": "ALWAYS_HOLD",
+          "stack_energy_MWh_per_year": 43.3583851620475,
+          "specific_energy_kWh_per_kg_produced": 46.785518367218124,
+          "specific_energy_kWh_per_kg_delivered": 46.91574958788801,
+          "energy_in_vented_h2_MWh_per_year": 0.12035650022707914
+        }
+      ]
+    },
+    "scenario_current_solver": {
+      "converged_all": true,
+      "max_iterations": 2,
+      "max_clipped_high_fraction": 0.0,
+      "max_clipped_low_fraction": 0.0,
+      "max_nonmonotone_fraction": 0.0,
+      "median_unified_over_map_current": 1.0062213494743082,
+      "median_stack_power_over_command": 0.9731355924079093
+    },
+    "LC_low_current_twin": {
+      "wind_start_median_j_Acm2": 0.2529406963785489,
+      "P2_session_holdout__low_current": {
+        "starts": 2,
+        "r2": null,
+        "total_ratio": null,
+        "median_abs_rel_error": null,
+        "delay_measured_median_s": 128.94549999999958,
+        "delay_twin_median_s": 128.96849999999904,
+        "delay_mae_s": 10.042999999999438,
+        "j_mean_median_Acm2": 0.2059376168874172
+      },
+      "P2_session_holdout__higher_current": {
+        "starts": 31,
+        "r2": 0.6878589273657395,
+        "total_ratio": 1.009540798017155,
+        "median_abs_rel_error": 0.19938775752793847,
+        "delay_measured_median_s": 64.01900000000023,
+        "delay_twin_median_s": 64.02600000000007,
+        "delay_mae_s": 22.633741935484032,
+        "j_mean_median_Acm2": 0.6256926071428571
+      },
+      "P4_leave_year_out__low_current": {
+        "starts": 3,
+        "r2": 0.7490372976958022,
+        "total_ratio": 1.2000252306171915,
+        "median_abs_rel_error": 0.318918638499006,
+        "delay_measured_median_s": 71.93899999999849,
+        "delay_twin_median_s": 85.91999999999825,
+        "delay_mae_s": 7.3496666666666215,
+        "j_mean_median_Acm2": 0.20981493377483446
+      },
+      "P4_leave_year_out__higher_current": {
+        "starts": 182,
+        "r2": 0.3195250017304695,
+        "total_ratio": 0.9353338986628533,
+        "median_abs_rel_error": 0.29629968909442705,
+        "delay_measured_median_s": 54.952499999999965,
+        "delay_twin_median_s": 43.0645,
+        "delay_mae_s": 17.089565934065845,
+        "j_mean_median_Acm2": 0.6681517662251655
+      },
+      "status": "NOT_VERIFIABLE",
+      "consequence": "too few low-current held-out starts: report twin delay as HYPOTHESIS; claims rest on the physics-layer vented gas"
+    },
+    "W3_inputs_in_experience": {
+      "status": "FLAGGED",
+      "flagged_inputs": [
+        "rccd1",
+        "rccd2",
+        "jsum_dev60"
+      ],
+      "reference": "training start-window rows (P2 train sessions)",
+      "affects": "twin start penalty / delay only; vented gas comes from the physics layer"
+    },
+    "per_start_law_all_runs": [
+      {
+        "group": "NASA",
+        "starts_per_day": 36.46192430460556,
+        "saved_vs_vent_Nm3_per_year": 563.7585840965166,
+        "saved_vs_vent_g_per_start": 3.80722607801225,
+        "saved_combined_ci95": [
+          3.5588261660139073,
+          4.11689074726281
+        ]
+      },
+      {
+        "group": "DWD",
+        "starts_per_day": 28.103511171910625,
+        "saved_vs_vent_Nm3_per_year": 400.09719853337236,
+        "saved_vs_vent_g_per_start": 3.5055810422649865,
+        "saved_combined_ci95": [
+          3.2595585634447817,
+          3.7965323402871487
+        ]
+      },
+      {
+        "group": "NASA_QM",
+        "starts_per_day": 28.85499316005472,
+        "saved_vs_vent_Nm3_per_year": 418.3663613144184,
+        "saved_vs_vent_g_per_start": 3.5701861931034804,
+        "saved_combined_ci95": [
+          3.319875580668814,
+          3.8560955313401486
+        ]
+      },
+      {
+        "group": "DWD_MIN_ONOFF_SHORT",
+        "starts_per_day": 40.998632010943915,
+        "saved_vs_vent_Nm3_per_year": 624.6515674743495,
+        "saved_vs_vent_g_per_start": 3.7516606840268696,
+        "saved_combined_ci95": [
+          3.486993027692714,
+          4.06896435904817
+        ]
+      },
+      {
+        "group": "DWD_MIN_ONOFF_LONG",
+        "starts_per_day": 13.088919288645691,
+        "saved_vs_vent_Nm3_per_year": 90.65152104772356,
+        "saved_vs_vent_g_per_start": 1.7054005150124856,
+        "saved_combined_ci95": [
+          1.5653120181453641,
+          1.8383192070189034
+        ]
+      },
+      {
+        "group": "DWD_NO_SUB10MIN_TURBULENCE",
+        "starts_per_day": 4.244870041039672,
+        "saved_vs_vent_Nm3_per_year": 25.226546136564423,
+        "saved_vs_vent_g_per_start": 1.463350899894123,
+        "saved_combined_ci95": [
+          1.3454670101971404,
+          1.596334493360272
+        ]
+      },
+      {
+        "group": "DWD_RETENTION_LOOSE_CRITERION",
+        "starts_per_day": 28.0,
+        "saved_vs_vent_Nm3_per_year": 383.4971007650422,
+        "saved_vs_vent_g_per_start": 3.372555750983561,
+        "saved_combined_ci95": [
+          2.785298964462399,
+          3.5953366948504364
+        ]
+      },
+      {
+        "group": "DWD_CURRENT_FROM_MAP",
+        "starts_per_day": 28.160054719562243,
+        "saved_vs_vent_Nm3_per_year": 400.71451764068144,
+        "saved_vs_vent_g_per_start": 3.503940045337998,
+        "saved_combined_ci95": [
+          3.249343805891184,
+          3.7813471857170446
+        ]
+      }
+    ],
+    "primary_tables": {
+      "NASA": [
+        {
+          "strategy": "ALWAYS_VENT",
+          "hold_s": 0.0,
+          "saved_vs_vent_g_per_start": 0.0,
+          "saved_combined_ci95": [
+            0.0,
+            0.0
+          ],
+          "vented_fraction_of_production": 0.027591938660136737
+        },
+        {
+          "strategy": "TIMER_120",
+          "hold_s": 120.0,
+          "saved_vs_vent_g_per_start": 0.0,
+          "saved_combined_ci95": [
+            0.0,
+            0.0
+          ],
+          "vented_fraction_of_production": 0.027591938660136737
+        },
+        {
+          "strategy": "TIMER_300",
+          "hold_s": 300.0,
+          "saved_vs_vent_g_per_start": 2.1989446365087413,
+          "saved_combined_ci95": [
+            2.0523524218306823,
+            2.3638777225901872
+          ],
+          "vented_fraction_of_production": 0.014303704379377745
+        },
+        {
+          "strategy": "TIMER_600",
+          "hold_s": 600.0,
+          "saved_vs_vent_g_per_start": 3.501868660214698,
+          "saved_combined_ci95": [
+            3.248578844438661,
+            3.7829880053581126
+          ],
+          "vented_fraction_of_production": 0.006430127487272527
+        },
+        {
+          "strategy": "TIMER_900",
+          "hold_s": 900.0,
+          "saved_vs_vent_g_per_start": 3.80722607801225,
+          "saved_combined_ci95": [
+            3.5588261660139073,
+            4.11689074726281
+          ],
+          "vented_fraction_of_production": 0.004584850967030606
+        },
+        {
+          "strategy": "TIMER_1200",
+          "hold_s": 1200.0,
+          "saved_vs_vent_g_per_start": 3.9486618365489274,
+          "saved_combined_ci95": [
+            3.684461729456441,
+            4.2684312364245285
+          ],
+          "vented_fraction_of_production": 0.0037301539164963137
+        },
+        {
+          "strategy": "TIMER_1800",
+          "hold_s": 1800.0,
+          "saved_vs_vent_g_per_start": 4.093758786217416,
+          "saved_combined_ci95": [
+            3.818737825482387,
+            4.435903174954221
+          ],
+          "vented_fraction_of_production": 0.002853332268235273
+        },
+        {
+          "strategy": "TIMER_3600",
+          "hold_s": 3600.0,
+          "saved_vs_vent_g_per_start": 4.225815488160491,
+          "saved_combined_ci95": [
+            3.9412561673690565,
+            4.576576838417949
+          ],
+          "vented_fraction_of_production": 0.0020553129072066866
+        },
+        {
+          "strategy": "ALWAYS_HOLD",
+          "hold_s": null,
+          "saved_vs_vent_g_per_start": 4.338977334309184,
+          "saved_combined_ci95": [
+            4.057867922901938,
+            4.705624995440139
+          ],
+          "vented_fraction_of_production": 0.0013714752615011123
+        }
+      ],
+      "DWD": [
+        {
+          "strategy": "ALWAYS_VENT",
+          "hold_s": 0.0,
+          "saved_vs_vent_g_per_start": 0.0,
+          "saved_combined_ci95": [
+            0.0,
+            0.0
+          ],
+          "vented_fraction_of_production": 0.052296926532036915
+        },
+        {
+          "strategy": "TIMER_120",
+          "hold_s": 120.0,
+          "saved_vs_vent_g_per_start": 0.0,
+          "saved_combined_ci95": [
+            0.0,
+            0.0
+          ],
+          "vented_fraction_of_production": 0.052296926532036915
+        },
+        {
+          "strategy": "TIMER_300",
+          "hold_s": 300.0,
+          "saved_vs_vent_g_per_start": 1.8118738766953177,
+          "saved_combined_ci95": [
+            1.681647151220259,
+            1.9716656270146675
+          ],
+          "vented_fraction_of_production": 0.03165389773320739
+        },
+        {
+          "strategy": "TIMER_600",
+          "hold_s": 600.0,
+          "saved_vs_vent_g_per_start": 3.1650488493964595,
+          "saved_combined_ci95": [
+            2.9435761022595437,
+            3.410144986683165
+          ],
+          "vented_fraction_of_production": 0.0162369140840622
+        },
+        {
+          "strategy": "TIMER_900",
+          "hold_s": 900.0,
+          "saved_vs_vent_g_per_start": 3.5055810422649865,
+          "saved_combined_ci95": [
+            3.2595585634447817,
+            3.7965323402871487
+          ],
+          "vented_fraction_of_production": 0.012357165082362963
+        },
+        {
+          "strategy": "TIMER_1200",
+          "hold_s": 1200.0,
+          "saved_vs_vent_g_per_start": 3.6759587587984646,
+          "saved_combined_ci95": [
+            3.4309870061847736,
+            3.970625484902691
+          ],
+          "vented_fraction_of_production": 0.010416018872178476
+        },
+        {
+          "strategy": "TIMER_1800",
+          "hold_s": 1800.0,
+          "saved_vs_vent_g_per_start": 3.854679098079374,
+          "saved_combined_ci95": [
+            3.5955699419638485,
+            4.166219250083625
+          ],
+          "vented_fraction_of_production": 0.008379823550768257
+        },
+        {
+          "strategy": "TIMER_3600",
+          "hold_s": 3600.0,
+          "saved_vs_vent_g_per_start": 4.051129357104692,
+          "saved_combined_ci95": [
+            3.7799401584859407,
+            4.38613732195939
+          ],
+          "vented_fraction_of_production": 0.006141627831542103
+        },
+        {
+          "strategy": "ALWAYS_HOLD",
+          "hold_s": null,
+          "saved_vs_vent_g_per_start": 4.342388236761577,
+          "saved_combined_ci95": [
+            4.06588778539219,
+            4.7258974416515365
+          ],
+          "vented_fraction_of_production": 0.002823259197827902
+        }
+      ],
+      "NASA_QM": [
+        {
+          "strategy": "ALWAYS_VENT",
+          "hold_s": 0.0,
+          "saved_vs_vent_g_per_start": 0.0,
+          "saved_combined_ci95": [
+            0.0,
+            0.0
+          ],
+          "vented_fraction_of_production": 0.05217941544096295
+        },
+        {
+          "strategy": "TIMER_120",
+          "hold_s": 120.0,
+          "saved_vs_vent_g_per_start": 0.0,
+          "saved_combined_ci95": [
+            0.0,
+            0.0
+          ],
+          "vented_fraction_of_production": 0.05217941544096295
+        },
+        {
+          "strategy": "TIMER_300",
+          "hold_s": 300.0,
+          "saved_vs_vent_g_per_start": 1.7965042351080773,
+          "saved_combined_ci95": [
+            1.6672612698648004,
+            1.9376575552024649
+          ],
+          "vented_fraction_of_production": 0.03174897203360252
+        },
+        {
+          "strategy": "TIMER_600",
+          "hold_s": 600.0,
+          "saved_vs_vent_g_per_start": 3.199831373246171,
+          "saved_combined_ci95": [
+            2.9763580450816547,
+            3.4603548141066898
+          ],
+          "vented_fraction_of_production": 0.015789869284246298
+        },
+        {
+          "strategy": "TIMER_900",
+          "hold_s": 900.0,
+          "saved_vs_vent_g_per_start": 3.5701861931034804,
+          "saved_combined_ci95": [
+            3.319875580668814,
+            3.8560955313401486
+          ],
+          "vented_fraction_of_production": 0.011578071148806494
+        },
+        {
+          "strategy": "TIMER_1200",
+          "hold_s": 1200.0,
+          "saved_vs_vent_g_per_start": 3.7621354968201945,
+          "saved_combined_ci95": [
+            3.5159344288428462,
+            4.069687136803369
+          ],
+          "vented_fraction_of_production": 0.009395159853620678
+        },
+        {
+          "strategy": "TIMER_1800",
+          "hold_s": 1800.0,
+          "saved_vs_vent_g_per_start": 3.961779963034996,
+          "saved_combined_ci95": [
+            3.697887657229601,
+            4.278827516768573
+          ],
+          "vented_fraction_of_production": 0.007124736612258937
+        },
+        {
+          "strategy": "TIMER_3600",
+          "hold_s": 3600.0,
+          "saved_vs_vent_g_per_start": 4.160478273223717,
+          "saved_combined_ci95": [
+            3.888509316307912,
+            4.504715583621249
+          ],
+          "vented_fraction_of_production": 0.004865073371774232
+        },
+        {
+          "strategy": "ALWAYS_HOLD",
+          "hold_s": null,
+          "saved_vs_vent_g_per_start": 4.344189086927936,
+          "saved_combined_ci95": [
+            4.069326185169958,
+            4.726972895727967
+          ],
+          "vented_fraction_of_production": 0.0027758529238867896
+        }
+      ]
+    },
+    "label": "FULLY VALIDATED SCENARIO results for this plant with the unified twin (power -> current by its voltage module); twin inputs outside training start-window range FLAGGED: ['rccd1', 'rccd2', 'jsum_dev60']",
+    "executive_assessment": [
+      "Acceptance: FULLY_VALIDATED; failed mandatory gates: none (thresholds unchanged from S14).",
+      "Primary voltage module = C1_TWIN_BOUNDARY (chosen on P2 validation days; hybrid in the P2 fold). Open-loop P2 RMSE 9.92 mV on all on-load rows, 8.82 mV in start windows (S14: 13.69 / 11.36 mV); gate V PASS.",
+      "P2, identical rows: physics 14.06, S14-type C0 13.69, +boundary C1 9.92, +capacity C2 13.78, V4.8-information D1 (diagnostic) 7.13 mV.",
+      "Lane A (V4.8 date split, S15 rows): physics 10.67, C0 8.58, D1 3.58 mV (steady rows: D1 3.52 mV) vs the V4.8 report 4.3561 mV (different model and rows; same dates).",
+      "Unseen years P4 (row-pooled): physics 21.17, C0 23.25, primary 21.36, D1 17.93 mV.",
+      "Day offsets: 63 % of the primary module's P2 MSE and 72 % of its P4 MSE (mean over folds) are constant per stack-day offsets.",
+      "Synchronised monitoring twin (P2, primary, later rows of each day): 9.83 mV vs open loop 10.30 mV on the same 298,073 rows (not the gate).",
+      "Power boundary: gate U is a CONDITIONAL replay; current error equals voltage error at the solved point (max |difference| 1.1e-04); stack-voltage channel: IDENTICAL_WITHIN_10mV - most likely derived from the same cell voltages (not an independent power signal).",
+      "Gate U PASS: H2 deficit R2 0.706, ratio 1.024 on 33 starts (measured-current twin on the same starts: R2 0.702).",
+      "Hold saving (TIMER_900, g H2/start) S15 vs S14 vs S12: NASA 3.807 / 3.807 / 3.81; DWD 3.506 / 3.506 / 3.51; NASA_QM 3.570 / 3.570 / 3.57.",
+      "HEALTH_INDEX = NOT_ESTABLISHED; SOH = NOT_ESTABLISHED; RUL_STATUS = NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA."
+    ]
+  },
+  "script_sha256": "05aa7255b122a2b6fdc8ae05b9bda77db8c96e44ed55f688d46ebcdb886c1911",
+  "s14_script_sha256_prefix_built_from": "c7e978380a6464d1"
+}

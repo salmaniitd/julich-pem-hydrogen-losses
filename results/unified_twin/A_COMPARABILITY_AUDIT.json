@@ -1,0 +1,253 @@
+{
+  "question": "why does V4.8 report 4.356 mV while the S14 voltage module reports 13.69 mV?",
+  "V48_reference": {
+    "rmse_mV": 4.3561,
+    "r2": 0.99809,
+    "test_rows": 253148,
+    "test_dates": 18,
+    "validation_rmse_mV": 5.85,
+    "physics_only_test_rmse_mV": 11.01,
+    "split": "V4.8/V4.9 83-date split 53/12/18, test dates interleaved in time with training dates (= Lane A)",
+    "population": "canonical stack rows of the 83 dates (1,258,361 rows in total)",
+    "inputs": [
+      "operating_time_h",
+      "cycle_time_min",
+      "j",
+      "dj/dt",
+      "T",
+      "p_cat",
+      "p_an",
+      "flow_cat",
+      "flow_an",
+      "cond_cat",
+      "cond_an",
+      "stack_label",
+      "bias"
+    ],
+    "physics": "per stack bounded Huber-IRLS: a + b log10 j + c (j-1) + d (j^2-1) + e (T-70)",
+    "network": "6x32 Mish/SiLU, physics value as input + residual; Adam 1e-4, batch 16, patience 3, seed 42",
+    "status": "retrospective (test dates examined repeatedly in V3.0-V4.6)"
+  },
+  "step5_reference": {
+    "model": "M4 hybrid + operating time (Steps 3-5 inputs)",
+    "population": "settled on-load rows, stride 2",
+    "lane_A_mV": 4.21,
+    "P2_mV": 6.79,
+    "P4_mV": 16.96,
+    "P1_random_rows_mV": 1.5
+  },
+  "S14_reference": {
+    "voltage_P2_all_mV": 13.687803,
+    "voltage_P2_start_mV": 11.35623,
+    "voltage_P2_physics_mV": 14.055931
+  },
+  "lane_A_partition": {
+    "table_sha256": "08acce198520d9bfba992324886833ee7a2f8ec533c75883b7c39e4f3f854632",
+    "dates_in_table": 83,
+    "dates_found_in_S15_population": 83,
+    "test_dates_found": 18,
+    "v49_exact_test_rows_reference": 253148
+  },
+  "lane_A_test_rows_in_S15_population": 252876,
+  "population_S15": {
+    "rows_per_step": {
+      "on_load": 2033680,
+      "no_time_j_T_defects": 2033416,
+      "voltage_valid": 2028667,
+      "S14_population_twin_inputs_finite": 2028661,
+      "S15_common_population_all_candidate_inputs_finite": 2013011
+    },
+    "sessions": 154,
+    "rows_dropped_vs_S14_population": 15650,
+    "start_window_rows": 69143,
+    "inputs_all_candidates": [
+      "stack_label",
+      "j",
+      "T",
+      "p_cat_sys",
+      "p_an_sys",
+      "rccd",
+      "t_on_capped_s",
+      "j_lpf30",
+      "j_lpf300",
+      "j_dev60",
+      "flow_an",
+      "flow_cat",
+      "cond_an",
+      "cond_cat",
+      "op_time_h",
+      "h_in_session",
+      "j_set",
+      "cycle_time_s"
+    ]
+  },
+  "comparability": {
+    "same_partition_as_V48": "Lane A uses the identical 83-date roles (SHA-verified table)",
+    "same_model_as_V48": "NO - the V4.8 model, checkpoint and row population are not available to this script; D1 carries the same INFORMATION (inputs) on the S15 population",
+    "same_rows_as_V48": "NO - S15 scores every on-load row with valid inputs (start-ups included); V4.8 scored its canonical rows. Row counts are reported; numbers are comparable in kind, not identical",
+    "apples_to_apples_inside_S15": "YES - within each partition every model is scored on identical rows"
+  },
+  "attribution_by_partition": {
+    "A_v49_historical": {
+      "rmse_all_on_load_mV": {
+        "M0_physics": 10.667472033201896,
+        "M0_physics_OLS": 10.689556236687697,
+        "C0_S14_TWIN_hybrid": 8.584871153913952,
+        "C1_TWIN_BOUNDARY_hybrid": 6.442055736131884,
+        "C2_TWIN_CAPACITY_hybrid": 10.07145236092487,
+        "D1_S5_INFORMATION_hybrid": 3.580647125095536,
+        "VT_selected": 6.442055736131884
+      },
+      "rmse_steady_mV": {
+        "M0_physics": 10.72133724021638,
+        "C0_S14_TWIN_hybrid": 8.655485708581867,
+        "D1_S5_INFORMATION_hybrid": 3.5161777595865704
+      },
+      "effect_residual_dnn_C0_minus_M0_mV": -2.082600879287945,
+      "effect_boundary_conditions_C1_minus_C0_mV": -2.1428154177820673,
+      "effect_capacity_C2_minus_C0_mV": 1.486581207010918,
+      "effect_V48_information_D1_minus_C0_mV": -5.004224028818415,
+      "effect_session_weighting_OLS_minus_WLS_mV": 0.022084203485800202,
+      "effect_including_start_transients_C0_all_minus_steady_mV": -0.070614554667916,
+      "effect_including_start_transients_D1_all_minus_steady_mV": 0.06446936550896565
+    },
+    "P2_session_holdout": {
+      "rmse_all_on_load_mV": {
+        "M0_physics": 14.05593057586427,
+        "M0_physics_OLS": 13.901267875329722,
+        "C0_S14_TWIN_hybrid": 13.687803009909153,
+        "C1_TWIN_BOUNDARY_hybrid": 9.920067258286585,
+        "C2_TWIN_CAPACITY_hybrid": 13.77905111464666,
+        "D1_S5_INFORMATION_hybrid": 7.133722273098689,
+        "VT_selected": 9.920067258286585
+      },
+      "rmse_steady_mV": {
+        "M0_physics": 13.98774608323643,
+        "C0_S14_TWIN_hybrid": 13.756029745229517,
+        "D1_S5_INFORMATION_hybrid": 7.066424358710322
+      },
+      "effect_residual_dnn_C0_minus_M0_mV": -0.36812756595511686,
+      "effect_boundary_conditions_C1_minus_C0_mV": -3.7677357516225687,
+      "effect_capacity_C2_minus_C0_mV": 0.091248104737506,
+      "effect_V48_information_D1_minus_C0_mV": -6.554080736810464,
+      "effect_session_weighting_OLS_minus_WLS_mV": -0.15466270053454778,
+      "effect_including_start_transients_C0_all_minus_steady_mV": -0.06822673532036383,
+      "effect_including_start_transients_D1_all_minus_steady_mV": 0.06729791438836674
+    },
+    "P4_leave_year_out": {
+      "rmse_all_on_load_mV": {
+        "M0_physics": 21.16800236111383,
+        "M0_physics_OLS": 21.196842267571,
+        "C0_S14_TWIN_hybrid": 23.245464642261688,
+        "C1_TWIN_BOUNDARY_hybrid": 21.24361335673042,
+        "C2_TWIN_CAPACITY_hybrid": 24.04728421344729,
+        "D1_S5_INFORMATION_hybrid": 17.92978216093536,
+        "VT_selected": 21.362900103889928
+      },
+      "rmse_steady_mV": {
+        "M0_physics": 21.248217499556606,
+        "C0_S14_TWIN_hybrid": 23.430366485235204,
+        "D1_S5_INFORMATION_hybrid": 17.8525628843713
+      },
+      "effect_residual_dnn_C0_minus_M0_mV": 2.077462281147856,
+      "effect_boundary_conditions_C1_minus_C0_mV": -2.0018512855312665,
+      "effect_capacity_C2_minus_C0_mV": 0.8018195711856038,
+      "effect_V48_information_D1_minus_C0_mV": -5.315682481326327,
+      "effect_session_weighting_OLS_minus_WLS_mV": 0.028839906457168496,
+      "effect_including_start_transients_C0_all_minus_steady_mV": -0.18490184297351675,
+      "effect_including_start_transients_D1_all_minus_steady_mV": 0.0772192765640618
+    }
+  },
+  "error_decomposition_summary": {
+    "A_v49_historical|M0_physics": {
+      "folds": 1,
+      "between_share_of_mse_mean": 0.5935593133241224,
+      "rmse_between_session_mV_mean": 8.218519213796567,
+      "rmse_within_session_mV_mean": 6.800801534495862,
+      "mean_mse_mV2": 113.7949595791446
+    },
+    "A_v49_historical|C0_S14_TWIN_hybrid": {
+      "folds": 1,
+      "between_share_of_mse_mean": 0.394109504193694,
+      "rmse_between_session_mV_mean": 5.389422554951029,
+      "rmse_within_session_mV_mean": 6.682375120680443,
+      "mean_mse_mV2": 73.70001272930386
+    },
+    "A_v49_historical|VT_selected": {
+      "folds": 1,
+      "between_share_of_mse_mean": 0.43375799878093246,
+      "rmse_between_session_mV_mean": 4.242757660315175,
+      "rmse_within_session_mV_mean": 4.8475859500649,
+      "mean_mse_mV2": 41.50008210742971
+    },
+    "A_v49_historical|D1_S5_INFORMATION_hybrid": {
+      "folds": 1,
+      "between_share_of_mse_mean": 0.4461237636858208,
+      "rmse_between_session_mV_mean": 2.3916036186145653,
+      "rmse_within_session_mV_mean": 2.664820062571701,
+      "mean_mse_mV2": 12.821033834454928
+    },
+    "P2_session_holdout|M0_physics": {
+      "folds": 1,
+      "between_share_of_mse_mean": 0.6020099037993656,
+      "rmse_between_session_mV_mean": 10.905897746924795,
+      "rmse_within_session_mV_mean": 8.867388493076005,
+      "mean_mse_mV2": 197.56918435351608
+    },
+    "P2_session_holdout|C0_S14_TWIN_hybrid": {
+      "folds": 1,
+      "between_share_of_mse_mean": 0.6293791925553933,
+      "rmse_between_session_mV_mean": 10.859002592810688,
+      "rmse_within_session_mV_mean": 8.33294749337885,
+      "mean_mse_mV2": 187.35595123807806
+    },
+    "P2_session_holdout|VT_selected": {
+      "folds": 1,
+      "between_share_of_mse_mean": 0.6281666404563173,
+      "rmse_between_session_mV_mean": 7.862344174517852,
+      "rmse_within_session_mV_mean": 6.049072531417913,
+      "mean_mse_mV2": 98.40773440892951
+    },
+    "P2_session_holdout|D1_S5_INFORMATION_hybrid": {
+      "folds": 1,
+      "between_share_of_mse_mean": 0.6327686068377576,
+      "rmse_between_session_mV_mean": 5.6746445060292,
+      "rmse_within_session_mV_mean": 4.3230085819828,
+      "mean_mse_mV2": 50.88999346970433
+    },
+    "P4_leave_year_out|M0_physics": {
+      "folds": 5,
+      "between_share_of_mse_mean": 0.6875768425770681,
+      "rmse_between_session_mV_mean": 18.053249535998226,
+      "rmse_within_session_mV_mean": 11.355448493723639,
+      "mean_mse_mV2": 508.08359834926944
+    },
+    "P4_leave_year_out|C0_S14_TWIN_hybrid": {
+      "folds": 5,
+      "between_share_of_mse_mean": 0.6833699508865279,
+      "rmse_between_session_mV_mean": 19.113556670045703,
+      "rmse_within_session_mV_mean": 12.640226949477157,
+      "mean_mse_mV2": 622.1319392685621
+    },
+    "P4_leave_year_out|VT_selected": {
+      "folds": 5,
+      "between_share_of_mse_mean": 0.7165644899150191,
+      "rmse_between_session_mV_mean": 17.843676082307542,
+      "rmse_within_session_mV_mean": 10.925367595806794,
+      "mean_mse_mV2": 516.9857362889485
+    },
+    "P4_leave_year_out|D1_S5_INFORMATION_hybrid": {
+      "folds": 5,
+      "between_share_of_mse_mean": 0.5644887244102837,
+      "rmse_between_session_mV_mean": 13.533940654294295,
+      "rmse_within_session_mV_mean": 10.613505010050464,
+      "mean_mse_mV2": 387.5274464991338
+    }
+  },
+  "how_to_read": [
+    "split effect = same model across Lane A (interleaved dates) vs P2 (random unseen days) vs P4 (unseen years)",
+    "input effect = D1 (V4.8 information) minus C0 (S14 twin inputs) on the same rows",
+    "transient effect = all on-load rows minus steady rows (start windows are included since S14)",
+    "between-session share = part of the MSE that is a constant offset per stack-day; no input that is constant within a day and absent from the model can be learnt by more network capacity"
+  ]
+}

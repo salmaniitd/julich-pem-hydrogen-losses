@@ -1,0 +1,129 @@
+{
+  "manifest_version": 1,
+  "created_utc": "2026-11-11T23:46:47.762525+00:00",
+  "site": {
+    "name": "Forschungszentrum Juelich",
+    "lat": 50.905,
+    "lon": 6.412
+  },
+  "period": [
+    "2024-01-01",
+    "2025-12-31"
+  ],
+  "nasa_years": [
+    2018,
+    2025
+  ],
+  "dwd_station": {
+    "station_id": 3321,
+    "name": "M\u00f6nchengladbach-Hilderath",
+    "dist_km": 25.416999525666476,
+    "zip_files": [
+      "10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+      "10minutenwerte_wind_03321_20200101_20251231_hist.zip"
+    ],
+    "coverage_2018_2023": 0.9837910137430904,
+    "lat": 51.1313,
+    "lon": 6.3608,
+    "height_m": 76.0
+  },
+  "dwd_candidates_tried": [
+    {
+      "station_id": 3321,
+      "name": "M\u00f6nchengladbach-Hilderath",
+      "dist_km": 25.416999525666476,
+      "zip_files": [
+        "10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+        "10minutenwerte_wind_03321_20200101_20251231_hist.zip"
+      ],
+      "coverage_2018_2023": 0.9837910137430904
+    }
+  ],
+  "files": [
+    {
+      "name": "NASA_POWER_HOURLY_2018.json",
+      "source": "NASA POWER hourly (MERRA-2)",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude=6.412&latitude=50.905&start=20180101&end=20181231&format=JSON&time-standard=UTC",
+      "sha256": "4a61c80acefb55d9e72b0857a8c8e793425c0849c91e66ce7906731210317164",
+      "bytes": 315305
+    },
+    {
+      "name": "NASA_POWER_HOURLY_2019.json",
+      "source": "NASA POWER hourly (MERRA-2)",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude=6.412&latitude=50.905&start=20190101&end=20191231&format=JSON&time-standard=UTC",
+      "sha256": "833ce46c66b48502fdf324db9657b99db2a3f73b4921bf81bad710207dbb66f8",
+      "bytes": 315707
+    },
+    {
+      "name": "NASA_POWER_HOURLY_2020.json",
+      "source": "NASA POWER hourly (MERRA-2)",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude=6.412&latitude=50.905&start=20200101&end=20201231&format=JSON&time-standard=UTC",
+      "sha256": "fb390707cef44c4f81de1d9a94852086b6f2bf7382cb0a48aad67e71b9f39eba",
+      "bytes": 316872
+    },
+    {
+      "name": "NASA_POWER_HOURLY_2021.json",
+      "source": "NASA POWER hourly (MERRA-2)",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude=6.412&latitude=50.905&start=20210101&end=20211231&format=JSON&time-standard=UTC",
+      "sha256": "6babf8a294a81cdb7916be4f35b0e08979a33150802fda3580caa7b213c35da7",
+      "bytes": 315328
+    },
+    {
+      "name": "NASA_POWER_HOURLY_2022.json",
+      "source": "NASA POWER hourly (MERRA-2)",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude=6.412&latitude=50.905&start=20220101&end=20221231&format=JSON&time-standard=UTC",
+      "sha256": "8d24902ea1162ac6b3c29a0a3fdb7b74e186947999998253fa45904d51ea3818",
+      "bytes": 315508
+    },
+    {
+      "name": "NASA_POWER_HOURLY_2023.json",
+      "source": "NASA POWER hourly (MERRA-2)",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude=6.412&latitude=50.905&start=20230101&end=20231231&format=JSON&time-standard=UTC",
+      "sha256": "e6dcd5737aafa4c2fb07847275d269e30251c1729d6474c7321f1f5e60ce5613",
+      "bytes": 316284
+    },
+    {
+      "name": "NASA_POWER_HOURLY_2024.json",
+      "source": "NASA POWER hourly (MERRA-2)",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude=6.412&latitude=50.905&start=20240101&end=20241231&format=JSON&time-standard=UTC",
+      "sha256": "ee32726988fd4100743b256e918b4fd1480df4880bf22135e3bb9fa4b8548b2a",
+      "bytes": 316513
+    },
+    {
+      "name": "NASA_POWER_HOURLY_2025.json",
+      "source": "NASA POWER hourly (MERRA-2)",
+      "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=WS10M,WS50M&community=RE&longitude=6.412&latitude=50.905&start=20250101&end=20251231&format=JSON&time-standard=UTC",
+      "sha256": "94f0a38c026fc276ab3d8e3eb62c9c3171b36da39d0d508a0cd4827b9c06fa26",
+      "bytes": 315219
+    },
+    {
+      "name": "DWD_10MIN_WIND_HISTORICAL_INDEX.html",
+      "source": "DWD CDC index",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/wind/historical/",
+      "sha256": "0a1b8cc782903ec25a728b7d8e48916f07158988848c5f3dbe690995af95173c",
+      "bytes": 165071
+    },
+    {
+      "name": "DWD_10MIN_WIND_STATIONS.txt",
+      "source": "DWD CDC stations",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/wind/historical/zehn_min_ff_Beschreibung_Stationen.txt",
+      "sha256": "afedb6aa46bb33979d344282c6609d4fd33cd4a1ff55a4a5b428b5abb0204fc9",
+      "bytes": 351927
+    },
+    {
+      "name": "10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+      "source": "DWD Climate Data Center 10-min wind (FF_10)",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/wind/historical/10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+      "sha256": "e39e7de540313c3fc74d6fba9bf6b571ae8bbac9ea2c8e4ae574fbeba60ef88b",
+      "bytes": 2313759
+    },
+    {
+      "name": "10minutenwerte_wind_03321_20200101_20251231_hist.zip",
+      "source": "DWD Climate Data Center 10-min wind (FF_10)",
+      "url": "https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/wind/historical/10minutenwerte_wind_03321_20200101_20251231_hist.zip",
+      "sha256": "968c027770bf18ee5e42b1886f105eac17fa240114b73d719aaebfe74ca1b7d2",
+      "bytes": 1388315
+    }
+  ],
+  "note": "frozen inputs; never edit; delete the whole folder to re-download"
+}

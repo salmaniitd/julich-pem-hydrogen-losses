@@ -1,0 +1,17 @@
+{
+  "status": "IDENTICAL_WITHIN_10mV - most likely derived from the same cell voltages (not an independent power signal)",
+  "stack1": {
+    "rows": 1006267,
+    "median_diff_V": 0.0,
+    "p95_abs_diff_V": 0.0001299999999986312,
+    "fraction_abs_diff_le_10mV_stack": 0.9952974707508047,
+    "correlation": 0.6471666406150866
+  },
+  "stack2": {
+    "rows": 1006267,
+    "median_diff_V": 0.0,
+    "p95_abs_diff_V": 0.0001299999999986312,
+    "fraction_abs_diff_le_10mV_stack": 0.9952974707508047,
+    "correlation": -0.6924395847191978
+  }
+}
