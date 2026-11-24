@@ -1,0 +1,21 @@
+# Reproduction candidate based on S15/S11 frozen receipts, 24 November 2026.
+# The core versions below were OBSERVED in the successful Windows/CUDA run.
+# Plotting and Excel library versions were not recorded in the S15 receipt
+# and therefore use compatibility ranges rather than invented exact pins.
+# Not a complete transitive lockfile; see checks/ENVIRONMENT_PROVENANCE.md.
+name: julich_pem_repro
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11.18
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu124
+      - numpy==1.26.4
+      - pandas==2.2.3
+      - pyarrow==23.0.1
+      - scipy==1.17.1
+      - torch==2.4.1+cu124
+      - matplotlib>=3.8,<3.11
+      - pillow>=10,<12
+      - openpyxl>=3.1,<4
