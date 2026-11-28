@@ -2,7 +2,7 @@
 
 Companion research repository for *Hold, vent or forecast? A physics-informed hybrid digital twin quantifies start-stop hydrogen losses of a 100 kW proton exchange membrane electrolyser under simulated wind-driven operation*.
 
-**Repository status:** private research release. The final digital twin and the separate forecast evaluation were successfully rerun from a fresh GitHub clone on 24 November 2026. The corresponding console records report `PASS` for both workflows. See [the reproduction record](checks/REPRODUCTION_VERIFICATION_2026-11-24.md) for precise scope and numerical results. Independent comparison of every figure and numerical artifact, and approval of Figure 2 artwork, are separate editorial checks.
+**Repository status:** public research release. The final digital twin and the separate forecast evaluation were successfully rerun from a fresh GitHub clone on 24 November 2026. The corresponding console records report `PASS` for both workflows. See [the reproduction record](checks/REPRODUCTION_VERIFICATION_2026-11-24.md) for precise scope and numerical results. Independent comparison of every figure and numerical artifact, and approval of Figure 2 artwork, are separate editorial checks.
 
 ## Repository organisation
 
@@ -59,6 +59,10 @@ python tools\forecast_evaluation\JULICH3_S11_WIND_TWIN_FORECAST_STUDY.py --root 
 
 The two full runs completed successfully from `D:\JULICH_REPRO_TEST` on 24 November 2026 (final twin: 1,320 s; forecast experiment: 282 s). These commands retrain and rerun the respective workflows. The scripts write new results to their own output directories; do not commit the newly generated work products automatically.
 
+### S15A supplementary robustness evidence
+
+The completed supplementary wind/dispatch study (27 November 2026) extends the original three-seed analysis to 30 seeds per wind source, with a paired DWD turbulence-intensity sensitivity. Baseline parity: 144/144 PASS; 211 two-year cases (422 annual rows). See the [verified numerical report](results/turbulence_robustness/S15A_REPORT.md) and [verification record](checks/S15A_TURBULENCE_ROBUSTNESS_2026-11-27.md). The complete source, receipt, tables, histograms and supplementary figure files require separate Git LFS deposition. S15 and S11 remain unchanged.
+
 ## Scientific scope and interpretation
 
 - Historical twin validation uses **conditional replay** with reconstructed power and pressure set points; it is not prospective validation under independent plant commands.
@@ -74,4 +78,4 @@ The two full runs completed successfully from `D:\JULICH_REPRO_TEST` on 24 Novem
 - Original project software: [MIT licence](LICENSE), subject to confirmation that the contributors have the necessary rights to grant it. Third-party data and assets are **not** covered by the MIT software licence; see [LICENSING.md](LICENSING.md).
 - Release provenance and integrity: [checks/RELEASE_AUDIT.md](checks/RELEASE_AUDIT.md).
 
-**Private status is intentional.** Keep this repository private until authors have approved source-data redistribution, Figure 2 artwork, citation requirements and final public release.
+**Public research release.** Authors should confirm source-data redistribution rights, Figure 2 artwork, citation requirements and final release approvals before journal submission. A versioned Zenodo archive is planned upon manuscript acceptance.
