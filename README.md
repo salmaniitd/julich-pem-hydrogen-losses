@@ -59,9 +59,21 @@ python tools\forecast_evaluation\JULICH3_S11_WIND_TWIN_FORECAST_STUDY.py --root 
 
 The two full runs completed successfully from `D:\JULICH_REPRO_TEST` on 24 November 2026 (final twin: 1,320 s; forecast experiment: 282 s). These commands retrain and rerun the respective workflows. The scripts write new results to their own output directories; do not commit the newly generated work products automatically.
 
-### S15A supplementary robustness evidence
+## Supplementary S15A turbulence robustness (27 November 2026)
 
-The completed supplementary wind/dispatch study (27 November 2026) extends the original three-seed analysis to 30 seeds per wind source, with a paired DWD turbulence-intensity sensitivity. Baseline parity: 144/144 PASS; 211 two-year cases (422 annual rows). See the [verified numerical report](results/turbulence_robustness/S15A_REPORT.md) and [verification record](checks/S15A_TURBULENCE_ROBUSTNESS_2026-11-27.md). The complete source, receipt, tables, histograms and supplementary figure files require separate Git LFS deposition. S15 and S11 remain unchanged.
+The final S15 model, original three-seed hydrogen/energy results and separate S11 forecast workflow remain unchanged. S15A extends the wind and dispatch analysis to 30 two-year seeds per wind source and paired DWD reference turbulence intensities from 0 to 0.18. The zero-intensity case is deterministic. Original baseline parity: 144/144 PASS; 211 two-year cases; numerical precision targets met. See [verification record](checks/S15A_TURBULENCE_ROBUSTNESS_2026-11-27.md) and [full supplementary results](results/turbulence_robustness/S15A_REPORT.md).
+
+- Source: `tools/turbulence_robustness/JULICH3_S15A_TURBULENCE_ROBUSTNESS.py`
+- Results: `results/turbulence_robustness/` (nine CSV tables, off-duration histograms, original report and receipt, and a separate artifact manifest).
+- Figures: `figures/supplementary/s15a/` (three PNG/TIFF figure pairs, corresponding to Figs. S14–S16; the original 13 figures are unchanged).
+
+Run from the repository root after `git lfs pull`, using the previously verified environment:
+
+```bat
+python tools\turbulence_robustness\JULICH3_S15A_TURBULENCE_ROBUSTNESS.py --root . --workers 4 --seeds 30 --intensity-seeds 30
+```
+
+This is a wind/controller sensitivity analysis, not independent high-frequency wind validation or a new hydrogen, SEC, stack-energy or safety assessment. The added evidence is covered by its own manifest; frozen S15 provenance and checks remain intact.
 
 ## Scientific scope and interpretation
 

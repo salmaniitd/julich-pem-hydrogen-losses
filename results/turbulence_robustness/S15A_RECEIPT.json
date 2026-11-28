@@ -1,0 +1,198 @@
+{
+  "status": "PASS",
+  "version": "1.0.0",
+  "created_utc": "2026-11-27T11:56:00.579467+00:00",
+  "script_sha256": "0e7ba6e137c18a146c90102e4c61561e1fc412c013e3e0930c99cc03f201f645",
+  "signature": "17140c7b10baec2fd213a3f8b98795fef25d6b9263a6071165a1afe81f966da4",
+  "source_provenance": {
+    "pins": [
+      {
+        "path": "D:\\JULICH_REPRO_TEST\\JULICH3_S15_UNIFIED_DIGITAL_TWIN.py",
+        "sha256_local": "05aa7255b122a2b6fdc8ae05b9bda77db8c96e44ed55f688d46ebcdb886c1911",
+        "git_blob_sha1": "1794fc8685f5da1f97692fb0fc6e614af8cfa9e9",
+        "matched_encoding": "raw"
+      },
+      {
+        "path": "D:\\JULICH_REPRO_TEST\\results\\unified_twin\\S15_RECEIPT.json",
+        "sha256_local": "4582258e09e11576e7f0d9d8603a257df9163cdef997e03f3f76a88b0432d8f6",
+        "git_blob_sha1": "6a588136e260f3bf5c105bcf600272833c265a4e",
+        "matched_encoding": "raw"
+      },
+      {
+        "path": "D:\\JULICH_REPRO_TEST\\results\\unified_twin\\SCENARIO_PLANT_RULES_P2.json",
+        "sha256_local": "49f99b3786001e300b5e877e28b5383135f545c5b9e52e6276cc9f3c6bd1114d",
+        "git_blob_sha1": "59ed76f6b823a331d10a71e9aa5759e6960888d2",
+        "matched_encoding": "raw"
+      }
+    ],
+    "scenario_csv_sha256": "6e8acd6cff9c451a6be990d06efe9b3efa5f28d518bb6eff826719e18b737f6c",
+    "wind_manifest_sha256": "1d46d0d756b3e6e1a608bcefaf56f72d540d313ca1bc4b40226d896ac010f061",
+    "wind_files_verified": 12,
+    "station": {
+      "station_id": 3321,
+      "name": "M\u00f6nchengladbach-Hilderath",
+      "dist_km": 25.416999525666476,
+      "zip_files": [
+        "10minutenwerte_wind_03321_20100101_20191231_hist.zip",
+        "10minutenwerte_wind_03321_20200101_20251231_hist.zip"
+      ],
+      "coverage_2018_2023": 0.9837910137430904,
+      "lat": 51.1313,
+      "lon": 6.3608,
+      "height_m": 76.0
+    },
+    "ar1": {
+      "sigma": 0.1250060646608294,
+      "phi": 0.2913181389593407,
+      "n": 108948,
+      "pairs": 107600,
+      "years": [
+        2018,
+        2019,
+        2020
+      ]
+    },
+    "hub_scale": 1.2876261396200739,
+    "config_sha256": "28205fc3619031ef7ace45036365adc159f0ffc774f790bac557e5812d255eb6",
+    "plant_P_min_kW": 5.7384007706574005,
+    "turbine_rated_kW": 64.48233436401884,
+    "script_receipt_sha256": "05aa7255b122a2b6fdc8ae05b9bda77db8c96e44ed55f688d46ebcdb886c1911",
+    "source_sha256_matches_receipt": true
+  },
+  "environment": {
+    "python": "3.11.18",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.17.1",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "baseline_checks": 144,
+  "baseline_pass": true,
+  "primary_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "paired_intensity_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "intensities": [
+    0.0,
+    0.08,
+    0.12,
+    0.14,
+    0.16,
+    0.18
+  ],
+  "annual_rows": 422,
+  "precision_target_met_all": true,
+  "precision": [
+    {
+      "source": "NASA",
+      "seeds": 30,
+      "prior_prefix_n": 20,
+      "prefix_mean_shift": 0.022594619243051284,
+      "mc_half_width": 0.039136357582089124,
+      "target_half_width": 0.1,
+      "target_shift": 0.1,
+      "precision_target_met": true
+    },
+    {
+      "source": "DWD",
+      "seeds": 30,
+      "prior_prefix_n": 20,
+      "prefix_mean_shift": 0.008071135430924414,
+      "mc_half_width": 0.031362158688983864,
+      "target_half_width": 0.1,
+      "target_shift": 0.1,
+      "precision_target_met": true
+    },
+    {
+      "source": "NASA_QM",
+      "seeds": 30,
+      "prior_prefix_n": 20,
+      "prefix_mean_shift": 0.018627450980385873,
+      "mc_half_width": 0.03512520832212728,
+      "target_half_width": 0.1,
+      "target_shift": 0.1,
+      "precision_target_met": true
+    }
+  ],
+  "runtime_s": 265.34559409998474,
+  "scope": "Wind/dispatch only; no new hydrogen results; no S15 modifications.",
+  "files": {
+    "FIG_S15A_01_SEED_SPREAD.png": "50faca7f064bccf5c37ac3cef075888f95b5e337ca5838bb3c55c3fca50d7a3e",
+    "FIG_S15A_01_SEED_SPREAD.tiff": "ee8817796975f4b37cd4ef9b3120d392733f778d979fa42c3110ffed0c82f8cb",
+    "FIG_S15A_02_MONTE_CARLO_CONVERGENCE.png": "5207506b51d275b19471ee13cd992ea6854ebe9994146e4cc7e4dce0e3e34bb3",
+    "FIG_S15A_02_MONTE_CARLO_CONVERGENCE.tiff": "74ee4d95f37ac982e9be25bfabe2ab9741accdc61cb6aa782dc98d606638050c",
+    "FIG_S15A_03_DWD_INTENSITY_SENSITIVITY.png": "a74be0741dd7f0d40409fe89404e68ca9d273d8eaa626444cfe45d3f3d8a64ad",
+    "FIG_S15A_03_DWD_INTENSITY_SENSITIVITY.tiff": "0b7e752c61eb605ad59cb788bcdf36eb9b51761ac43f73e6410a3d410fcd0fae",
+    "OFF_DURATION_HISTOGRAMS.json": "f85a3fff38e84927a37dda70aa0d58a5c9edcf2d5fb70f0ee34ad730a6816365",
+    "S15A_REPORT.md": "29f381928c3ed35131ef332527c61d93facb39d607729e46ee18a4fe447b0c46",
+    "T01_BASELINE_PARITY.csv": "434ac09c66107c8b86f66cf71be4b34e2b49977754e4cbd51a95c9d98fcfcb71",
+    "T02_SEED_YEAR_RESULTS.csv": "89cf4e106f151c9066a4436357ca0832c86bd93f9bf77e8df8ee8abef7c66017",
+    "T03_SEED_POOLED_RESULTS.csv": "3df1a603f0f96aa3771d22c7b3dd39e83266e221e7ebf8e5fab7bff5ed1713a5",
+    "T04_PRIMARY_SEED_STATISTICS.csv": "fcea9ac17eb2509ba7fcc0e44a9dfd5f081dde28190eaf50d2f53dcda025485f",
+    "T05_MONTE_CARLO_CONVERGENCE.csv": "d12a5b3f10cacb3a3d233d7942b65cf79ce8fd0b3ae561fb8753bf0d2bb17eea",
+    "T06_MONTE_CARLO_PRECISION.csv": "82cbc4847e4271e5b4feb7516f8042d058d0842efeaf0c1570be59b10c771df3",
+    "T07_DWD_INTENSITY_STATISTICS.csv": "969a3a82f1f9e0ccc044ccec9e42dcc5eaf846fd8a6d08837b3bdeeb51050791",
+    "T08_DWD_PAIRED_SEED_EFFECTS.csv": "728a312dfda467bbf9b8a2494ac0d9537472c13f23205fa57bbebc991d10d3a4",
+    "T09_DWD_PAIRED_EFFECT_STATISTICS.csv": "48a2fec2b60f66dcb870556f620dc01d6c974dbb89e14500567b2bfd423ca888"
+  }
+}
