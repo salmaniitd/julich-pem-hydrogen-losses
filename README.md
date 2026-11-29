@@ -91,3 +91,27 @@ This is a wind/controller sensitivity analysis, not independent high-frequency w
 - Release provenance and integrity: [checks/RELEASE_AUDIT.md](checks/RELEASE_AUDIT.md).
 
 **Public research release.** Authors should confirm source-data redistribution rights, Figure 2 artwork, citation requirements and final release approvals before journal submission. A versioned Zenodo archive is planned upon manuscript acceptance.
+
+## Supplementary S15B external benchmark
+
+Independent reproduction of Guerrero-Rodriguez et al., DOI: https://doi.org/10.3390/hydrogen7040154.
+
+G1 V1.1 reproduces the published results within defined tolerances.
+G2 compares Guerrero against the frozen G5 using identical held-out sessions and common evaluation observations.
+
+The primary P4 comparison achieved 28.5%% lower start-up flow RMSE and 31.2%% lower integrated hydrogen-deficit RMSE.
+
+The comparison represents conditional offline reconstruction, not real-time forecasting.
+Original S15 and S15A results remain unchanged.
+
+### Reproduction commands
+
+Run from the repository root using the helsinki_hres environment after git lfs pull.
+
+```bat
+python JULICH3_S15B_GUERRERO_REPRODUCTION_V1_1.py --root . --workers 12
+python JULICH3_S15B_G2_GUERRERO_VS_G5.py --root . --lenient-history
+```
+
+To reproduce G2, retain the archived G1 V1.1 receipts and specification files unchanged. Rerun G1 in a separate workspace to preserve those pinned inputs.
+A fresh-clone S15B rerun has not yet been independently verified.

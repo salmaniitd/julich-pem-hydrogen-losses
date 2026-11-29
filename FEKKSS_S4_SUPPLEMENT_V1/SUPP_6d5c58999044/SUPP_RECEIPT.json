@@ -1,0 +1,55 @@
+{
+  "key": "6d5c589990449c87252ec5981ab0a21746c040624d0cf66ea643505572acf84f",
+  "created_utc": "2026-11-28T06:45:33.192005+00:00",
+  "extract_version": "G0-X1.0.0",
+  "supp_rows_sha256": "5599675a1d4a4384ab639e4cc1483a9b81dd96a18b9b183f748480bd32051a14",
+  "rows": 1798497,
+  "parts": 186,
+  "channels": [
+    "T_an_in_sys_C",
+    "T_an_out_sys_C",
+    "T_cat_in_sys_C",
+    "T_cat_out_sys_C",
+    "ve_cat_lpm",
+    "ve_an_lpm",
+    "T_an_in_1_C",
+    "T_cat_in_1_C",
+    "T_cat_out_1_C",
+    "U_netz_1_V",
+    "U_netz_2_V"
+  ],
+  "found_in_parts": {
+    "T_an_in_1_C": 186,
+    "T_an_in_sys_C": 186,
+    "T_an_out_sys_C": 186,
+    "T_cat_in_1_C": 186,
+    "T_cat_in_sys_C": 186,
+    "T_cat_out_1_C": 186,
+    "T_cat_out_sys_C": 186,
+    "U_netz_1_V": 186,
+    "U_netz_2_V": 186,
+    "chk_I1_A": 186,
+    "chk_T_an_out_1_C": 186,
+    "chk_h2_raw": 186,
+    "ve_an_lpm": 186,
+    "ve_cat_lpm": 186
+  },
+  "alias_unexpected": {},
+  "unit_unexpected": {},
+  "alignment": {
+    "checked": 558,
+    "skipped": 0,
+    "mismatches": 0
+  },
+  "rows_with_supp_values_not_in_v2": 0,
+  "inputs": {
+    "SYSTEM_ROWS.parquet": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d",
+    "STACK_ROWS.parquet": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e",
+    "raw_release_fingerprint": "945d0a0aefb29071129002cfecdcd3aafed6807c9c147cc564301351ad2bc13f"
+  },
+  "imputation": "none",
+  "rows_deleted": 0,
+  "raw_files_modified": false,
+  "v2_modified": false,
+  "note": "Keyed to FEKKSS_CLEAN_V2 rows (part_id, excel_row). Raw values as recorded; +/-inf set to NaN."
+}

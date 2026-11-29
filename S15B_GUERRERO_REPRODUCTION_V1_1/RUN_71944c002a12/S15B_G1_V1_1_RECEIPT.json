@@ -1,0 +1,1108 @@
+{
+  "script": "JULICH3_S15B_GUERRERO_REPRODUCTION_V1_1.py",
+  "version": "1.1.0",
+  "script_sha256": "7553dbaa0d8ea7e5a59d52f70f192b6c0c4c2f6dc46ae4a31669544f2d721bc7",
+  "train_code_version": "T1.1.0",
+  "config_hash": "71944c002a12bd24a75824ee586b8ad59f86eb4243079fc183f068ebdf1a1207",
+  "config": {
+    "raw_dir": "FEKKSS_RAW",
+    "clean_dir": "FEKKSS_CLEAN_V2",
+    "release_name": "RELEASE_31ca56cffbf4",
+    "supp_dir_name": "FEKKSS_S4_SUPPLEMENT_V1",
+    "out_dir_name": "S15B_GUERRERO_REPRODUCTION_V1_1",
+    "zip_name": "S15B_G1_V1_1_GUERRERO_REPRODUCTION_REVIEW.zip",
+    "pins": {
+      "SYSTEM_ROWS.parquet": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d",
+      "STACK_ROWS.parquet": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e",
+      "ROLE_MAPPING.csv": "c441606ec39c9fe3d326c368c8de283dc304b5cd7acac601a301846917a39171",
+      "COLUMN_DICTIONARY.csv": "fb4fa4eb7d57d1c65ad6ed68709f8c5a85a8aa25c71047c24ceccfd349684dc4",
+      "raw_release_fingerprint": "945d0a0aefb29071129002cfecdcd3aafed6807c9c147cc564301351ad2bc13f",
+      "raw_file_count": 264,
+      "v2_parts": 186
+    },
+    "supp_reuse": {
+      "dir": "SUPP_6d5c58999044",
+      "key": "6d5c589990449c87252ec5981ab0a21746c040624d0cf66ea643505572acf84f",
+      "supp_rows_sha256": "5599675a1d4a4384ab639e4cc1483a9b81dd96a18b9b183f748480bd32051a14",
+      "rows": 1798497,
+      "parts": 186,
+      "alignment_checked": 558
+    },
+    "v10_baseline": {
+      "out_dir_name": "S15B_GUERRERO_REPRODUCTION",
+      "run_dir": "RUN_5a8c8a36b567",
+      "script_sha256": "e4031468ca3b421c9c8fb7290c0e094f5e8611cff947030d03f3e757bc6afcce",
+      "config_hash": "5a8c8a36b5678d1442357f11bf87d8d53cbd90b43f8fb72e972b076c09d1bba9",
+      "reference": {
+        "N": {
+          "CS1": 13827,
+          "CS2": 13985,
+          "CS3": 13915,
+          "CS4": 3276
+        },
+        "tableA_cells_rounding_exact": "83/120",
+        "guard_I_max_A": 762.18771,
+        "beta_full": 0.011143879529635584,
+        "beta_folds": {
+          "CS1": 0.011156677202679975,
+          "CS2": 0.011147050413295168,
+          "CS3": 0.01111572276474513,
+          "CS4": 0.01114631997489419
+        },
+        "psb_loeo_common": 0.26798108104034474,
+        "psb_loeo_rows": 0.32459028346428115,
+        "mlr_s1_rows": 0.32237491326520706,
+        "mlr_s4_rows": 0.28592893020731147,
+        "phoebus_common": 14021,
+        "phoebus_ood": 4167,
+        "psb_phoebus_ood": 0.2465975084405987,
+        "hybrid_loeo": 0.15903882115992218,
+        "direct_loeo": 0.17264405950536063,
+        "hybrid_dynamic": 0.3194711092099868,
+        "pairs_hybrid_better": 19,
+        "pairs_total": 20,
+        "mean_pairwise_reduction_pct": 7.511193084012919,
+        "transition_0_10": {
+          "direct": 0.721488,
+          "hybrid": 0.740577
+        },
+        "phoebus_hybrid": 0.33922591396087476,
+        "phoebus_direct": 0.7321540091502544,
+        "phoebus_ood_direct": 1.182865317518074,
+        "y2018_rule_based_35": {
+          "PSB": 0.6193707833787622,
+          "hybrid": 1.1724647990645871,
+          "direct": 3.102407924892735
+        },
+        "y2018_published_11": {
+          "PSB": 0.5486590136145983,
+          "hybrid": 1.0244242090390416,
+          "direct": 3.0827370069318656
+        }
+      }
+    },
+    "protected_hashes": [
+      "JULICH3_S15_UNIFIED_DIGITAL_TWIN.py",
+      "results/unified_twin/S15_RECEIPT.json",
+      "results/unified_twin/SCENARIO_PLANT_RULES_P2.json",
+      "checks/S15A_TURBULENCE_ROBUSTNESS_2026-11-27.md"
+    ],
+    "s15_script_sha256": "05aa7255b122a2b6fdc8ae05b9bda77db8c96e44ed55f688d46ebcdb886c1911",
+    "header_search_rows": 80,
+    "header_key": "zeit fortlaufend",
+    "supp_channels": {
+      "T_an_in_sys_C": [
+        "temperatur anodeneintritt",
+        [
+          "tic11a/b"
+        ],
+        [
+          "°c"
+        ],
+        "S4"
+      ],
+      "T_an_out_sys_C": [
+        "temperatur anodenaustritt",
+        [
+          "ticas+12/13"
+        ],
+        [
+          "°c"
+        ],
+        "S4"
+      ],
+      "T_cat_in_sys_C": [
+        "temperatur kathodeneintritt",
+        [
+          "tic21a/b"
+        ],
+        [
+          "°c"
+        ],
+        "S4"
+      ],
+      "T_cat_out_sys_C": [
+        "temperatur kathodenaustritt",
+        [
+          "ticas+22/23"
+        ],
+        [
+          "°c"
+        ],
+        "S4"
+      ],
+      "ve_cat_lpm": [
+        "volumenstrom ve-wasser kathode",
+        [
+          "fic-26",
+          "fias-26"
+        ],
+        [
+          "l/min"
+        ],
+        "S4"
+      ],
+      "ve_an_lpm": [
+        "volumenstrom ve-wasser anode",
+        [
+          "fic-31",
+          "fias-31"
+        ],
+        [
+          "l/min"
+        ],
+        "S4"
+      ],
+      "T_an_in_1_C": [
+        "temperatur anodeneintritt stack 1",
+        [
+          "tic11a"
+        ],
+        [
+          "°c"
+        ],
+        "ALT_A_T"
+      ],
+      "T_cat_in_1_C": [
+        "temperatur kathodeneintritt stack 1",
+        [
+          "tic21a"
+        ],
+        [
+          "°c"
+        ],
+        "ALT_A_T"
+      ],
+      "T_cat_out_1_C": [
+        "temperatur kathodenaustritt stack 1",
+        [
+          "ticas+22"
+        ],
+        [
+          "°c"
+        ],
+        "ALT_A_T"
+      ],
+      "U_netz_1_V": [
+        "spannung netzteil stack 1",
+        [
+          "u_netz-1"
+        ],
+        [
+          "v"
+        ],
+        "DIAGNOSTIC"
+      ],
+      "U_netz_2_V": [
+        "spannung netzteil stack 2",
+        [
+          "u_netz-2"
+        ],
+        [
+          "v"
+        ],
+        "DIAGNOSTIC"
+      ],
+      "chk_I1_A": [
+        "strom stack 1",
+        [
+          "i_stack-1"
+        ],
+        [
+          "a"
+        ],
+        "ALIGNMENT"
+      ],
+      "chk_h2_raw": [
+        "volumenstrom h2-auslass",
+        [
+          "fi-24",
+          "fias-24"
+        ],
+        [
+          "m³/h",
+          "m3/h",
+          "l/min"
+        ],
+        "ALIGNMENT"
+      ],
+      "chk_T_an_out_1_C": [
+        "temperatur anodenaustritt stack 1",
+        [
+          "ticas+12"
+        ],
+        [
+          "°c"
+        ],
+        "ALIGNMENT"
+      ]
+    },
+    "alignment": {
+      "chk_I1_A": [
+        "SYSTEM",
+        "I1_A",
+        null,
+        "I_A_1"
+      ],
+      "chk_h2_raw": [
+        "SYSTEM",
+        "h2_out_raw",
+        null,
+        "h2_out_raw"
+      ],
+      "chk_T_an_out_1_C": [
+        "STACK",
+        "T_anode_out_C",
+        1,
+        "T_anode_out_C_1"
+      ]
+    },
+    "cs_campaigns": {
+      "CS1": [
+        "64b32677fe7b_S0",
+        "65.C_60min_1"
+      ],
+      "CS2": [
+        "89c7c86a0216_S0",
+        "65.C_60min_2"
+      ],
+      "CS3": [
+        "749469483123_S0",
+        "65.C_60min_3"
+      ],
+      "CS4": [
+        "5a376eb4ca61_S0",
+        "65.C_60min_4"
+      ]
+    },
+    "phoebus_candidates": {
+      "PHOEBUS-1": [
+        "8aa8f2ae37e8_S0",
+        "PHOEBUS-1"
+      ],
+      "PHOEBUS-2": [
+        "5abbe5cf763e_S0",
+        "PHOEBUS-2"
+      ]
+    },
+    "year_2018_prefix": "2018",
+    "min_total_current_A": 5.0,
+    "min_target_m3h": -0.02,
+    "dt_tolerance_frac": 0.25,
+    "gas_unit_factor_to_m3h": {
+      "m³/h": 1.0,
+      "m3/h": 1.0,
+      "l/min": 0.06
+    },
+    "readings": [
+      {
+        "id": "A_published",
+        "current_op": "gt",
+        "target_floor": true,
+        "n_population": "S4"
+      },
+      {
+        "id": "B_current_ge",
+        "current_op": "ge",
+        "target_floor": true,
+        "n_population": "S4"
+      },
+      {
+        "id": "C_S1_population",
+        "current_op": "gt",
+        "target_floor": true,
+        "n_population": "S1"
+      },
+      {
+        "id": "D_no_target_floor",
+        "current_op": "gt",
+        "target_floor": false,
+        "n_population": "S4"
+      }
+    ],
+    "start_exclusion": {
+      "cut_s": 100.0,
+      "first_rows": 48,
+      "first_eligible_rows": 43,
+      "pressure_bar": 2.4,
+      "after_on_s": 86.0,
+      "preference": [
+        "H1a_ELAPSED_GE_100S",
+        "H1b_FIRST_48_DATA_ROWS",
+        "H1c_RELATIVE_100S"
+      ],
+      "hypotheses": {
+        "NONE_V1_0": "no start-up exclusion (V1.0 population)",
+        "H1a_ELAPSED_GE_100S": "exclude rows whose recorded elapsed time ('Zeit fortlaufend') is < 100 s; excluded rows are not usable as window history",
+        "H1b_FIRST_48_DATA_ROWS": "exclude the first 48 data rows of each worksheet (fixed import offset)",
+        "H1c_RELATIVE_100S": "exclude rows recorded < 100 s after the first data row of the worksheet",
+        "H2_FIRST_43_ELIGIBLE": "exclude the first 43 model-eligible rows (pure count match)",
+        "H3_MEAN_PRESSURE_GE_2P4BAR": "exclude rows whose mean S4 pressure is < 2.4 bar (pressurisation)",
+        "H5_86S_AFTER_SWITCH_ON": "exclude rows < 86 s after the first model-eligible row (stabilisation after start)",
+        "H6_TARGETS_ONLY_AFTER_100S": "exclude rows with elapsed time < 100 s as TARGETS only; they remain usable as window history"
+      }
+    },
+    "s4_fixed": [
+      "I1_A",
+      "I2_A",
+      "u_stack_V_1",
+      "u_stack_V_2"
+    ],
+    "s4_pressure": [
+      "p_anode_sys_bar",
+      "p_cathode_sys_bar",
+      "p_anode1_bar",
+      "p_cathode1_bar"
+    ],
+    "temperature_sets": {
+      "SYSTEM": [
+        "T_an_in_sys_C",
+        "T_an_out_sys_C",
+        "T_cat_in_sys_C",
+        "T_cat_out_sys_C"
+      ],
+      "ALT_A_T": [
+        "T_an_in_1_C",
+        "T_anode_out_C_1",
+        "T_cat_in_1_C",
+        "T_cat_out_1_C"
+      ]
+    },
+    "water_sets": {
+      "VE_MAKEUP": [
+        "ve_cat_lpm",
+        "ve_an_lpm"
+      ],
+      "CIRCULATION_STACK1": [
+        "flow_cathode_lpm_1",
+        "flow_anode_lpm_1"
+      ],
+      "CIRCULATION_BOTH": [
+        "flow_cathode_sum_lpm",
+        "flow_anode_sum_lpm"
+      ],
+      "CONTROLLER_TOTAL": [
+        "flow_cathode_ctrl_lpm",
+        "flow_anode_ctrl_lpm"
+      ]
+    },
+    "spec": {
+      "dt_nominal_s": 2.0,
+      "models": {
+        "hybrid": {
+          "history_s": 30.0,
+          "hidden": 64,
+          "residual": true
+        },
+        "direct": {
+          "history_s": 60.0,
+          "hidden": 64,
+          "residual": false
+        }
+      },
+      "dropout": 0.1,
+      "epochs": 40,
+      "batch": 256,
+      "lr": 0.001,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "grad_threshold": 1.0,
+      "lstm_layers": 1,
+      "loss": "half_mse",
+      "l2": 0.0001,
+      "shuffle": "once",
+      "drop_last": true,
+      "response_scaling": "none",
+      "init": "matlab_default",
+      "clip_method": "l2norm_per_learnable",
+      "seeds": [
+        20260811,
+        20260812,
+        20260813,
+        20260814,
+        20260815
+      ]
+    },
+    "alt1": {
+      "policy": "if_primary_fails",
+      "response_scaling": "zscore",
+      "shuffle": "every_epoch",
+      "l2": 0.0
+    },
+    "dynamics": {
+      "d60_window_s": 60.0,
+      "regime_pct": [
+        50.0,
+        90.0
+      ],
+      "transition_mad_k": 20.0,
+      "transition_pct": 99.9,
+      "refractory_s": 300.0,
+      "intervals_s": [
+        0.0,
+        10.0,
+        30.0,
+        60.0,
+        120.0
+      ]
+    },
+    "quantile_method": "hazen",
+    "tableA_decimals": {
+      "total_current_A": 2,
+      "mean_stack_voltage_V": 2,
+      "mean_temperature_C": 2,
+      "mean_pressure_bar": 2,
+      "total_water_flow_lpm": 4,
+      "h2_flow_m3h": 3
+    },
+    "t2018": {
+      "min_rows_above_5A": 300,
+      "median_dt_range_s": [
+        1.9,
+        2.1
+      ],
+      "families": [
+        [
+          "upto_2a",
+          "High-current"
+        ],
+        [
+          "pressure-control",
+          "Pressure-control"
+        ],
+        [
+          "temperature-control",
+          "Temperature-control (not in Guerrero families)"
+        ],
+        [
+          "heating-up",
+          "Heating-up (not in Guerrero families)"
+        ],
+        [
+          "emergency-stop",
+          "Emergency-stop (not in Guerrero families)"
+        ],
+        [
+          "startup-phase",
+          "Manual"
+        ]
+      ],
+      "restricted_pool_note": "folder-named Feb-Apr 2018 campaigns of the three Guerrero families"
+    },
+    "y2018_published_set": [
+      [
+        "2018-02-07",
+        "Manual"
+      ],
+      [
+        "2018-02-16",
+        "Manual"
+      ],
+      [
+        "2018-02-19",
+        "Manual"
+      ],
+      [
+        "2018-02-22",
+        "Manual"
+      ],
+      [
+        "2018-02-20",
+        "High-current"
+      ],
+      [
+        "2018-02-21",
+        "High-current"
+      ],
+      [
+        "2018-02-23",
+        "Pressure-control"
+      ],
+      [
+        "2018-02-26",
+        "Pressure-control"
+      ],
+      [
+        "2018-02-27",
+        "Pressure-control"
+      ],
+      [
+        "2018-02-28",
+        "Pressure-control"
+      ],
+      [
+        "2018-03-07",
+        "Pressure-control"
+      ]
+    ],
+    "fig10a_psb_digitised": {
+      "2018-02-07": 0.2887,
+      "2018-02-16": 0.1961,
+      "2018-02-19": 0.4837,
+      "2018-02-22": 0.0996,
+      "2018-02-20": 0.2436,
+      "2018-02-21": 0.2492,
+      "2018-02-23": 0.5971,
+      "2018-02-26": 0.5323,
+      "2018-02-27": 1.8223,
+      "2018-02-28": 0.8132,
+      "2018-03-07": 0.6927
+    },
+    "fig10a_clipped_at_axis": [
+      "2018-02-22"
+    ],
+    "fig10a_digitisation_rel": 0.01,
+    "phoebus_rule": {
+      "common_targets": 13978,
+      "tol_common_frac": 0.01,
+      "ood_targets": 4167,
+      "tol_ood_frac": 0.02
+    },
+    "deterministic_gate": {
+      "policy": "require_pass"
+    },
+    "published": {
+      "N": {
+        "CS1": 13784,
+        "CS2": 13942,
+        "CS3": 13871,
+        "CS4": 3233
+      },
+      "tableA": {
+        "CS1": {
+          "total_current_A": [
+            37.35,
+            38.23,
+            67.46,
+            560.33,
+            762.19
+          ],
+          "mean_stack_voltage_V": [
+            41.37,
+            41.38,
+            42.16,
+            49.59,
+            49.71
+          ],
+          "mean_temperature_C": [
+            26.13,
+            50.06,
+            65.08,
+            65.3,
+            65.69
+          ],
+          "mean_pressure_bar": [
+            2.42,
+            4.45,
+            4.46,
+            4.48,
+            4.78
+          ],
+          "total_water_flow_lpm": [
+            -0.0017,
+            0.0028,
+            0.0054,
+            1.1958,
+            3.5236
+          ],
+          "h2_flow_m3h": [
+            0.0,
+            0.388,
+            0.73,
+            6.429,
+            8.547
+          ]
+        },
+        "CS2": {
+          "total_current_A": [
+            65.92,
+            66.8,
+            67.68,
+            583.71,
+            745.49
+          ],
+          "mean_stack_voltage_V": [
+            42.01,
+            42.09,
+            42.3,
+            49.6,
+            49.77
+          ],
+          "mean_temperature_C": [
+            25.28,
+            48.96,
+            64.76,
+            65.4,
+            65.85
+          ],
+          "mean_pressure_bar": [
+            2.53,
+            4.45,
+            4.46,
+            4.48,
+            4.77
+          ],
+          "total_water_flow_lpm": [
+            -0.0021,
+            0.002,
+            0.3473,
+            1.2145,
+            2.9579
+          ],
+          "h2_flow_m3h": [
+            0.0,
+            0.634,
+            0.761,
+            6.584,
+            8.457
+          ]
+        },
+        "CS3": {
+          "total_current_A": [
+            66.14,
+            66.8,
+            67.68,
+            574.91,
+            740.43
+          ],
+          "mean_stack_voltage_V": [
+            42.02,
+            42.1,
+            42.25,
+            49.56,
+            49.79
+          ],
+          "mean_temperature_C": [
+            26.85,
+            50.22,
+            64.44,
+            65.44,
+            65.76
+          ],
+          "mean_pressure_bar": [
+            2.42,
+            4.44,
+            4.46,
+            4.48,
+            4.94
+          ],
+          "total_water_flow_lpm": [
+            -0.001,
+            0.0031,
+            0.4504,
+            1.4095,
+            2.5747
+          ],
+          "h2_flow_m3h": [
+            0.0,
+            0.637,
+            0.767,
+            6.591,
+            8.366
+          ]
+        },
+        "CS4": {
+          "total_current_A": [
+            66.14,
+            66.58,
+            67.24,
+            736.67,
+            748.56
+          ],
+          "mean_stack_voltage_V": [
+            41.99,
+            42.05,
+            42.13,
+            49.76,
+            49.83
+          ],
+          "mean_temperature_C": [
+            24.06,
+            30.37,
+            64.0,
+            65.48,
+            65.64
+          ],
+          "mean_pressure_bar": [
+            2.4,
+            3.59,
+            4.46,
+            4.48,
+            4.73
+          ],
+          "total_water_flow_lpm": [
+            -0.0009,
+            0.0016,
+            0.4087,
+            1.7933,
+            3.0555
+          ],
+          "h2_flow_m3h": [
+            0.001,
+            0.63,
+            0.752,
+            8.247,
+            8.513
+          ]
+        }
+      },
+      "guard_I_max_A": 762.188,
+      "guard_I_min_A_tableA1": 37.35,
+      "beta_full": 0.011178,
+      "beta_fold_range": [
+        0.011161,
+        0.011187
+      ],
+      "psb_loeo_rmse_derived": 0.266829268292683,
+      "psb_loeo_rmse_derived_interval": [
+        0.26593673965936737,
+        0.26772616136919314
+      ],
+      "mlr_s1_rmse": 0.264,
+      "mlr_s4_rmse": 0.246,
+      "phoebus_common": 13978,
+      "phoebus_ood": 4167,
+      "psb_phoebus_ood_rmse": 0.237,
+      "hybrid_loeo_rmse": 0.156,
+      "direct_loeo_rmse": 0.172,
+      "hybrid_dynamic_rmse": 0.317,
+      "pairs_hybrid_better": 20,
+      "pairs_total": 20,
+      "mean_pairwise_reduction_pct": 10.4,
+      "transition_0_10": {
+        "direct": 0.706,
+        "hybrid": 0.794
+      },
+      "phoebus_hybrid": 0.361,
+      "phoebus_direct": 0.931,
+      "phoebus_ood_direct": 1.559,
+      "t2018": {
+        "psb": 0.547,
+        "hybrid": 1.344,
+        "direct": 3.257,
+        "campaigns": 11,
+        "families": {
+          "Manual": 4,
+          "High-current": 2,
+          "Pressure-control": 5
+        }
+      },
+      "inflation_2018": {
+        "psb": 2.05,
+        "hybrid": 8.64,
+        "direct": 18.94
+      }
+    },
+    "tolerances": {
+      "N_abs": 5,
+      "N_rel_pass": 0.001,
+      "N_rel_warn": 0.005,
+      "quantile_rel": 0.005,
+      "quantile_abs": {
+        "total_current_A": 0.01,
+        "mean_stack_voltage_V": 0.01,
+        "mean_temperature_C": 0.01,
+        "mean_pressure_bar": 0.01,
+        "total_water_flow_lpm": 0.001,
+        "h2_flow_m3h": 0.002
+      },
+      "guard_abs_A": 0.01,
+      "beta_abs": 1e-05,
+      "deterministic_rmse_rel": 0.02,
+      "hybrid_rmse_rel": 0.15,
+      "direct_rmse_rel": 0.15,
+      "dynamic_rmse_rel": 0.2,
+      "pairs_min": 18,
+      "phoebus_hybrid_rel": 0.2,
+      "phoebus_direct_rel": 0.3,
+      "phoebus_ood_direct_rel": 0.3
+    },
+    "infer_batch": 65536,
+    "fig_dpi": 300
+  },
+  "created_utc": "2026-11-28T08:31:29.332994+00:00",
+  "runtime_s": 826.7,
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "pyarrow": "23.0.1",
+    "device": "cuda",
+    "openpyxl": "3.1.5",
+    "torch": "2.4.1+cu124",
+    "matplotlib": "3.10.9",
+    "cuda_available": true,
+    "cuda_version": "12.4",
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "env_notes": [
+      "MKL_THREADING_LAYER=SEQUENTIAL already set",
+      "MKL_NUM_THREADS=1 already set",
+      "OMP_NUM_THREADS=1 already set"
+    ],
+    "env_values": {
+      "MKL_THREADING_LAYER": "SEQUENTIAL",
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "KMP_DUPLICATE_LIB_OK": null,
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+    },
+    "preflight": {
+      "numpy": "1.26.4",
+      "np_matmul_trace": 131.66999019735613,
+      "np_lstsq": 0.9999999999999994,
+      "pandas": "2.2.3",
+      "pyarrow": "23.0.1",
+      "openpyxl": "3.1.5",
+      "torch": "2.4.1+cu124",
+      "torch_cpu_matmul": -1031.136962890625,
+      "torch_cpu_lstm": -1.234080195426941,
+      "torch_cuda_matmul": -990.524658203125,
+      "torch_cuda_lstm": 0.2770520746707916,
+      "matplotlib": "3.10.9",
+      "seconds": 3.0,
+      "status": "PASS"
+    },
+    "s15_script_matches_pin": true
+  },
+  "inputs": {
+    "v2": {
+      "SYSTEM_ROWS.parquet": {
+        "sha256": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d",
+        "pin": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d",
+        "release_complete_sha256": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d",
+        "match": true
+      },
+      "STACK_ROWS.parquet": {
+        "sha256": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e",
+        "pin": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e",
+        "release_complete_sha256": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e",
+        "match": true
+      },
+      "ROLE_MAPPING.csv": {
+        "sha256": "c441606ec39c9fe3d326c368c8de283dc304b5cd7acac601a301846917a39171",
+        "pin": "c441606ec39c9fe3d326c368c8de283dc304b5cd7acac601a301846917a39171",
+        "release_complete_sha256": null,
+        "match": true
+      },
+      "COLUMN_DICTIONARY.csv": {
+        "sha256": "fb4fa4eb7d57d1c65ad6ed68709f8c5a85a8aa25c71047c24ceccfd349684dc4",
+        "pin": "fb4fa4eb7d57d1c65ad6ed68709f8c5a85a8aa25c71047c24ceccfd349684dc4",
+        "release_complete_sha256": null,
+        "match": true
+      }
+    },
+    "raw": {
+      "files_found": 264,
+      "release_fingerprint": "945d0a0aefb29071129002cfecdcd3aafed6807c9c147cc564301351ad2bc13f",
+      "expected_fingerprint": "945d0a0aefb29071129002cfecdcd3aafed6807c9c147cc564301351ad2bc13f",
+      "expected_files": 264,
+      "hash_seconds": 0.3,
+      "fingerprint_match": true,
+      "count_match": true,
+      "v2_sources_checked": 186,
+      "v2_sources_mismatch": []
+    }
+  },
+  "supplement": {
+    "dir": "D:\\JULICH_REPRO_TEST\\FEKKSS_S4_SUPPLEMENT_V1\\SUPP_6d5c58999044",
+    "key": "6d5c589990449c87252ec5981ab0a21746c040624d0cf66ea643505572acf84f",
+    "supp_rows_sha256": "5599675a1d4a4384ab639e4cc1483a9b81dd96a18b9b183f748480bd32051a14",
+    "reused": true,
+    "alignment": {
+      "checked": 558,
+      "skipped": 0,
+      "mismatches": 0
+    },
+    "rows": 1798497
+  },
+  "v10_baseline": {
+    "dir": "D:\\JULICH_REPRO_TEST\\S15B_GUERRERO_REPRODUCTION\\RUN_5a8c8a36b567",
+    "found": true,
+    "files": {
+      "S15B_G1_RECEIPT.json": "8838be9d8497619a68013c0515f6c6c7355b7621ca5bf72eac3e033a23b70cc9",
+      "G1_ANCHORS.csv": "3d7a83987fdf0357239e83a3d2968060e376c8d4b0101a2ee53b2352deadf2b2",
+      "R1_MACRO_SUMMARY.csv": "6b8379f28ad6933495359325d2bee678c2383c4fd3321c69af001703aea41a5c",
+      "R1_PAIRED_FOLD_SEED.csv": "9c7fba18ec47ae81839dbb56fcf9530bcbabb6711a77a2a509b07bdfcf9c3e2a",
+      "R1_LOEO_PREDICTIONS_ENSEMBLE.csv.gz": "670ea9aae414b110dcd49543ddab6b232002eae75922cb0dea8fd607d73a3394",
+      "R1_2018_METRICS.csv": "1645f418d4ec7809e44670b7b09d276d4c5bb3a45a0379c624254e6a69a7ce6d",
+      "R1_PHOEBUS_METRICS.csv": "83ec6c53631f9efed689af8bd178c53ec75ad6f0ff0d2ac27346d35844fd59cc",
+      "R0_TABLE_A_COMPARISON.csv": "e8dee7fa5dde23601fddb2ca471a654c4e74724d6b0c4194271274de144c80a0",
+      "G1_LABELS.json": "7933e0973cb8ade67dd816b72b7bc6719636f756733b700d07c3eff14170d640"
+    },
+    "provenance_ok": true,
+    "crosscheck": {
+      "D1_CS1": true,
+      "D1_CS2": true,
+      "D1_CS3": true,
+      "D1_CS4": true,
+      "D4_beta_full": true,
+      "S1_hybrid_LOEO": true,
+      "S2_direct_LOEO": true,
+      "D6_MLR_S1": true,
+      "D6_MLR_S4": true
+    },
+    "ensemble_predictions": "D:\\JULICH_REPRO_TEST\\S15B_GUERRERO_REPRODUCTION\\RUN_5a8c8a36b567\\R1_LOEO_PREDICTIONS_ENSEMBLE.csv.gz",
+    "source": "V1.0 run folder (read-only) cross-checked against the embedded reviewed values"
+  },
+  "start_rule_selection": {
+    "accepted": [
+      "H1a_ELAPSED_GE_100S",
+      "H1b_FIRST_48_DATA_ROWS"
+    ],
+    "adopted": "H1a_ELAPSED_GE_100S",
+    "identified": true,
+    "aliases": [
+      "H1b_FIRST_48_DATA_ROWS"
+    ],
+    "rule": "accept if all four published CS counts AND the published PHOEBUS common/OOD counts are reproduced exactly; adopt the first accepted hypothesis in the pre-declared preference order",
+    "status": "IDENTIFIED_POST_HOC_BY_COUNTS",
+    "mechanism_note": "Count-equivalent aliases cannot be distinguished on CS1-CS4/PHOEBUS (identical row sets); the physical mechanism (elapsed-time cut vs fixed import offset) is NOT VERIFIABLE without the authors' code."
+  },
+  "decision": {
+    "temp_set": "SYSTEM",
+    "water_set": "VE_MAKEUP",
+    "reading": "A_published",
+    "rule": "first combination passing D1 counts and D2 temperature + water distributions",
+    "beta_population": "E4",
+    "start_rule": "H1a_ELAPSED_GE_100S"
+  },
+  "deterministic_gate": {
+    "status": "PASS",
+    "reasons": [],
+    "policy": "require_pass",
+    "forced_training": false,
+    "training_allowed": true,
+    "anchors_checked": {
+      "D1_CS1": "PASS",
+      "D1_CS2": "PASS",
+      "D1_CS3": "PASS",
+      "D1_CS4": "PASS",
+      "D3_guard_Imax": "PASS",
+      "D4_beta_full": "PASS",
+      "D5_PSB_LOEO": "PASS",
+      "D6_MLR_S1": "PASS",
+      "D6_MLR_S4": "PASS",
+      "D7_PHOEBUS_identification": "PASS",
+      "D8_PSB_PHOEBUS_OOD": "PASS",
+      "D9_PSB_2018": "PASS"
+    }
+  },
+  "labels": {
+    "G1_POPULATION": "MATCHES_PUBLISHED_DESCRIPTORS",
+    "G1_DETERMINISTIC": "REPRODUCED_WITHIN_TOLERANCE",
+    "G1_STOCHASTIC": "CONSISTENT",
+    "G1_TRANSFER": {
+      "PHOEBUS": "IDENTIFIED_BY_COUNT_RULE",
+      "PHOEBUS_S6": "PASS",
+      "PHOEBUS_S7": "PASS",
+      "Y2018_campaign_set": "IDENTIFIED_FROM_FIGURE_10A_LABELS",
+      "Y2018_candidate_pool_of_14": "NOT_VERIFIABLE (composition and the absence of eligible files such as 2018-03-06 are not explained in the paper)",
+      "Y2018_ordering": "PASS"
+    },
+    "PROTOCOL_IDENTIFICATION": {
+      "start_rule": "H1a_ELAPSED_GE_100S",
+      "status": "IDENTIFIED_POST_HOC_BY_COUNTS",
+      "count_equivalent_aliases": [
+        "H1b_FIRST_48_DATA_ROWS"
+      ],
+      "mechanism": "Count-equivalent aliases cannot be distinguished on CS1-CS4/PHOEBUS (identical row sets); the physical mechanism (elapsed-time cut vs fixed import offset) is NOT VERIFIABLE without the authors' code.",
+      "disclosure": "rule formulated after V1.0 (post hoc); confirmed by anchors not used to formulate it"
+    },
+    "ROW_LEVEL_IDENTITY": "NOT_VERIFIABLE (authors' row lists unavailable)",
+    "DETERMINISTIC_GATE": "PASS",
+    "HARD_TESTS": "PASS",
+    "G2_GATE": "ELIGIBLE_PENDING_INDEPENDENT_REVIEW",
+    "wording": "independent PyTorch reimplementation; published population descriptors matched (counts exact; not a row-level identity proof); deterministic components reproduced within pre-registered tolerances; stochastic results consistent with the published values within pre-registered tolerances",
+    "never_claimed": "exact (row-by-row or numerical) reproduction of Guerrero's MATLAB results"
+  },
+  "figures": [
+    "FIG_V11_1_START_WINDOW.png",
+    "FIG_V11_2_HYPOTHESIS_REGISTER.png",
+    "FIG_V11_3_V10_V11_PUBLISHED.png",
+    "FIG_V11_4_2018_FIG10A_PSB.png",
+    "FIG_G1_1_ANCHORS.png",
+    "FIG_G1_2_PAIRED_FOLD_SEED.png",
+    "FIG_G1_3_TRANSITION_EXAMPLE.png",
+    "FIG_G1_4_PHOEBUS.png"
+  ],
+  "trained": true,
+  "tests": [
+    {
+      "name": "frozen_input_pins",
+      "status": "PASS",
+      "detail": "V2 tables and reports match pins"
+    },
+    {
+      "name": "raw_release_fingerprint",
+      "status": "PASS",
+      "detail": "264 files; 186 V2 sources verified"
+    },
+    {
+      "name": "supplement_reused_and_verified",
+      "status": "PASS",
+      "detail": "13/13 checks; SHA 5599675a1d4a4384; alignment {'checked': 558, 'skipped': 0, 'mismatches': 0}; 1798497 rows keyed identically to V2"
+    },
+    {
+      "name": "v10_baseline_provenance",
+      "status": "PASS",
+      "detail": "found=True, provenance_ok=True, crosscheck_ok=True"
+    },
+    {
+      "name": "campaign_identity_cs_phoebus",
+      "status": "PASS",
+      "detail": "{\"CS1\": \"64b32677fe7b_S0\", \"CS2\": \"89c7c86a0216_S0\", \"CS3\": \"749469483123_S0\", \"CS4\": \"5a376eb4ca61_S0\", \"PHOEBUS-1\": \"8aa8f2ae37e8_S0\", \"PHOEBUS-2\": \"5abbe5cf763e_S0\"}"
+    },
+    {
+      "name": "guerrero_target_equals_v2_target_cs_phoebus",
+      "status": "PASS",
+      "detail": "Eq. 1 (recorded label) and V2 conversion identical on every CS/PHOEBUS row"
+    },
+    {
+      "name": "window_rows_all_eligible_and_contiguous",
+      "status": "PASS",
+      "detail": "484336 windows checked, 0 invalid"
+    },
+    {
+      "name": "start_rule_removes_only_startup_rows_and_no_history_leak",
+      "status": "PASS",
+      "detail": "removed rows at/after the cut: 0; windows using a removed row: 0"
+    },
+    {
+      "name": "causality_probe_hybrid",
+      "status": "PASS",
+      "detail": "{\"model\": \"hybrid\", \"windows\": 16, \"future_rows_perturbed_prediction_unchanged\": true, \"present_row_perturbed_prediction_changed\": true, \"status\": \"PASS\"}"
+    },
+    {
+      "name": "causality_probe_direct",
+      "status": "PASS",
+      "detail": "{\"model\": \"direct\", \"windows\": 16, \"future_rows_perturbed_prediction_unchanged\": true, \"present_row_perturbed_prediction_changed\": true, \"status\": \"PASS\"}"
+    },
+    {
+      "name": "guard_hybrid_equals_psb_outside_support",
+      "status": "PASS",
+      "detail": "0 rows differ"
+    },
+    {
+      "name": "protected_files_unchanged_incl_v10_results_and_supplement",
+      "status": "PASS",
+      "detail": "created 0, modified 0, deleted 0"
+    },
+    {
+      "name": "frozen_s15_s15a_hashes_unchanged",
+      "status": "PASS",
+      "detail": "{\"JULICH3_S15_UNIFIED_DIGITAL_TWIN.py\": \"05aa7255b122\", \"results/unified_twin/S15_RECEIPT.json\": \"4582258e09e1\", \"results/unified_twin/SCENARIO_PLANT_RULES_P2.json\": \"49f99b378600\", \"checks/S15A_TURBULENCE_ROBUSTNESS_2026-11-27.md\": \"c8ff464719fa\"}"
+    }
+  ],
+  "protected": {
+    "unchanged": true,
+    "files_checked": 1370,
+    "n_created": 0,
+    "n_modified": 0,
+    "n_deleted": 0
+  },
+  "status_lines": "HEALTH_INDEX = NOT_ESTABLISHED; SOH = NOT_ESTABLISHED; RUL_STATUS = NOT_IDENTIFIABLE_FROM_AVAILABLE_DATA"
+}

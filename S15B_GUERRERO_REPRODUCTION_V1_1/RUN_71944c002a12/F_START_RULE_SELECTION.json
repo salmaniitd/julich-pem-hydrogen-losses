@@ -1,0 +1,14 @@
+{
+  "accepted": [
+    "H1a_ELAPSED_GE_100S",
+    "H1b_FIRST_48_DATA_ROWS"
+  ],
+  "adopted": "H1a_ELAPSED_GE_100S",
+  "identified": true,
+  "aliases": [
+    "H1b_FIRST_48_DATA_ROWS"
+  ],
+  "rule": "accept if all four published CS counts AND the published PHOEBUS common/OOD counts are reproduced exactly; adopt the first accepted hypothesis in the pre-declared preference order",
+  "status": "IDENTIFIED_POST_HOC_BY_COUNTS",
+  "mechanism_note": "Count-equivalent aliases cannot be distinguished on CS1-CS4/PHOEBUS (identical row sets); the physical mechanism (elapsed-time cut vs fixed import offset) is NOT VERIFIABLE without the authors' code."
+}

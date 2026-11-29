@@ -1,0 +1,144 @@
+{
+  "static": {
+    "kind": "faraday_static",
+    "alpha": 0.9949038429514776,
+    "is_NOT_faradaic_efficiency": true
+  },
+  "storage": {
+    "kind": "faraday_storage",
+    "index": 0,
+    "deriv_window_s": 4.0,
+    "gas_T_mode": "stack_outlet",
+    "alpha": 0.9996077364963313,
+    "beta": 0.013167136579024206,
+    "V_m3": 0.013172303592982978,
+    "V_plausible": true,
+    "train_rmse": 0.37126494733156556,
+    "D_train_sd": 29.920366553779584,
+    "D_train_abs_p99": 118.23303268432615,
+    "grid_scores": [
+      {
+        "index": 0,
+        "deriv_window_s": 4.0,
+        "gas_T_mode": "stack_outlet",
+        "alpha": 0.9996077364963313,
+        "beta": 0.013167136579024206,
+        "V_m3": 0.013172303592982978,
+        "V_plausible": true,
+        "train_rmse": 0.37126494733156556,
+        "D_train_sd": 29.920366553779584,
+        "D_train_abs_p99": 118.23303268432615
+      },
+      {
+        "index": 1,
+        "deriv_window_s": 4.0,
+        "gas_T_mode": "constant_298K",
+        "alpha": 0.9998030718752806,
+        "beta": 0.011559022276469252,
+        "V_m3": 0.011561299021404858,
+        "V_plausible": true,
+        "train_rmse": 0.37191502825204786,
+        "D_train_sd": 33.98365870670458,
+        "D_train_abs_p99": 134.0473840332031
+      },
+      {
+        "index": 2,
+        "deriv_window_s": 10.0,
+        "gas_T_mode": "stack_outlet",
+        "alpha": 0.9996567421062464,
+        "beta": 0.014146019795022939,
+        "V_m3": 0.014150877195323772,
+        "V_plausible": true,
+        "train_rmse": 0.3981181449934635,
+        "D_train_sd": 25.522297840729472,
+        "D_train_abs_p99": 108.06338653564391
+      },
+      {
+        "index": 3,
+        "deriv_window_s": 10.0,
+        "gas_T_mode": "constant_298K",
+        "alpha": 0.9998541814852139,
+        "beta": 0.012398837548865603,
+        "V_m3": 0.012400645792617472,
+        "V_plausible": true,
+        "train_rmse": 0.39938490206884614,
+        "D_train_sd": 28.9478156807947,
+        "D_train_abs_p99": 121.31601806640576
+      },
+      {
+        "index": 4,
+        "deriv_window_s": 20.0,
+        "gas_T_mode": "stack_outlet",
+        "alpha": 0.9994792859263102,
+        "beta": 0.014741021823362201,
+        "V_m3": 0.014748701679895575,
+        "V_plausible": true,
+        "train_rmse": 0.4274274231295284,
+        "D_train_sd": 22.46886450496993,
+        "D_train_abs_p99": 98.76137329101512
+      },
+      {
+        "index": 5,
+        "deriv_window_s": 20.0,
+        "gas_T_mode": "constant_298K",
+        "alpha": 0.9996731922281972,
+        "beta": 0.012909879160843263,
+        "V_m3": 0.012914099588954769,
+        "V_plausible": true,
+        "train_rmse": 0.4289931099945579,
+        "D_train_sd": 25.449013631165336,
+        "D_train_abs_p99": 110.8892361450195
+      },
+      {
+        "index": 6,
+        "deriv_window_s": 30.0,
+        "gas_T_mode": "stack_outlet",
+        "alpha": 0.9992896690180284,
+        "beta": 0.014998915036740787,
+        "V_m3": 0.015009576804171072,
+        "V_plausible": true,
+        "train_rmse": 0.4534013021823036,
+        "D_train_sd": 20.45886462823454,
+        "D_train_abs_p99": 92.91612518310538
+      },
+      {
+        "index": 7,
+        "deriv_window_s": 30.0,
+        "gas_T_mode": "constant_298K",
+        "alpha": 0.9994689738811627,
+        "beta": 0.01311784636839472,
+        "V_m3": 0.01312481598848954,
+        "V_plausible": true,
+        "train_rmse": 0.45508838996504825,
+        "D_train_sd": 23.16277435420844,
+        "D_train_abs_p99": 103.9596160888671
+      },
+      {
+        "index": 8,
+        "deriv_window_s": 60.0,
+        "gas_T_mode": "stack_outlet",
+        "alpha": 0.9989500283393662,
+        "beta": 0.015351257235000138,
+        "V_m3": 0.015367392561687744,
+        "V_plausible": true,
+        "train_rmse": 0.5049292025839248,
+        "D_train_sd": 16.69663938744915,
+        "D_train_abs_p99": 73.83932235717766
+      },
+      {
+        "index": 9,
+        "deriv_window_s": 60.0,
+        "gas_T_mode": "constant_298K",
+        "alpha": 0.9991092762029112,
+        "beta": 0.013412271142341553,
+        "V_m3": 0.013424228422054632,
+        "V_plausible": true,
+        "train_rmse": 0.5061982664978828,
+        "D_train_sd": 18.90396032310174,
+        "D_train_abs_p99": 82.06464309692379
+      }
+    ],
+    "is_NOT_faradaic_efficiency": true,
+    "volume_is_effective_not_measured": true
+  }
+}

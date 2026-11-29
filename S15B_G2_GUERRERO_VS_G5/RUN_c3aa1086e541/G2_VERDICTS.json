@@ -1,0 +1,28 @@
+{
+  "A_E1_RMSE": {
+    "decision": "G5_LOWER_ERROR",
+    "delta_Guerrero_minus_G5": 0.18674325365062616,
+    "holm_p": 0.0014992503748125937,
+    "simultaneous_CI": [
+      0.08240575864423165,
+      0.312446135353429
+    ],
+    "positive_years": 4,
+    "negative_years": 1,
+    "delta_without_2020": 0.22502465061422416,
+    "scope": "conditional offline reconstruction; unequal temporal information; no equivalence claim"
+  },
+  "B_E0F_DEFICIT_RMSE": {
+    "decision": "G5_LOWER_ERROR",
+    "delta_Guerrero_minus_G5": 0.010253002391741869,
+    "holm_p": 0.0009995002498750624,
+    "simultaneous_CI": [
+      0.005070105636351665,
+      0.015513601625427847
+    ],
+    "positive_years": 5,
+    "negative_years": 0,
+    "delta_without_2020": 0.010191287500589275,
+    "scope": "conditional offline reconstruction; unequal temporal information; no equivalence claim"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "temp_set": "SYSTEM",
+  "water_set": "VE_MAKEUP",
+  "reading": "A_published",
+  "rule": "first combination passing D1 counts and D2 temperature + water distributions",
+  "beta_population": "E4",
+  "start_rule": "H1a_ELAPSED_GE_100S",
+  "r0_verdict": {
+    "D1": "PASS",
+    "D2": {
+      "total_current_A": "PASS",
+      "mean_stack_voltage_V": "PASS",
+      "mean_temperature_C": "PASS",
+      "mean_pressure_bar": "PASS",
+      "total_water_flow_lpm": "PASS",
+      "h2_flow_m3h": "PASS"
+    },
+    "D3": "PASS",
+    "counts_exact": "4/4",
+    "tableA_cells_rounding_exact": "118/120",
+    "G1_POPULATION": "MATCHES_PUBLISHED_DESCRIPTORS",
+    "row_level_identity": "NOT_VERIFIABLE (authors' row lists unavailable)"
+  },
+  "guard": {
+    "I_max_A": 762.18771,
+    "I_min_A": 37.35378,
+    "published_I_max_A": 762.188,
+    "published_I_min_A_tableA1": 37.35,
+    "status": "PASS"
+  }
+}

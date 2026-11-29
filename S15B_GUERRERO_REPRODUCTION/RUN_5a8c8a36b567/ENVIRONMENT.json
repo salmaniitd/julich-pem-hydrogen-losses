@@ -1,0 +1,15 @@
+{
+  "python": "3.11.18",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "pyarrow": "23.0.1",
+  "device": "cuda",
+  "openpyxl": "3.1.5",
+  "torch": "2.4.1+cu124",
+  "matplotlib": "3.10.9",
+  "cuda_available": true,
+  "cuda_version": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4060",
+  "s15_script_matches_pin": true
+}

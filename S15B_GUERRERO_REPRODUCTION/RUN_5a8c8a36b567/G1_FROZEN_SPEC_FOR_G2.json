@@ -1,0 +1,80 @@
+{
+  "purpose": "Guerrero specification frozen BEFORE S15B-G2; ALT-1 is never selected for G2.",
+  "model": "PSB-ResLSTM-G (primary) with PSB backbone; Direct LSTM-S4 only as G1 reproduction anchor",
+  "spec": {
+    "dt_nominal_s": 2.0,
+    "models": {
+      "hybrid": {
+        "history_s": 30.0,
+        "hidden": 64,
+        "residual": true
+      },
+      "direct": {
+        "history_s": 60.0,
+        "hidden": 64,
+        "residual": false
+      }
+    },
+    "dropout": 0.1,
+    "epochs": 40,
+    "batch": 256,
+    "lr": 0.001,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "grad_threshold": 1.0,
+    "lstm_layers": 1,
+    "loss": "half_mse",
+    "l2": 0.0001,
+    "shuffle": "once",
+    "drop_last": true,
+    "response_scaling": "none",
+    "init": "matlab_default",
+    "clip_method": "l2norm_per_learnable",
+    "seeds": [
+      20260811,
+      20260812,
+      20260813,
+      20260814,
+      20260815
+    ]
+  },
+  "K": {
+    "hybrid": 16,
+    "direct": 31
+  },
+  "identification": {
+    "temp_set": "SYSTEM",
+    "water_set": "VE_MAKEUP",
+    "reading": "A_published",
+    "rule": "NO combination reproduced the published counts; primary mapping kept (flagged)",
+    "beta_population": "E4"
+  },
+  "s4_columns_in_order": [
+    "I1_A",
+    "I2_A",
+    "u_stack_V_1",
+    "u_stack_V_2",
+    "T_an_in_sys_C",
+    "T_an_out_sys_C",
+    "T_cat_in_sys_C",
+    "T_cat_out_sys_C",
+    "p_anode_sys_bar",
+    "p_cathode_sys_bar",
+    "p_anode1_bar",
+    "p_cathode1_bar",
+    "ve_cat_lpm",
+    "ve_an_lpm"
+  ],
+  "history_rule": "R1: K contiguous Guerrero-eligible rows (I_tot > 5 A, finite S4 and target, target >= -0.02 m3/h), |dt - median dt| <= 0.25 median dt, within one file",
+  "guard": "residual active only for I_min_train <= I_tot <= I_max_train (training rows of each fold)",
+  "normalisation": "z-score of the 14 predictors from training rows only (ddof = 1); response unscaled",
+  "target_in_G2": "frozen V2 h2_out_m3h (same as G5); in G1 Guerrero Eq. 1 is used (identical for CS/PHOEBUS)",
+  "run": {
+    "config_hash": "5a8c8a36b5678d1442357f11bf87d8d53cbd90b43f8fb72e972b076c09d1bba9",
+    "run_dir": "RUN_5a8c8a36b567",
+    "supp_sha256": "5599675a1d4a4384ab639e4cc1483a9b81dd96a18b9b183f748480bd32051a14"
+  }
+}

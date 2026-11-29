@@ -1,0 +1,16 @@
+{
+  "G1_DATA": "NOT_IDENTICAL",
+  "G1_DETERMINISTIC": "NOT_REPRODUCED",
+  "G1_STOCHASTIC": "CONSISTENT",
+  "G1_TRANSFER": {
+    "PHOEBUS": "IDENTIFIED",
+    "PHOEBUS_S6": "PASS",
+    "PHOEBUS_S7": "PASS",
+    "Y2018_ordering": "PASS",
+    "Y2018_campaign_set": "NOT_VERIFIABLE (rule-based re-creation)"
+  },
+  "HARD_TESTS": "PASS",
+  "G2_GATE": "NOT_ELIGIBLE",
+  "wording": "independent PyTorch reimplementation; data population NOT reproduced exactly; deterministic components NOT reproduced; stochastic results consistent with the published values within pre-registered tolerances",
+  "never_claimed": "exact reproduction of the published LSTM numbers (different framework and RNG)"
+}

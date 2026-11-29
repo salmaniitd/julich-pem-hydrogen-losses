@@ -1,0 +1,44 @@
+{
+  "cut_time": {
+    "rule": "elapsed time >= cut",
+    "cut_s": 100.0,
+    "admissible_open_lower_s": 98.168,
+    "admissible_closed_upper_s": 100.004,
+    "interpretation": "any cut c with lower < c <= upper yields identical populations for these campaigns; 100 s is the round value inside this interval (not fitted)",
+    "per_campaign": {
+      "CS1": {
+        "last_eligible_time_below_cut_s": 98.168,
+        "first_eligible_time_at_or_above_cut_s": 100.025
+      },
+      "CS2": {
+        "last_eligible_time_below_cut_s": 98.09,
+        "first_eligible_time_at_or_above_cut_s": 100.004
+      },
+      "CS3": {
+        "last_eligible_time_below_cut_s": 98.003,
+        "first_eligible_time_at_or_above_cut_s": 100.045
+      },
+      "CS4": {
+        "last_eligible_time_below_cut_s": 98.113,
+        "first_eligible_time_at_or_above_cut_s": 100.057
+      },
+      "PHOEBUS-1": {
+        "last_eligible_time_below_cut_s": 98.063,
+        "first_eligible_time_at_or_above_cut_s": 100.072
+      },
+      "PHOEBUS-2": {
+        "last_eligible_time_below_cut_s": 98.063,
+        "first_eligible_time_at_or_above_cut_s": 100.011
+      }
+    }
+  },
+  "sampling_tolerance": {
+    "target": 13978,
+    "found": true,
+    "tolerance_lower_inclusive": 0.24499999999989086,
+    "tolerance_upper_exclusive": 0.26749999999992724,
+    "configured_tolerance": 0.25,
+    "count_at_configured": 13978,
+    "note": "consistency check of the unreported tolerance; not used to choose it"
+  }
+}

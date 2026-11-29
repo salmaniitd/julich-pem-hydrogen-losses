@@ -1,0 +1,7 @@
+{
+  "raw_native_eligible_test_rows": 183157,
+  "native_eligible_test_rows_outside_S15_QC": 84955,
+  "S15_QC_test_rows": 98202,
+  "native_coverage_rows": 97955,
+  "note": "Outside S15 QC includes nonoperating/invalid or meter-rejected rows; no G5 comparison."
+}

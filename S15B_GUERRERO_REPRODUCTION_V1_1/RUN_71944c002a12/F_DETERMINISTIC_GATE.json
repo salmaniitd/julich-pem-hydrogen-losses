@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "reasons": [],
+  "policy": "require_pass",
+  "forced_training": false,
+  "training_allowed": true,
+  "anchors_checked": {
+    "D1_CS1": "PASS",
+    "D1_CS2": "PASS",
+    "D1_CS3": "PASS",
+    "D1_CS4": "PASS",
+    "D3_guard_Imax": "PASS",
+    "D4_beta_full": "PASS",
+    "D5_PSB_LOEO": "PASS",
+    "D6_MLR_S1": "PASS",
+    "D6_MLR_S4": "PASS",
+    "D7_PHOEBUS_identification": "PASS",
+    "D8_PSB_PHOEBUS_OOD": "PASS",
+    "D9_PSB_2018": "PASS"
+  }
+}

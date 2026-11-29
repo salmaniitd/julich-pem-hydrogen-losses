@@ -1,0 +1,79 @@
+{
+  "dir": "D:\\JULICH_REPRO_TEST\\FEKKSS_S4_SUPPLEMENT_V1\\SUPP_6d5c58999044",
+  "key": "6d5c589990449c87252ec5981ab0a21746c040624d0cf66ea643505572acf84f",
+  "supp_rows_sha256": "5599675a1d4a4384ab639e4cc1483a9b81dd96a18b9b183f748480bd32051a14",
+  "reused": true,
+  "alignment": {
+    "checked": 558,
+    "skipped": 0,
+    "mismatches": 0
+  },
+  "rows": 1798497,
+  "checks": [
+    {
+      "check": "complete_key",
+      "status": "PASS",
+      "detail": "6d5c589990449c87252ec5981ab0a21746c040624d0cf66ea643505572acf84f"
+    },
+    {
+      "check": "rows_sha256_equals_complete",
+      "status": "PASS",
+      "detail": "5599675a1d4a4384ab639e4cc1483a9b81dd96a18b9b183f748480bd32051a14"
+    },
+    {
+      "check": "rows_sha256_equals_v10_pin",
+      "status": "PASS",
+      "detail": "5599675a1d4a4384 vs pin 5599675a1d4a4384"
+    },
+    {
+      "check": "receipt_rows",
+      "status": "PASS",
+      "detail": "1798497"
+    },
+    {
+      "check": "receipt_parts",
+      "status": "PASS",
+      "detail": "186"
+    },
+    {
+      "check": "receipt_alignment_558_identical",
+      "status": "PASS",
+      "detail": "{'checked': 558, 'skipped': 0, 'mismatches': 0}"
+    },
+    {
+      "check": "receipt_no_unexpected_alias_or_unit",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "receipt_no_rows_outside_v2",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "receipt_input_pins",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "alignment_csv_all_identical",
+      "status": "PASS",
+      "detail": "558/558 IDENTICAL"
+    },
+    {
+      "check": "label_log_all_found_expected",
+      "status": "PASS",
+      "detail": "2604 channel-part entries; unexpected alias 0, unexpected unit 0"
+    },
+    {
+      "check": "row_accounting",
+      "status": "PASS",
+      "detail": "v2 rows 1798497, supplement values outside V2 0"
+    },
+    {
+      "check": "row_keys_identical_to_v2",
+      "status": "PASS",
+      "detail": "1798497 supplement rows vs 1798497 V2 rows"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "python": "3.11.18",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "pyarrow": "23.0.1",
+  "device": "cuda",
+  "openpyxl": "3.1.5",
+  "torch": "2.4.1+cu124",
+  "matplotlib": "3.10.9",
+  "cuda_available": true,
+  "cuda_version": "12.4",
+  "gpu": "NVIDIA GeForce RTX 4060",
+  "env_notes": [
+    "MKL_THREADING_LAYER=SEQUENTIAL already set",
+    "MKL_NUM_THREADS=1 already set",
+    "OMP_NUM_THREADS=1 already set"
+  ],
+  "env_values": {
+    "MKL_THREADING_LAYER": "SEQUENTIAL",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "KMP_DUPLICATE_LIB_OK": null,
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "preflight": {
+    "numpy": "1.26.4",
+    "np_matmul_trace": 131.66999019735613,
+    "np_lstsq": 0.9999999999999994,
+    "pandas": "2.2.3",
+    "pyarrow": "23.0.1",
+    "openpyxl": "3.1.5",
+    "torch": "2.4.1+cu124",
+    "torch_cpu_matmul": -1031.136962890625,
+    "torch_cpu_lstm": -1.234080195426941,
+    "torch_cuda_matmul": -990.524658203125,
+    "torch_cuda_lstm": 0.2770520746707916,
+    "matplotlib": "3.10.9",
+    "seconds": 3.0,
+    "status": "PASS"
+  },
+  "s15_script_matches_pin": true
+}

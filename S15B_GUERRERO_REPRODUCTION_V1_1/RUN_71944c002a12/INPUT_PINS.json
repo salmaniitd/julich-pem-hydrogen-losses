@@ -1,0 +1,45 @@
+{
+  "v2": {
+    "SYSTEM_ROWS.parquet": {
+      "sha256": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d",
+      "pin": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d",
+      "release_complete_sha256": "7181cd2dcfcc41625a9abd9f149a36f602b0c592a7cf056be8dcbfcfa949d64d",
+      "match": true
+    },
+    "STACK_ROWS.parquet": {
+      "sha256": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e",
+      "pin": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e",
+      "release_complete_sha256": "112de626d614800236a7ca68614496d29c6001cc92e67d7fac7950f3c4f4798e",
+      "match": true
+    },
+    "ROLE_MAPPING.csv": {
+      "sha256": "c441606ec39c9fe3d326c368c8de283dc304b5cd7acac601a301846917a39171",
+      "pin": "c441606ec39c9fe3d326c368c8de283dc304b5cd7acac601a301846917a39171",
+      "release_complete_sha256": null,
+      "match": true
+    },
+    "COLUMN_DICTIONARY.csv": {
+      "sha256": "fb4fa4eb7d57d1c65ad6ed68709f8c5a85a8aa25c71047c24ceccfd349684dc4",
+      "pin": "fb4fa4eb7d57d1c65ad6ed68709f8c5a85a8aa25c71047c24ceccfd349684dc4",
+      "release_complete_sha256": null,
+      "match": true
+    }
+  },
+  "raw": {
+    "files_found": 264,
+    "release_fingerprint": "945d0a0aefb29071129002cfecdcd3aafed6807c9c147cc564301351ad2bc13f",
+    "expected_fingerprint": "945d0a0aefb29071129002cfecdcd3aafed6807c9c147cc564301351ad2bc13f",
+    "expected_files": 264,
+    "hash_seconds": 0.3,
+    "fingerprint_match": true,
+    "count_match": true,
+    "v2_sources_checked": 186,
+    "v2_sources_mismatch": []
+  },
+  "protected_hashes_before": {
+    "JULICH3_S15_UNIFIED_DIGITAL_TWIN.py": "05aa7255b122a2b6fdc8ae05b9bda77db8c96e44ed55f688d46ebcdb886c1911",
+    "results/unified_twin/S15_RECEIPT.json": "4582258e09e11576e7f0d9d8603a257df9163cdef997e03f3f76a88b0432d8f6",
+    "results/unified_twin/SCENARIO_PLANT_RULES_P2.json": "49f99b3786001e300b5e877e28b5383135f545c5b9e52e6276cc9f3c6bd1114d",
+    "checks/S15A_TURBULENCE_ROBUSTNESS_2026-11-27.md": "c8ff464719fa2d799b3b4ebac17636f988c5bb0b19d04dfbc206283912e50a55"
+  }
+}

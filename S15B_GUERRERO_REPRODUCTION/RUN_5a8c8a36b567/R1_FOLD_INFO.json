@@ -1,0 +1,50 @@
+{
+  "CS1": {
+    "beta": 0.011156677202679975,
+    "I_min": 65.9187,
+    "I_max": 748.5644500000001,
+    "n_train_rows": 31176,
+    "n_common_targets": 13797,
+    "transitions_detected": 10,
+    "train_windows": {
+      "hybrid": 31131,
+      "direct": 31086
+    }
+  },
+  "CS2": {
+    "beta": 0.011147050413295168,
+    "I_min": 37.35378,
+    "I_max": 762.18771,
+    "n_train_rows": 31018,
+    "n_common_targets": 13955,
+    "transitions_detected": 9,
+    "train_windows": {
+      "hybrid": 30973,
+      "direct": 30928
+    }
+  },
+  "CS3": {
+    "beta": 0.01111572276474513,
+    "I_min": 37.35378,
+    "I_max": 762.18771,
+    "n_train_rows": 31088,
+    "n_common_targets": 13885,
+    "transitions_detected": 8,
+    "train_windows": {
+      "hybrid": 31043,
+      "direct": 30998
+    }
+  },
+  "CS4": {
+    "beta": 0.01114631997489419,
+    "I_min": 37.35378,
+    "I_max": 762.18771,
+    "n_train_rows": 41727,
+    "n_common_targets": 3246,
+    "transitions_detected": 7,
+    "train_windows": {
+      "hybrid": 41682,
+      "direct": 41637
+    }
+  }
+}

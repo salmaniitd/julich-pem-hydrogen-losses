@@ -1,0 +1,29 @@
+{
+  "dir": "D:\\JULICH_REPRO_TEST\\S15B_GUERRERO_REPRODUCTION\\RUN_5a8c8a36b567",
+  "found": true,
+  "files": {
+    "S15B_G1_RECEIPT.json": "8838be9d8497619a68013c0515f6c6c7355b7621ca5bf72eac3e033a23b70cc9",
+    "G1_ANCHORS.csv": "3d7a83987fdf0357239e83a3d2968060e376c8d4b0101a2ee53b2352deadf2b2",
+    "R1_MACRO_SUMMARY.csv": "6b8379f28ad6933495359325d2bee678c2383c4fd3321c69af001703aea41a5c",
+    "R1_PAIRED_FOLD_SEED.csv": "9c7fba18ec47ae81839dbb56fcf9530bcbabb6711a77a2a509b07bdfcf9c3e2a",
+    "R1_LOEO_PREDICTIONS_ENSEMBLE.csv.gz": "670ea9aae414b110dcd49543ddab6b232002eae75922cb0dea8fd607d73a3394",
+    "R1_2018_METRICS.csv": "1645f418d4ec7809e44670b7b09d276d4c5bb3a45a0379c624254e6a69a7ce6d",
+    "R1_PHOEBUS_METRICS.csv": "83ec6c53631f9efed689af8bd178c53ec75ad6f0ff0d2ac27346d35844fd59cc",
+    "R0_TABLE_A_COMPARISON.csv": "e8dee7fa5dde23601fddb2ca471a654c4e74724d6b0c4194271274de144c80a0",
+    "G1_LABELS.json": "7933e0973cb8ade67dd816b72b7bc6719636f756733b700d07c3eff14170d640"
+  },
+  "provenance_ok": true,
+  "crosscheck": {
+    "D1_CS1": true,
+    "D1_CS2": true,
+    "D1_CS3": true,
+    "D1_CS4": true,
+    "D4_beta_full": true,
+    "S1_hybrid_LOEO": true,
+    "S2_direct_LOEO": true,
+    "D6_MLR_S1": true,
+    "D6_MLR_S4": true
+  },
+  "ensemble_predictions": "D:\\JULICH_REPRO_TEST\\S15B_GUERRERO_REPRODUCTION\\RUN_5a8c8a36b567\\R1_LOEO_PREDICTIONS_ENSEMBLE.csv.gz",
+  "source": "V1.0 run folder (read-only) cross-checked against the embedded reviewed values"
+}

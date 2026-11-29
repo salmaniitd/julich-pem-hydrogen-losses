@@ -1,0 +1,28 @@
+{
+  "G1_POPULATION": "MATCHES_PUBLISHED_DESCRIPTORS",
+  "G1_DETERMINISTIC": "REPRODUCED_WITHIN_TOLERANCE",
+  "G1_STOCHASTIC": "CONSISTENT",
+  "G1_TRANSFER": {
+    "PHOEBUS": "IDENTIFIED_BY_COUNT_RULE",
+    "PHOEBUS_S6": "PASS",
+    "PHOEBUS_S7": "PASS",
+    "Y2018_campaign_set": "IDENTIFIED_FROM_FIGURE_10A_LABELS",
+    "Y2018_candidate_pool_of_14": "NOT_VERIFIABLE (composition and the absence of eligible files such as 2018-03-06 are not explained in the paper)",
+    "Y2018_ordering": "PASS"
+  },
+  "PROTOCOL_IDENTIFICATION": {
+    "start_rule": "H1a_ELAPSED_GE_100S",
+    "status": "IDENTIFIED_POST_HOC_BY_COUNTS",
+    "count_equivalent_aliases": [
+      "H1b_FIRST_48_DATA_ROWS"
+    ],
+    "mechanism": "Count-equivalent aliases cannot be distinguished on CS1-CS4/PHOEBUS (identical row sets); the physical mechanism (elapsed-time cut vs fixed import offset) is NOT VERIFIABLE without the authors' code.",
+    "disclosure": "rule formulated after V1.0 (post hoc); confirmed by anchors not used to formulate it"
+  },
+  "ROW_LEVEL_IDENTITY": "NOT_VERIFIABLE (authors' row lists unavailable)",
+  "DETERMINISTIC_GATE": "PASS",
+  "HARD_TESTS": "PASS",
+  "G2_GATE": "ELIGIBLE_PENDING_INDEPENDENT_REVIEW",
+  "wording": "independent PyTorch reimplementation; published population descriptors matched (counts exact; not a row-level identity proof); deterministic components reproduced within pre-registered tolerances; stochastic results consistent with the published values within pre-registered tolerances",
+  "never_claimed": "exact (row-by-row or numerical) reproduction of Guerrero's MATLAB results"
+}
