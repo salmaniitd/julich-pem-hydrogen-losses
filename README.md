@@ -99,7 +99,7 @@ Independent reproduction of Guerrero-Rodriguez et al., DOI: https://doi.org/10.3
 G1 V1.1 reproduces the published results within defined tolerances.
 G2 compares Guerrero against the frozen G5 using identical held-out sessions and common evaluation observations.
 
-The primary P4 comparison achieved 28.5%% lower start-up flow RMSE and 31.2%% lower integrated hydrogen-deficit RMSE.
+The primary P4 comparison achieved 28.5% lower start-up flow RMSE and 31.2% lower integrated hydrogen-deficit RMSE.
 
 The comparison represents conditional offline reconstruction, not real-time forecasting.
 Original S15 and S15A results remain unchanged.
